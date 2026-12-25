@@ -65,7 +65,7 @@
   "id": "checkout",
   "pattern": "checkout|shopping cart|basket|cart quantities|cart (?:drawer|sidebar|items?)|cart (?:page|removal|management|editor|contents|lines?)",
   "text": "Retain cart quantities through reload and Back. Bound quantities and recalculate totals. After rendering, restore focus to the same row action. Escape closes an open cart overlay and returns focus to its opener. Recheck stock and prior submissions before retrying. Never persist payment secrets.",
-  "extra": "Show guest entry where possible. Allow manual address fallback and editable billing copies. When revising fulfillment, recheck dependent payments and totals. Preserve edits through review. Name the final commitment and match it to the saved record."
+  "extra": "Show guest entry where possible. Allow manual address fallback and editable billing copies. After unlinking, change shipping and verify distinct billing survives Back. Recheck payment and totals. Preserve edits through review. Match the final commitment to the saved record."
  },
  {
   "id": "menu",
@@ -81,12 +81,14 @@
  {
   "id": "toast",
   "pattern": "notifications?|toast|snackbar",
-  "text": "Announce results without taking focus. Avoid duplicate notices. Keep recovery available. A notice must not cover controls or block clicks. Pause timed dismissal on hover and focus. Keep actionable errors available until resolved."
+  "text": "Announce results without taking focus. Avoid duplicate notices. Keep recovery available. A notice must not cover controls or block clicks. Pause timed dismissal on hover and focus. Keep actionable errors available until resolved.",
+  "extra": "Match the message to the actual milestone. For blocked actions, lead with a working correction or safe alternative. If nothing can be done, say what is known without inventing a deadline or prompting a risky retry."
  },
  {
   "id": "auth",
   "pattern": "login (?:page|form)|sign.in (?:page|form)|verification code|authentication form",
-  "text": "Support password managers with username and current-password autocomplete for login. Allow paste and autofill. Keep invalid input recoverable without persisting secrets."
+  "text": "Support password managers with username and current-password autocomplete for login. Allow paste and autofill. Keep invalid input recoverable without persisting secrets.",
+  "extra": "Check the filled and autofilled states. Users should still know which account identifier is accepted. Keep recovery accessible without disclosing whether another person has an account."
  },
  {
   "id": "accordion",
@@ -96,17 +98,19 @@
  {
   "id": "checkbox",
   "pattern": "checkbox(?:es)?|select all|tri.state",
-  "text": "Reflect partial selection with native indeterminate or aria-checked=mixed. All selected checks the parent. None clears it. Recompute after individual changes. Preserve Space activation."
+  "text": "Reflect partial selection with native indeterminate or aria-checked=mixed. All selected checks the parent. None clears it. Recompute after individual changes. Preserve Space activation.",
+  "extra": "Read the label both ways. Avoid double negatives. Activate each repeated label near its neighbor. Check the right record changes exactly once and that its accessible context is distinct."
  },
  {
   "id": "radio",
   "pattern": "radio (?:group|buttons?)|radiogroup",
-  "text": "Outside toolbars arrow keys move focus and select together, wrapping around disabled options. Use one tab stop, Space to choose and exactly one checked option after selection."
+  "text": "Outside toolbars arrow keys move focus and select together, wrapping around disabled options. Use one tab stop, Space to choose and exactly one checked option after selection.",
+  "extra": "Tap each option’s label, including its wrapped line. Only its own radio should activate. Distinguish same-named choices across groups."
  },
  {
   "id": "switch",
   "pattern": "(?:custom |toggle |power |a |the )switch(?:es)?|toggle control",
-  "text": "Use role switch with stable label and synchronized aria-checked. Space toggles once without scrolling. Avoid firing twice on native controls.",
+  "text": "Keep a stable label that makes sense both on and off. Distinguish repeated settings by group. Sync aria-checked on a custom switch. Space toggles once without scrolling or duplicating native activation.",
   "extra": "For delayed saves, show pending near the control. On rejection restore the last confirmed value and explain. Test a quick reversal with replies in reverse order."
  },
  {
@@ -174,9 +178,9 @@
  },
  {
   "id": "validation",
-  "pattern": "form validation|invalid fields?|validation errors?|(?:registration|application|enrolment|enrollment) (?:portal|form|page)|submit (?:a |an )?(?:registration|application)|web forms?|multi.step (?:application|registration|form)|(?:application|intake|registration|enrollment|address|billing|signup|sign.up) forms?|form validation|invalid fields?|validation errors?",
-  "text": "After a rejected submit keep correct entries. Identify all actionable errors in text. Focus the summary or first invalid control. Link each summary item to its actual field, with matching wording and aria-invalid. Clear errors as corrected.",
-  "extra": "Test two errors across steps. Return to the first failing step. Show the correction by its field in view on a phone. Retain valid values. Resubmit once. Ignore stale validation. Wait for complete dates."
+  "pattern": "form validation|invalid fields?|validation errors?|(?:registration|application|enrolment|enrollment) (?:portal|form|page)|submit (?:a |an )?(?:registration|application)|web forms?|multi.step (?:application|registration|form)|(?:application|intake|registration|enrollment|address|billing|subscription|newsletter|password reset|reset password|signup|sign.up) forms?|forms? with (?:(?:text input fields and|live|inline|email|client.side|real.time|field|input|password) )?validation|inline (?:field |form )?validation",
+  "text": "Keep field labels identifiable after typing. Retain valid entries. Give a specific correction for each actionable error. Focus the summary or first invalid control. Link summary entries to the actual fields with matching wording and aria-invalid. Clear resolved errors.",
+  "extra": "Paste a formatted value. Accept harmless separators only when the field permits. Preserve meaningful zeros and rejected input. Test two errors across steps. Show the correction by its field in view on a phone. Retain valid values. Ignore stale replies. Wait for complete dates."
  },
  {
   "id": "submit",
@@ -225,17 +229,20 @@
  {
   "id": "motion",
   "pattern": "animated scrolling|smooth scroll|reduced motion|motion preferences",
-  "text": "Respect prefers-reduced-motion at runtime. Replace smooth scrolling and nonessential motion with immediate state changes. Preserve the destination and feedback."
+  "text": "Respect prefers-reduced-motion at runtime. Replace smooth scrolling and nonessential motion with immediate state changes. Preserve the destination and feedback.",
+  "extra": "Repeat navigation while a transition runs. Settle on the latest requested destination without replaying stale animations or moving focus to an abandoned screen."
  },
  {
   "id": "video",
   "pattern": "video player|video playback|playback controls",
-  "text": "Focused video Space toggles playback without scrolling. Preserve typing and native button behavior. Reflect actual play, pause, ended and rejected play states. Keep captions accessible."
+  "text": "Focused video Space toggles playback without scrolling. Preserve typing and native button behavior. Reflect actual play, pause, ended and rejected play states. Keep captions accessible.",
+  "extra": "If another item starts automatically, test stopping the sequence. A delayed timer or buffered next clip must not override a user pause or an explicit autoplay preference."
  },
  {
   "id": "infinite",
   "pattern": "load more|infinite scroll",
-  "text": "Allow one in-flight request per page. Append unique results once. Keep a reachable load button and focus. Release pending state and allow retry on failure. Stop at the end."
+  "text": "Allow one in-flight request per page. Append unique results once. Keep a reachable load button and focus. Release pending state and allow retry on failure. Stop at the end.",
+  "extra": "Check that loading another batch does not indefinitely push the footer or exit away. After visiting an item, return to the same record and offset without fetching duplicates."
  },
  {
   "id": "feed",
@@ -341,7 +348,8 @@
  {
   "id": "empty",
   "pattern": "empty states?|no results|no matches|zero (?:items|records|files)|intake workspace|first.use",
-  "text": "Distinguish first use, no matches, denied access and failure. Offer creation or import, clear filters, permission help or retry respectively. Allow skipping optional setup. Remove stale private data on loss of access."
+  "text": "Distinguish first use, no matches, denied access and load failure. Offer only actions this viewer can take. Check another person’s empty collection before suggesting creation. Keep relevant filters easy to clear, setup skippable and retry safe. Clear private data on access loss.",
+  "extra": "Try a read-only visitor, the owner and a failed request. If content is added elsewhere, point to that route only when available. Never present a failed load as a known empty collection."
  },
  {
   "id": "consent",
@@ -353,7 +361,7 @@
   "id": "progress",
   "pattern": "progress (?:bar|indicator)|export queue|processing (?:queue|status)|background tasks?",
   "text": "Show the affected operation and actual stage. Use measured progress or an indeterminate state. Make failures recoverable and distinguish closing a panel from cancelling the job.",
-  "extra": "When a task is resumable, show the last saved step or time in its existing entry. Return to that step after interruption. Avoid pressure or invented urgency."
+  "extra": "Cancel one of two running items. Do not mark it cancelled before confirmation. Reconcile completion racing with cancellation. For resumable work, show the saved step and resume there without invented urgency."
  },
  {
   "id": "availability",
@@ -363,7 +371,7 @@
  {
   "id": "notifications",
   "pattern": "notification (?:settings|preferences|center|centre)|mute thread|alert preferences|mute (?:a |the )?(?:conversation|channel|room)|muted (?:channels?|rooms?)",
-  "text": "Group low priority alerts. Offer channel and thread controls with clear scope. Request permissions in context and respect denial without prompting on every visit.",
+  "text": "Group low priority alerts. Offer clear channel and thread scope. Check the shortest preview for meaning and privacy. An alert should still lead to the right item. Request permission in context and respect denial without nagging.",
   "extra": "Test one muted and one unmuted thread. Verify the actual alert, mentions policy and read count separately. Never infer availability from chat activity alone."
  },
  {
@@ -493,5 +501,95 @@
   "pattern": "deep[ -]?link(?:s|ing|ed)?|shareable (?:links?|urls?) (?:to|for) (?:the |a |each |individual )?(?:[\\w-]+ ){0,2}(?:details?|pages?|articles?|tickets?|records?|products?|documents?|projects?)|breadcrumb(?:s| navigation| trail)|permalinks? (?:to|for) (?:articles?|posts?|records?|products?)",
   "text": "Open a valid inner link in a fresh tab without prior history. Identify the item, its section and a way to its parent using existing cues. Match the link label to the destination. Keep real Back behavior. A direct visitor needs a route independent of Back.",
   "extra": "Try a missing or restricted item. Preserve access boundaries and offer a safe exit. Avoid exposing private titles. Skip new navigation chrome when the current design already works."
+ },
+ {
+  "id": "deviceaccess",
+  "pattern": "(?:(?:camera|microphone|mic|geolocation|device location|location) (?:access|permissions?)|(?:access|permission) to (?:use )?(?:the |my |your |device[’\\x27]s )?(?:camera|microphone|mic|location)|use (?:my|current|device) location|(?:using|with|request|enable|ask for) geolocation|(?:qr(?: code)?|barcode) scanner|(?:voice note|audio|video) recorder|records? (?:a |an )?(?:voice (?:notes?|messages?)|audio(?: clips?)?|video from (?:the )?camera))",
+  "text": "Request device access at the action that needs it. On denial keep work and offer an available alternative or a safe exit. Avoid repeated prompts. After a settings change recheck actual access. Permission alone never commits a submission.",
+  "extra": "Test denial, missing hardware, revocation and a late grant after Cancel. Ignore stale results and release unused streams. Verify the working fallback, such as typing an address. Never promise a settings shortcut the platform lacks."
+ },
+ {
+  "id": "voice",
+  "pattern": "voice[- ](?:commands?|assistant|search|input|interface|bot|controlled|activated|control(?:s)?|dictation)|voicebot|spoken commands?|speech[- ](?:to[- ]text|recognition|input)|dictation (?:input|field|button|mode|feature|editor)|dictate (?:a |an )?(?:messages?|replies|notes?|text)",
+  "text": "For live speech, request access on intent. Distinguish listening, processing and done. Let users stop or cancel. Interim words are provisional. Ignore late results after cancel or a target change. Confirm consequential commands before acting. Keep an available nonvoice path.",
+  "extra": "Test silence, unclear input, a wrong interpretation and service failure separately. Preserve confirmed details. Rephrase just the missing question, then offer a working exit. Dictation stays editable without auto-send. Avoid speaking private data aloud."
+ },
+ {
+  "id": "preview",
+  "pattern": "(?:print|filter|theme|effect|crop|import|rename|change|transform|transaction|replacement|mail merge) previews?|preview (?:a |the |my )?(?:changes|replacements|effects|edits|results|imported rows) before (?:applying|saving|printing|sending|committing|publishing)|preview before (?:applying|committing|printing|sending|saving|publishing)|(?:rename|import|replace|edit) (?:tool |flow )?with (?:a )?(?:live )?preview",
+  "text": "Preview without changing the original or triggering side effects. Change the options twice and finish the older preview last. Cancel leaves the original intact. Apply only the reviewed target and revision once. Refresh or recheck a stale preview before committing.",
+  "extra": "Check a source edit during preview. Compare the applied result with the approved sample. Preserve deliberate edits on Back. For print, check the chosen paper size and page breaks. Keep read-only previews read-only."
+ },
+ {
+  "id": "viewmode",
+  "pattern": "(?:list|grid|map|cards?|table|board|calendar)(?: view)?(?: (?:and|or|to|versus) |[/\\-])(?:grid|list|map|cards?|table|board|calendar) views?|(?:switch|toggle) between (?:a )?(?:list|grid|map|board|table|cards?) (?:and|or) (?:a )?(?:grid|list|map|board|table|cards?)|(?:master[- ]detail|list[- ]detail) (?:view|layout|panel|interface|pane|ui)|(?:list|table|grid) with (?:a )?(?:detail|details) (?:pane|panel)",
+  "text": "When the same collection changes view, keep the query, filters and current record by ID. Reveal that record in the new layout. Preserve each view’s position where possible. Close or update stale detail if the record disappears. Do not carry picks into a different scope.",
+  "extra": "Open a record from a filtered list. Shrink a split view to one pane, then go Back and widen it. Check the same item, focus and scroll anchor without duplicate history. Test two items with the same display name."
+ },
+ {
+  "id": "transfer",
+  "pattern": "transfer list|dual[- ]list(?:box| box| selector| picker| control)?|two[- ]pane (?:assignment|selection) (?:list|picker|control)|move (?:selected )?(?:items|users|members|rows) between (?:two |the )?lists",
+  "text": "Distinguish available, highlighted and assigned items. Move selected IDs once in the stated direction. Keep unrelated choices and order. Make both directions keyboard operable. After a move keep focus on a useful neighbor or control. Check removal and cancellation.",
+  "extra": "Filter the source, move two same-named items, clear the filter and move one back. Check membership by ID in both panes and the submitted value. “All” must match the advertised scope."
+ },
+ {
+  "id": "rowactions",
+  "pattern": "(?:row|item|card) actions?(?: on hover| menu| buttons?| toolbar| controls?)?|hover (?:tools|actions|controls)|actions? (?:revealed |shown )?on hover",
+  "text": "Keep contextual actions reachable by focus and touch. Moving to an action must not hide it or shift the row. Triggering it must not also open the containing card. Bind the action to its original item or dismiss it on reorder or removal.",
+  "extra": "Tab into the first action without a pointer. Move through all actions, then leave the row. Try touch without hover. Verify the accessible context distinguishes repeated controls and that a disappearing trigger leaves focus somewhere useful."
+ },
+ {
+  "id": "invite",
+  "pattern": "(?:(?:team|group|workspace|member|project|friend|user|collaborator) invitations?|invite (?:new |team |more )?(?:members|people|users|friends|teammates|collaborators)|(?:accept|decline|resend|revoke|send) (?:a |an |the )?(?:team |group |workspace )?(?:invitation|invite)|invite links?)",
+  "text": "Before sending, show recipients, destination and role. Selecting or importing contacts alone must never send. Distinguish pending from joined. Verify the intended account on acceptance and handle expired, revoked and already used invites.",
+  "extra": "Try the link signed in as another user. Offer a safe account switch without accepting for them. Test decline, resend and partial failure. Recheck membership before retrying. Do not reveal private details to the wrong viewer."
+ },
+ {
+  "id": "sharing",
+  "pattern": "(?<!to )share (?:dialog|sheet|buttons?|links?|menu|permissions?|settings|this (?:document|file|album|post))|link sharing|sharing (?:settings|permissions|dialog|menu)|(?:public|private|expiring|revocable) (?:file |document |album )?share links?|repost (?:a |the )?post|share (?:a |an |the )?(?:file|document|album|post|folder|board|project) (?:with|via|by)",
+  "text": "Show the item, audience and access level before sharing. Copying a link is not delivery or permission to broaden access. Check the recipient view and a denied viewer. Respect later revocation and keep restricted content out of previews.",
+  "extra": "Test cancellation and clipboard rejection. Switch recipients before sending. Distinguish live references from exported copies. Never imply expiration erases copies. For reposts preserve attribution and check the audience again."
+ },
+ {
+  "id": "relationship",
+  "pattern": "(?:un)?follow (?:buttons?|a user|users|people|accounts|creators|profiles)|friend requests?|(?:accept|withdraw|reject|cancel) (?:a |the )?follow request|unfriend (?:a |the )?user|remove (?:a |the )?connection from (?:my |the )?friends",
+  "text": "Distinguish following, a pending request and a mutual connection. Keep profile and list state consistent. On failure restore the last confirmed relationship. Check cancellation and a late acceptance from the other account.",
+  "extra": "Test from both sides with a restricted profile. Recheck access after removal. Do not silently publish relationship changes or infer that unfollowing also blocks contact."
+ },
+ {
+  "id": "moderation",
+  "pattern": "report (?:an? |the |this )?(?:abuse|spam|abusive (?:content|posts?|messages?)|post|comment|user|message)(?: button| flow| dialog| form)?|(?:block|unblock|mute) (?:an? |the |this )?(?:user|sender|person|account)s?|(?:content|community|group|post|comment) moderation (?:queue|panel|dashboard)|abuse report (?:form|flow)",
+  "text": "Keep reporting, blocking, muting and removal separate. Bind the action to the correct item or account. Confirm only what happened. Protect reporter identity. Apply existing visibility rules to replies, alerts and recommendations too.",
+  "extra": "Try two similar names, reordering during review and a failed submission. Reporting alone does not establish a violation. Preserve the report privately on a safe retry. Test unblock without silently restoring earlier connections."
+ },
+ {
+  "id": "saveditems",
+  "pattern": "bookmark (?:buttons?|a post|an article|items|articles)|favou?rites? (?:buttons?|lists?|collection|page)|saved (?:items|posts|articles|products) (?:list|page|collection|tab)|add to favou?rites|save for later|reading list|list of (?:my |the )?saved (?:items|posts|articles|products)",
+  "text": "Distinguish a saved item from a public reaction or subscription. Key it by item and account. Keep toggles and the saved list consistent through rapid changes, failed saves and reload. Removing a saved reference must leave the source alone.",
+  "extra": "Check an unavailable source, two identical names, and switching accounts. Distinguish a bookmark from a promised offline copy. Keep other saved entries discoverable when one is removed."
+ },
+ {
+  "id": "discount",
+  "pattern": "(?:(?:coupon|voucher|promo(?:tional)?|discount) codes?|coupons?|vouchers?) (?:field|input|entry|box|form|validation|redemption|support|at checkout)|(?:enter|apply|applying|redeem|remove|accept|validate|use|paste) (?:an? |the |my )?(?:coupons?|vouchers?|(?:promo(?:tional)?|discount|coupon|voucher) codes?)|(?:cart|checkout|basket) with (?:an? |the )?(?:coupons?|vouchers?|(?:promo(?:tional)?|discount) codes?)",
+  "text": "Resolve the discount before commitment. Show the accepted code, actual savings and payable total together. Separate pending, rejected and applied. Preserve a rejected entry for correction. Recheck eligibility on cart changes.",
+  "extra": "Apply a code, change quantity and remove it before the first result returns. Ignore stale totals. Verify the final charge matches the accepted total. Require renewed agreement if it increases. Respect stacking rules."
+ },
+ {
+  "id": "reminders",
+  "pattern": "(?:(?:task|daily|recurring|practice|habit|appointment|workout|scheduled) reminders?|reminder (?:settings|preferences|scheduler|app|controls)|(?:snooze|schedule|cancel|dismiss|reschedule|set up|set) (?:a |the |my )?(?:recurring |daily )?reminders?)",
+  "text": "Tie reminders to a chosen task and time. Distinguish snoozing once, stopping a series and marking work done. Respect refusal. Recheck eligibility before sending and on open. Skip obsolete prompts after completion, cancellation or access loss.",
+  "extra": "With a fake clock, snooze once then complete elsewhere. A late alert must not recreate the task. Check the next occurrence separately across a time zone change. Keep private content off shared surfaces."
+ },
+ {
+  "id": "returnpath",
+  "pattern": "(?:redirect|return|resume|continue|go back|send (?:users|people) back) (?:[\\w-]+ ){0,5}(?:after|following) (?:sign[ -]?in|log[ -]?in|authentication|verification|payment|checkout)|(?:external|hosted|third.party|off.site) (?:checkout|payment|verification) (?:page|flow|redirect|return)|(?:payment|checkout|sign[ -]?in|log[ -]?in) (?:redirect|return) (?:page|flow)|return (?:from|to) (?:the |an? )?(?:payment provider|external checkout|identity provider)",
+  "text": "On return, resume the intended eligible item and step. Recheck account, access and actual outcome. A redirect alone proves no success. Keep safe edits. Never replay the original action on Back, refresh or a repeated return.",
+  "extra": "Leave twice from two different records. Complete out of order, then try cancel, expiry and a different account. Use only trusted destinations. Keep secrets out of saved URLs. If continuation is unsafe offer a neutral exit."
+ },
+ {
+  "id": "handoff",
+  "pattern": "(?:live agent|human|support|bot.to.human|agent) handoff|(?:transfer|handoff|hand off|escalate|connect) (?:[\\w-]+ ){0,4}to (?:a |an |the )?(?:human|support agent|live agent)|(?:live chat|chatbot|support chat) (?:escalation|transfer)|escalate (?:my |this |the |a )?(?:ticket|chat|conversation) to support",
+  "text": "Distinguish requesting help, waiting and actual takeover. Keep a route back if unavailable. Pass only permitted context once. Show who is replying. Stop competing replies after transfer. Preserve the original task and any unsent work.",
+  "extra": "Queue a transfer, lose connectivity and reconnect. Check cancellation against late acceptance and duplicate cases. Verify both sides see the same case without leaking private notes. Test closed hours and a safe return."
  }
 ]

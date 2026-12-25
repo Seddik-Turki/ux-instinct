@@ -6,7 +6,7 @@ You ask an agent for a 3D viewer. It builds a beautiful scene with a fullscreen 
 
 UX Instinct helps your coding agent catch details like that. It works alongside your design skill, keeps the visual direction intact, and checks the interactions that matter for the app you’re building.
 
-**[Try the live before-and-after comparisons](https://seddik-turki.github.io/ux-instinct/)** · [Install](#install) · [Inspect the changes](https://github.com/Seddik-Turki/ux-instinct/tree/gh-pages)
+**[Try the live before-and-after comparisons](https://seddik-turki.github.io/ux-instinct/)** · [Browse 107 checks](https://seddik-turki.github.io/ux-instinct/checks.html) · [Install](#install) · [Inspect the changes](https://github.com/Seddik-Turki/ux-instinct/tree/gh-pages)
 
 [![TodoMVC comparison. After clearing two completed tasks, the updated version can restore them in their original positions.](https://raw.githubusercontent.com/Seddik-Turki/ux-instinct/gh-pages/preview.png)](https://seddik-turki.github.io/ux-instinct/#todo)
 
@@ -19,12 +19,13 @@ Use the purple button to try the same action on both sides, or open either app i
 | [Excalidraw embed](https://seddik-turki.github.io/ux-instinct/#board) | Add a step to the diagram and reload | The drawing returns in the same tab |
 | [React Shopping Cart](https://seddik-turki.github.io/ux-instinct/#cart) | Add two shirts, reload, reopen the basket and press Esc | Quantities and subtotal return. Esc closes the drawer and restores focus |
 | [Socket.IO Chat](https://seddik-turki.github.io/ux-instinct/#chat) | Receive replies, scroll up and receive another batch | Follow new replies at the bottom without losing your place while reading older messages |
+| [Field notebook](https://seddik-turki.github.io/ux-instinct/#voice) | Start simulated dictation in Canopy and switch to Tide | A late transcript leaves the other room’s draft intact |
 | [TodoMVC](https://seddik-turki.github.io/ux-instinct/#todo) | Clear completed tasks, then add another | Undo restores the removed tasks without losing the new one |
 | [Vue Grid](https://seddik-turki.github.io/ux-instinct/#grid) | Search for Lee and reload | The query and match survive. Esc clears the search |
 | [CodeMirror](https://seddik-turki.github.io/ux-instinct/#editor) | Edit and select the title, then reload | The tab remembers the draft and selection when session storage is available |
 | [Three.js](https://seddik-turki.github.io/ux-instinct/#orbit) | Orbit the scene, double-click, then press F | Reset the camera and toggle fullscreen with the canvas focused |
 
-The opening screens matched pixel for pixel in our desktop and phone-size Edge checks. These are seven selected, skill-guided patches to open-source examples. They demonstrate behavior and do not measure agent success rates or user preference. [Test method](https://github.com/Seddik-Turki/ux-instinct/blob/gh-pages/README.md) · [Sources and licenses](https://seddik-turki.github.io/ux-instinct/sources.html)
+The opening screens matched pixel for pixel in our desktop and phone-size Edge checks. The lab includes seven skill-guided patches to open-source examples and an original notebook demo with simulated dictation. The notebook never requests microphone access. These examples demonstrate behavior and do not measure agent success rates or user preference. [Test method](https://github.com/Seddik-Turki/ux-instinct/blob/gh-pages/README.md) · [Sources and licenses](https://seddik-turki.github.io/ux-instinct/sources.html)
 
 ## Install
 
@@ -47,9 +48,14 @@ Start a new session and use your usual brief. If your agent needs an explicit in
 | A 3D viewer | Toggle fullscreen from the viewer, then type **f** into a search field. Only the first action should change the view. |
 | A chat app | Type a long draft and rotate the phone. Can you still see the caret, the latest message and Send? |
 | A dashboard | Select several rows, apply a bulk action and undo it. Check exactly which rows changed. |
+| A checkout | Apply a coupon and change the quantity before the result arrives. Verify the payable amount. |
+| A shared workspace | Open an invitation with a different account. Check the destination and role before joining. |
+| A voice input | Cancel dictation and switch rooms. A late result must leave both drafts intact. |
 | A document editor | Undo an edit while typing. Check that the editor handles it without changing the surrounding app. |
 
 The agent starts with your brief and visual design. It selects checks for supported actions, tries the flow, and compares the screen before and after. The [interaction catalog](scripts/library.json) stays on disk until needed.
+
+The [check library](https://seddik-turki.github.io/ux-instinct/checks.html) shows the guidance for each interaction. For a blind comparison or usability study, see [how to evaluate an interaction](references/evaluation.md).
 
 ## Optional automatic activation in Codex
 

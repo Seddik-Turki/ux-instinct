@@ -18,6 +18,10 @@ STAGE = ("UX Instinct - Design first. Follow the brief and design skill. For new
 
 LIMIT=1450
 
+# Actions whose names also appear in descriptions, screenshots and usage reports.
+SCOPED_ACTIONS={'deviceaccess','voice','preview','viewmode','transfer','rowactions','invite','sharing',
+         'relationship','moderation','saveditems','discount','reminders','returnpath','handoff'}
+
 def library():
 
  return json.loads((HERE/'library.json').read_text(encoding='utf8'))
@@ -40,7 +44,7 @@ def intent(text):
 
  if has(r'noninteractive|static (?:promo|promotional|marketing) (?:web ?page|page|site)|(?:still|static) (?:web |display |banner )?ad(?:vertisement)?|static (?:page|site|brand|content|landing|ad|advertisement|poster|mockup)|css.only|styl(?:e|ing) only|colou?r only|change only the colou?r|backend.only|api.only|without changing behavio[u]?r',text):return False
 
- if has(r'(?:review|revise|improve|change) (?:the )?(?:wording|microcopy|copy)|design critique|(?:analytics|logging|telemetry) (?:for|to)|(?:csv|data) export|(?:a |the )?(?:flaky |unit |integration |snapshot )?tests? (?:for|suite)|(?:to|in) (?:postgres|mysql)|(?:a |the )?spreadsheet (?:of|for)|(?:in|on) the server|python class|a11y report',text) and not has('frontend|web ui|client.side|button|interactive',text):return False
+ if has(r'(?:review|revise|improve|change|update) (?:the )?(?:wording|microcopy|copy)|design critique|(?:analytics|logging|telemetry) (?:for|to)|(?:csv|data) export|(?:a |the )?(?:flaky |unit |integration |snapshot )?tests? (?:for|suite)|(?:to|in) (?:postgres|mysql)|(?:a |the )?spreadsheet (?:of|for)|(?:in|on) the server|python class|a11y report',text) and not has('frontend|web ui|client.side|button|interactive',text):return False
 
  if re.match(r'^(?:please |can you |could you )*(?:summari[sz]e|translate|proofread|calculate|explain|describe|document|compare|classify|analyse|analyze|extract|rewrite|rename|review the wording|how do i|how can i|what (?:does|is|are)|why is)\b',text) and not has(r'(?:then |and )(?:build|fix|implement|wire|add|repair)',text):return False
 
@@ -51,10 +55,12 @@ def intent(text):
  if has(r'3[- ]?d|webgl',text) and has(r'set design|productions?|theat(?:re|er)|film|stage|rehearsal',text) and has(r'workspace|planner|studio|app|editor',text) and has(r'chat|messaging',text) and not has(r'python|javascript|powershell|shell|bash|node\.?js|automation|deploy|run the script',text):
   text=re.sub(r'\b((?:edit|write|draft|update) (?:(?:a|the) )?)script(?=[.,;!?]|$| and\b)',r'\1screenplay',text)
  editor_ui=has(r'(?:build|create|make) (?:an? |the )?(?:project board|workspace|app|editor)',text) and has(r'(?:team |live )?chat',text) and prose_list(text)
- if has(r'(?:write|draft|update|create|generate|edit|add) (?:an? |the |some )?(?:draft )?(?:docs?|documentation|unit tests?|blog|readme|article(?! editor\b)|tutorial|report|essay(?! editor\b)|email(?! composer\b)|release notes|summary|migration|sql|script(?! editor\b)|python|tests? for|copy for)|save (?:the |this )?(?:csv|json|xml) as',re.sub(r'\b(?:edit (?:the )?summary|write (?:a )?tutorial|(?:write|draft|edit|update) (?:an? |the )?essay)\b',' ',text) if editor_ui else text):return False
+ if has(r'(?:write|draft|update|create|generate|edit|add) (?:an? |the |some )?(?:draft )?(?:docs?|documentation|unit tests?|blog|readme|article(?! editor\b)|tutorial|report(?! (?:an? |this |the )?(?:abuse|spam|abusive (?:content|posts?|messages?)|post|comment|user|message) (?:button|flow|dialog|form)\b)|essay(?! editor\b)|email(?! composer\b)|release notes|summary|migration|sql|script(?! editor\b)|python|tests? for|copy for)|save (?:the |this )?(?:csv|json|xml) as',re.sub(r'\b(?:edit (?:the )?summary|write (?:a )?tutorial|(?:write|draft|edit|update) (?:an? |the )?essay)\b',' ',text) if editor_ui else text):return False
 
  if has(r'sql|migration|database|server that|api endpoint|backend|spreadsheet analysis|log file|server logs?|csv file|cli command|shell script|parser|changelog|documentation|transcript(?! editor\b)',text) and not has(r'frontend|web ui|client.side|user interface|(?:build|implement|wire|fix|create) (?:an? |the )?(?:form|button|component|widget|page|screen)',text):return False
 
+ if re.match(r'^(?:please )?(?:redirect|return|go back) (?:[\w-]+ ){0,5}(?:after|following) (?:sign[ -]?in|log[ -]?in|authentication|verification|payment|checkout)\b',text):return True
+ if re.match(r'^(?:please )?(?:(?:switch|toggle) between (?:list|grid|table|map|cards?|board) and |move (?:selected )?(?:items|users|members|rows) between (?:two |the )?lists\b)',text):return True
  return bool(has(r'save (?:my |the |our )?(?:form|answers|progress)|zoom|center|centre|focus on|help me (?:find|search|look up)|delete|archive|rework|closes?|vanish(?:ed|es)?|hangs?|stops? working|unexpected|duplicated|moves? to (?:a |the )?(?:different|wrong)|selects? the wrong|break|build|implement|create|fix|wire|add|make|enable|repair|finish|improve|provide|support|keep|prevent|change|design|allow|display|show|render|update|let|restore|handle|copy|give|ensure|develop|need|want|audit|review|integrate|remove|replace|bug|broken|breaks?|los(?:e|es|t)|disappears?|unexpectedly|reappear\w*|fails?|cancel\w*|jump\w*|stuck|captures?|disappear|keeps|won.t|can.t|stop|flashes|freezes|blocks|resets?|instead|should|can.t|doesn.t|won.t|not working|does not|cannot|unable|twice|when i|on click|on submit|interactive|frontend|website|web app|ui',text))
 
 """Selector fragment. Injected into the standalone route.py during the build."""
@@ -537,21 +543,35 @@ def plan(prompt,entries=None,*,matched=None):
 
  catalog=library() if entries is None else list(entries)
 
+
  for e in catalog:
 
   ms=list(re.finditer(r'\b(?:'+e['pattern']+r')\b',delivery_scope(text) if e['id']=='outbox' else text))
 
-  if e['id'] in {'arrival','search','submit'}:
+  if e['id'] in SCOPED_ACTIONS or e['id'] in {'arrival','search','submit','validation','empty'}:
    ms=[m for m in ms if not re.search(r"\b(?:no|without|omit|exclude|disable|skip|remove|avoid|do not (?:add|include)|don.t add) (?:an? |the |any )?(?:(?:[\w-]+ ){1,3}(?:or|and) )?$",text[:m.start()])]
+   if e['id'] in SCOPED_ACTIONS:
+    # Exclude descriptions and measured activity, retaining separate feature requests.
+    ms=[m for m in ms if not (
+       re.match(r' (?:logs?|metrics|analytics|accuracy|rates?|statistics|reports?|charts?|icons?|illustrations?|counts?|usage|polic(?:y|ies)|schema|audit|documentation|checklist|dashboard)\b',text[m.end():]) or
+       re.search(r'\b(?:count|number|chart|report|analytics|metrics|dashboard|summary|graph|diagram|article|lesson|icons?|photo|screenshot|examples?) (?:of|for|on|about) (?:the |a )?(?:(?!(?:and|with|add|include|plus) )[\w-]+ ){0,3}$',text[:m.start()]))]
+   if e['id']=='voice':
+    ms=[m for m in ms if not re.search(r'\blist of (?:the )?$',text[:m.start()])]
+   if e['id']=='preview' and not has(r'apply|change|configure|paper size|page breaks?|print settings|live preview|preview controls',text):
+    ms=[m for m in ms if not re.search(r'\b(?:illustrated|read.only|static|sample) $',text[:m.start()])]
+   if e['id']=='transfer':
+    ms=[m for m in ms if not (m[0]=='transfer list' and (
+        re.search(r'\b(?:files?|banking|bank|money|cash|funds?|payments?|wire|transactions?|data|downloads?|uploads?|recent) $',text[:m.start()]) or
+        re.match(r' (?:of (?:files|transactions|payments)|with (?:upload|download|transaction) )',text[m.end():])))]
    if e['id']=='search':
     ms=[m for m in ms if not re.match(r' (?:usage|metrics|analytics|adoption|statistics)\b',text[m.end():])]
    if e['id']=='arrival':
     if has(r'recipes?|ingredients?|toasted|topping|breaded',text) and not has(r'navigation|trail|hierarchy|header|recipe (?:site|website|page)',text):
      ms=[m for m in ms if not m[0].startswith('breadcrumb')]
     ms=[m for m in ms if not re.match(r' (?:recipes?|ingredients?|topping|schema|json-ld|structured data|analytics|tracker|tracking|metrics|report|clicks)\b',text[m.end():])]
-   if e['id']=='submit':
+   if e['id'] in {'submit','validation'}:
     # Reporting on forms is separate from collecting input.
-    ms=[m for m in ms if not (('form' in m[0]) and (
+    ms=[m for m in ms if not ((e['id']=='validation' or 'form' in m[0]) and (
        re.match(r' (?:submission )?(?:metrics|charts?|analytics|statistics|reports?|dashboard|count|volume|conversion rate)\b',text[m.end():]) or
        re.search(r'\b(?:count|number|chart|report|analytics|metrics|dashboard|summary) (?:of|for|on) (?:the |a )?(?:[\w-]+ ){0,3}$',text[:m.start()]))) ]
 
@@ -1027,6 +1047,21 @@ def fallback(ids):
   ('chat','Keep drafts per room and newer typing after send. Keep IME preedit local until confirmed. Never sync or send it.'),
 
   ('media','Scope F to the viewer. Keep exit reachable and end interrupted drags.'),
+  ('voice','Keep partial speech provisional. Cancel must discard late results. Confirm consequential commands.'),
+  ('deviceaccess','Test denial and late grants. Keep the task usable and release unused devices on cancel.'),
+  ('preview','Preview must leave the source untouched. Ignore older results. Recheck the target before applying.'),
+  ('viewmode','Switch views and return. Preserve the selected item and filter even if the order changes.'),
+  ('transfer','Move only eligible selected items. Preserve other assignments. Test filtering and reversal.'),
+  ('rowactions','Test touch and keyboard access. Reorder the list while an action is open and verify its target.'),
+  ('invite','Check role and recipients. An invitation opened under a different account must not silently join.'),
+  ('sharing','Check the recipient and a denied viewer. Copying must not silently broaden access.'),
+  ('relationship','Keep pending and accepted relationships distinct. Test a late acceptance after cancellation.'),
+  ('moderation','Keep report, mute and block separate. Protect the reporter and recheck the target.'),
+  ('saveditems','Remove a bookmark. The underlying item and other bookmarks must survive.'),
+  ('discount','Check the accepted total before commitment. Ignore a late discount for an older basket.'),
+  ('reminders','Complete elsewhere after snoozing. A late alert must not recreate the task.'),
+  ('returnpath','Return to the correct item after a detour. Recheck outcome and access without replaying the action.'),
+  ('handoff','Check cancellation during transfer. Preserve permitted context and prevent competing replies.'),
   ('arrival','Open the inner URL in a fresh tab. Identify the item and reach its section without browser history.'),
   ('submit','Test a lost reply after acceptance. Verify the saved result before repeating a consequential action.'),
   ('search','Let query A finish after B. Check the visible scope, count, empty state and rows all match B.')):
@@ -1069,7 +1104,7 @@ def mixed_history(msg,ids):
 
  topics=set(ids)
 
- if not topics&{'outbox','chat'} or topics-{'editor','edits','versions','outbox','chat','reentry'}:return False
+ if not topics&{'outbox','chat'} or topics-{'editor','edits','versions','outbox','chat','reentry','preview'}:return False
 
  text=' '.join(msg.lower().split())
 
@@ -1264,7 +1299,7 @@ def writing_with_chat(msg,ids):
  if 'feed' in topics and has(r'shared scratchpad|compose memos?',msg.lower()) and not has(r'feed|timeline|posts?',msg.lower()):topics.discard('feed')
  if 'gallery' in topics and has(r'gallery manager',msg.lower()) and has(r'(?:object|exhibit|artifact) captions?',msg.lower()) and not has(r'thumbnails?|lightbox|images?|photos?|slideshow|albums?',msg.lower()):topics.discard('gallery')
  if 'sortable' in topics and prose_list(' '.join(msg.lower().split())):topics.discard('sortable')
- if not topics&{'outbox','chat'} or topics-{'editor','edits','versions','outbox','chat','reentry'}:return False
+ if not topics&{'outbox','chat'} or topics-{'editor','edits','versions','outbox','chat','reentry','preview'}:return False
  text=' '.join(msg.lower().split())
  text=editorial_action(text)
  # Tutorial content inside an editor is distinct from a tutorial about chat.
@@ -1833,14 +1868,14 @@ def _guidance(msg,inline=False,script=None):
  if inline:
 
   matched=set()
-  ids,_,scene,detail=plan(msg,matched=matched)
+  ids,body,scene,detail=plan(msg,matched=matched)
   if not set(ids)&{'chat','outbox'} and writing_with_chat(msg,['chat']):
    # Re-run the normal router for an explicit conversation with a recipient.
    normalized=re.sub(r'\bchatting (?:with|in)\b','chat with',msg,flags=re.I)
    normalized=re.sub(r'\bmessage (?=(?:the|my|our|their|a|an) [\w-]+\b)','chat with ',normalized,flags=re.I)
    if normalized!=msg:
     other=plan(normalized)
-    if set(other[0])&{'chat','outbox'}:ids,_,scene,detail=other
+    if set(other[0])&{'chat','outbox'}:ids,body,scene,detail=other
 
   if not ids:return ''
   # Render caps the selected topics. Use the original hits to keep an editable
@@ -2029,6 +2064,13 @@ def _guidance(msg,inline=False,script=None):
   if base:
    return base+' Make placed objects keyboard selectable. Preserve tree navigation. Arrow keys nudge only when the scene has focus. Group a hold as one Undo, separate taps individually. Keep camera and selection out of move history. Leave text inputs alone.'+local_layout_recovery(msg)
 
+ # Reuse the bounded checks, including the original order and any scene details.
+ if inline and SCOPED_ACTIONS.intersection(ids) and body.startswith(CORE):
+  lead=('UX Instinct - Design first. Follow the brief and design skill. Draft new UI and the primary flow first. '
+        'Then check only existing actions. Preserve the resting layout, content, renderer and storage keys. '
+        'Reuse accessible controls. Test startup and success. Simulate failures only in tests.')
+  cue=lead+body[len(CORE):]
+  if len(cue)<=LIMIT:return cue
  return deferred(msg,script)
 
 
