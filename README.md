@@ -12,16 +12,19 @@ UX Instinct helps your coding agent catch details like that. It works alongside 
 
 ## Same design, different behavior
 
-Use the purple button to try the same action on both sides, or open either app in its own tab.
+Use the purple button to try the same action on both sides, or open either app in its own tab. The Excalidraw example uses the embedded editor. The storefront uses a sample catalog and chat uses simulated teammates.
 
 | Live example | Try this | What changes |
 | --- | --- | --- |
+| [Excalidraw embed](https://seddik-turki.github.io/ux-instinct/#board) | Add a step to the diagram and reload | The drawing returns in the same tab |
+| [React Shopping Cart](https://seddik-turki.github.io/ux-instinct/#cart) | Add two shirts, reload, reopen the basket and press Esc | Quantities and subtotal return. Esc closes the drawer and restores focus |
+| [Socket.IO Chat](https://seddik-turki.github.io/ux-instinct/#chat) | Receive replies, scroll up and receive another batch | Follow new replies at the bottom without losing your place while reading older messages |
 | [TodoMVC](https://seddik-turki.github.io/ux-instinct/#todo) | Clear completed tasks, then add another | Undo restores the removed tasks without losing the new one |
 | [Vue Grid](https://seddik-turki.github.io/ux-instinct/#grid) | Search for Lee and reload | The query and match survive. Esc clears the search |
 | [CodeMirror](https://seddik-turki.github.io/ux-instinct/#editor) | Edit and select the title, then reload | The tab remembers the draft and selection when session storage is available |
 | [Three.js](https://seddik-turki.github.io/ux-instinct/#orbit) | Orbit the scene, double-click, then press F | Reset the camera and toggle fullscreen with the canvas focused |
 
-The opening screens matched pixel for pixel in our desktop and phone-size Edge checks. These are four selected, skill-guided patches to open-source examples. They demonstrate behavior and do not measure agent success rates or user preference. [Test method](https://github.com/Seddik-Turki/ux-instinct/blob/gh-pages/README.md) · [Sources and licenses](https://seddik-turki.github.io/ux-instinct/sources.html)
+The opening screens matched pixel for pixel in our desktop and phone-size Edge checks. These are seven selected, skill-guided patches to open-source examples. They demonstrate behavior and do not measure agent success rates or user preference. [Test method](https://github.com/Seddik-Turki/ux-instinct/blob/gh-pages/README.md) · [Sources and licenses](https://seddik-turki.github.io/ux-instinct/sources.html)
 
 ## Install
 
