@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Try UX Instinct on TodoMVC, CodeMirror, Vue and Three.js. Test four interactions before and after changing the behavior.">
+<title>UX Instinct · Interaction lab</title>
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg">
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="./"><img src="mark.svg" alt="" width="30" height="30">UX Instinct</a>
+<div class="links"><a href="#evidence" id="notes">Method & sources</a><a class="button git" href="https://github.com/Seddik-Turki/ux-instinct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5.1 5 1.2 7L12 18l-6.2 3.3L7 14.2l-5.1-5 7-1Z"/></svg><span>Star on GitHub</span></a></div></div></header>
+<main class="wrap">
+<div class="heading"><h1>Same design. <em>Different behavior.</em></h1><p>Try the same task in two live versions of an open-source app.</p></div>
+<nav aria-label="Examples">
+<a href="#todo"><svg viewBox="0 0 24 24"><path d="M3 6l2 2 4-5M3 17l2 2 4-5M13 6h8m-8 11h8"/></svg>TodoMVC</a>
+<a href="#grid"><svg viewBox="0 0 24 24"><path d="M2 4h20L12 21Z M7 4l5 9 5-9"/></svg>Vue Grid</a>
+<a href="#editor"><svg viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>CodeMirror</a>
+<a href="#orbit"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>Three.js</a>
+</nav>
+<div class="task"><div><h2 id="task"></h2><p id="tip"></p></div>
+<div class="tools"><button id="reset" title="Reset both versions"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1 1 9"/></svg>Reset</button><button class="primary" id="run"></button></div></div>
+<div class="stage"></div>
+<div class="under"><div id="feedback" role="status"></div><span id="source"></span></div>
+<details id="evidence"><summary>What changed and how we checked it</summary><div id="detail"></div>
+<p>Each pair shares an upstream version, layout, styles and starting data. The After version enables a small hand-written change guided by UX Instinct. These are selected examples, not independent agent benchmarks or studies of human preference. Use sample text only. The site has no vote collection or analytics.</p>
+<p>Opening screens were compared in Chromium at 1360 × 900 and 390 × 844. Each app was then exercised with the same inputs. WebGL rendering depends on your GPU. The demos run locally in your browser. Vue’s public sample search is reflected in its URL, so a reload can send that query to GitHub Pages. Use public sample terms only. Independent tabs start a new example.</p>
+<a href="https://github.com/Seddik-Turki/ux-instinct/tree/gh-pages">Inspect the source ↗</a> · <a href="sources.html">Attribution & licenses ↗</a></details>
+</main>
+<template id="panel"><article><div class="bar"><div><span class="dot"></span><b></b><small></small></div>
+<div><button class="full" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button><a class="out" target="_blank" rel="noopener" title="Open as a standalone page"><svg viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14M9 5H4v15h15v-5"/></svg></a></div></div>
+<iframe allow="fullscreen" allowfullscreen></iframe></article></template>
+<script type="module" src="lab.js"></script></body></html>
+

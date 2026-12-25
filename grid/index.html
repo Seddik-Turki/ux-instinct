@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Vue · Grid</title>
+<link rel=stylesheet href=grid.css><script>window.enhanced=new URLSearchParams(location.search).get("mode")==="after"</script><div id="app"></div><script type=module>
+import {createApp} from './vue.js'
+import App from './App.js'
+const vm = createApp(App).mount('#app')
+if(window.enhanced) (await import('./after.js')).enhance(vm)
+</script></html>
