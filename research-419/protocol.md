@@ -1,5 +1,0 @@
-# Lantern blind transfer
-
-Freeze 2.18.9 before generating a new exhibit planner. No prompt revisions, no repairs or rerolls. Use two runs per model and condition in alternating order. Record actual inline routing. Do not request skill activation or specify any keyboard, recovery or design checks in the brief.
-
-Report startup and visual fit independently from behavior. Check the two screens for drag selection, orbit separation, arrow nudge, grouped repeats, scene Undo and Redo. Interrupt a drag with Escape or another tab and release late. Check isolated text Undo, project drafts, Send and offline reopening. Save the writing as an edition, move a screen, edit both fields, send and start another message. Restore and test immediate Undo then Redo from each text field, with writing, pose and chat checks. Repeat after typing a fresh edit to assess the history boundary. Check archive recovery after reopening. Keep the blinded interactive pairs, full screen and clean independent tabs, Submit and replay evidence.

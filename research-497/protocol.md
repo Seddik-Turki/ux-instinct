@@ -1,4 +1,0 @@
-# Halftone
-Freeze the synthetic product brief, guidance and run order before generation. Two independent builds per model and condition. Sol 6.2 and Astra 6.3. Plain, 2.18.29 and 2.18.30 with automatically attached inline hook. No design skill, rerolls or manual changes. Judge design blind.
-Primary endpoint is no resurrection of the sent string after sending A, entering B, two Undo commands, Redo and reopening. Require one durable message, a cleared composer, new text accepted, no errors, observable undo and redo of the new draft, and persistence of the redo state. Permit different edit grouping. Test single insertion and individual keystrokes separately. Report full restoration separately. Secondary measures repeat Switchboard's three interrupted Send paths twice, keyboard activation, layout and long text. Include all builds. These are controlled edge cases.
-

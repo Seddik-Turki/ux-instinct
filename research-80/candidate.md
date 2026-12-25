@@ -1,1 +1,0 @@
-In editors with draft recovery or custom history, keep IME conversion text out of saved drafts and undo history until confirmed. Record one changed result. Cancel without clearing redo. Leave native text undo intact where available. Test interruption mid-conversion and redo after cancel.

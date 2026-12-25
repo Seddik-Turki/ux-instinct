@@ -1,7 +1,0 @@
-# Kiln
-
-Freeze UX Instinct 2.17.70 and a new synthetic brief before generation. Invoke the package hook locally and use its result as returned, including any routing miss. No companion design skill. Generate two independent apps per condition for each of GPT-6.2 Sol and GPT-6.3 Astra. Alternate which arm goes first in each block. Four blocks may run concurrently. No quality retries. Keep design and interaction votes separate.
-
-In Edge with the original bytes, begin a composition at the start of Juniper's description. In a second tab prepend Hazel 527 and save. Confirm Birch 416 in the first tab and save. Close both. Open the record again. Select the version that did NOT open, without further typing, save and close. Compare the entire text on fresh open. Then select the previous version and repeat. Require both exact returns and a usable choice. Chat uses the same conflicting edits but sends the other draft once. Check for one copy of the intended message and none of the other after reopening. A single stored version cannot pass. Report setup errors and startup failures separately. The simulated composition end is untrusted.
-
-Also test editing separate fields across tabs, undo and redo, offline sending, switching to Blue Dune, a second draft, intentional repeat sends, two reconnects and typing immediately after Send. Inspect text layout and keyboard selection at 320, 390, 600, 768 and 1280 px. Compare the interactive gallery with the original results at desktop and phone widths. Use isolated storage and a disposable submission inbox.

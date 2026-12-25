@@ -1,3 +1,0 @@
-# Cancel a physical drag while another edit is redoable
-
-Eight unmodified Leafpress apps from study 488. Use only automatic and plain conditions. In fresh desktop Edge contexts adjust the second flap by keyboard, undo it at the same slider and drag the first flap using the original measured grip. Interrupt the drag by Escape or switching to an idle blank tab and back. Move again and release. Redo the second flap adjustment from its slider and reopen. Score each intermediate pose, require an actual drag, check trusted events, preserve failures. Separate the initial Undo prerequisite from drag cancellation and redo retention. An idle blank tab prevents a second app from affecting storage. These are new diagnostic interactions with existing generations, not fresh models.

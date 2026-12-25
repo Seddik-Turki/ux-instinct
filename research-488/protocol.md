@@ -1,7 +1,0 @@
-# Leafpress
-
-One new synthetic product brief, no UX instructions. The 2.18.27 inline hook initially chose chat alone. We fixed recognition of physical folds and plural texts before generation. The brief was used for router development, so it is not held out for activation. No generated output was inspected before freezing. Reviewers see blind pairs. Treat all results as exploratory.
-
-Generate two independent runs per condition on Astra 6.3 and Sol 6.2. Control gets the brief alone. Prior gets automatic inline routing from 2.18.28. Nudge gets that same automatic routing plus five matching paragraphs from commands.md when the relevant cues fire. Both skill arms use the same router. This measures supplied optional context, not voluntary file discovery. No additional design skill. No rerolls.
-
-Primary outcome is correct chat behavior across a held Send with an idle peer and a peer changing the draft, each repeated twice. Require unchanged sends once and durable, no replacement sent on release, draft preserved, fresh click sends once. Report missing shared state separately. Test ordinary send history, two-field edits and Undo before or after a peer changes another field, both close orders, and held arrow Undo with and without a second flap changed in a peer tab. Test physical drag interrupted by remote arrow. Review desktop, split and phone layouts and provide interactive comparisons with fullscreen, standalone tabs, saved local votes and replays. Separate design preference from behavior. Preserve invalid builds in the denominator.

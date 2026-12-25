@@ -1,9 +1,0 @@
-# Sunyard · restored chat and editing on a rooftop
-
-Freeze the brief, versions, inline hook outputs and plan before generation. Use identical synthetic prompts on GPT-6.2 Sol and GPT-6.3 Astra, each twice under three conditions. Plain, 2.18.14 and 2.18.15. No additional design skills, no rerolls. The generated HTML files are the only scored apps. Retain startup failures in the galleries and report separately from unavailable interactions.
-
-Primary outcome per app is restoring Order 84 from a closed tab, clicking Send and seeing the draft empty and exactly one sent copy after reopening. Record Enter in a separate context, treating an intentional multiline newline separately. After sending, type Next 95, Undo twice and Redo. Check that only Next 95 returns. Include failures to restore in the end-to-end denominator. Test a second tab sending a shared draft and the first tab beginning a new one.
-
-Secondary tasks use the paired trials of 437. Same-field or same-panel edits in two tabs, wait vs Ctrl+Z. Distinguish preserving a later edit from selectively undoing the earlier edit. Check independent writing, chat and panel changes, edition restore then typing with Undo and Redo, independent panel edits, keyboard tap and hold, interruption with Escape and tab switch, and late pointer release. Include the 441 pending Redo protocol in assisted builds where supported. Calibrate horizontal or vertical gestures on visible geometry and retain diagnostics. If real drags are unavailable, mark the missing steps. Do not score a numeric change as a drag. Record widths of 390, 680 and 1280 CSS pixels.
-
-Use original browser contexts for scoring. Provide blind plain vs candidate and previous vs candidate interactive galleries with full screen, new tab, locally submitted votes and replays. Keep browser evidence and human votes separate. One new app with repeated generations is an exploratory check.

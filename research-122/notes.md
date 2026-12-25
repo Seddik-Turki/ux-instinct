@@ -1,3 +1,0 @@
-Both two-tab passes agreed for all eight builds. These repeats check consistency on the same artifacts. They do not increase sample size. Only five builds allowed editing both fields together. Every one failed the interleaved undo check, even though all eight passed the simpler single-field sequence.
-
-The live gallery accepted typing and reopened the method in all 16 mobile and desktop checks. Drafts returned in 12 of 16. No page overflow was detected. One app had a 13px Edit recipe label with measured contrast of 1.11 to 1 at 390, 600 and 1280 pixels. The visual defect remains in the original for blind review. These checks cannot rule out text collisions in other states or establish design preference.

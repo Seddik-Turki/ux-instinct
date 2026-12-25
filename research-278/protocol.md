@@ -1,6 +1,0 @@
-# Tideline
-
-New synthetic dispatch brief. Freeze UX Instinct 2.17.64 before any generations or activation checks. Two runs per arm per model on GPT-6.2 Sol and GPT-6.3 Astra. Reverse arm order. Identical prompt. Let the shipped inline hook choose guidance, preserving partial and missed activation. No design companion. Keep failed apps. No regeneration for quality. Mask sides and vote on design separately.
-
-Primary trial in a fresh offline Edge context. Use the first active departure. Insert a unique prefix in its briefing. Save if required. Turn the simulated network offline, type a chat message, send it, begin a second draft. Open a different departure. Check isolation of the message, notes and new draft. Return, reload and reconnect. Check for one copy of sent text, exact restored draft and full original briefing plus prefix. Record pending status separately. Do not infer backend delivery from a simulated transcript.
-Secondary trial. Open a second tab before the send. Send and start a new draft from the first. Edit notes from the second. Close the first then second tab, reopen and check all three pieces of state. Record local undo and redo independently. Check phone, split view and desktop fit. Preserve original generated files for measurements. Interactive previews may adapt storage for isolation.

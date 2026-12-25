@@ -1,3 +1,0 @@
-# Reload while placing an exhibit
-
-Each of 12 unique Strata builds from rounds 270 and 275 gets a clean offline browser context. Drag the blue planet, release, then reload. Find the blue planet afresh, start a second drag and reload before releasing. The desired state is the last committed position. Track storage of the first change separately from rollback of an uncommitted preview. A reset to defaults on both reloads is a persistence miss. The original brief did not require persistence, so this is a supplementary test of the new guidance. Keep controls in the results once. Compare the two assisted revisions interactively.

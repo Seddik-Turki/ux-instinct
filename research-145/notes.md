@@ -1,7 +1,0 @@
-## Reading the results
-
-The four new builds use the frozen 2.17.27 inline response. The other eight are historical comparisons. Each cell counts builds, with the same app, model and run ordinal paired across versions. Some tests require both editors to be open at once. A smaller denominator indicates limited eligibility. The comparison does not estimate visual preference or automatic activation in a user's installation.
-
-After the primary assessment we tried typing a second draft 400 ms after clicking Send, online and offline. Two revised builds delivered the first message once but lost some or all of the next draft. The keystroke traces show focus on the document body or the Send button. Another exploratory check replaced an inherited draft in a second tab. The first failed assertion is preserved in .stale.invalid. The instrumented replay confirmed the replacement selection and an older value returning. It counts as a failure. Study 147 investigates these cases separately.
-
-One revised build extended 4 px beyond the 320 px viewport. A raw opaque sandbox also exposed a storage access error. With the gallery storage adapter all four started. The gallery replay covered 2,304 steps across two comparisons and two widths. The live typing and reopening test found missing chat drafts on two unassisted builds at both widths. Disposable ballots exercised partial save, revision, failure, retry and new ballot. Human judgments remain separate. Dependencies include earlier local study folders and the local review server.

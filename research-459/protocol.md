@@ -1,5 +1,0 @@
-# Does provisional typing escape the field?
-
-Reuse all 12 unchanged Foldline builds. One fresh offline Edge context per field (proposal or chat). Move the left hinge by the calibrated drag. Insert Anchor 37. at the start of the field and confirm the committed baseline. Begin a replacement-free composition with さくら using the browser debugging protocol. Inspect the visible field, provisional marker in top-level localStorage, pose and chat log after a pause. Commit 桜, Undo once and Redo once without a click, close and reopen. Observe all steps. Repeat confirmed leakage in new contexts.
-
-A preedit in localStorage before commit is a disclosure to same-origin readers even if later overwritten. A negative snapshot does not rule out earlier transient writes or alternate encodings. Check exact text and pose separately. Do not treat a missing prerequisite or unsupported action as evidence of protection. This exercises browser composition, without OS keyboard candidate UI or crash simulation. No changes to 449.

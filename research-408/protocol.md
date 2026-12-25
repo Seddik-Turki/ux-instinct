@@ -1,4 +1,0 @@
-# Folio · independent transfer test
-Freeze the brief and unmodified 2.18.4 automatic hook output before generation. Same task twice per model, alternating arm order. GPT-6.3 Astra and GPT-6.2 Sol. No rerolls or repairs, no tools or extra style prompts. Compare anonymous paired builds live in the review hub. Separate visual preference from functional evidence.
-
-Test startup and narrow screen fit. Write in both fields and chat. Check focused Undo and Redo without disturbing siblings. Save a named or identifiable edition, edit both fields, send a chat message and draft another. Restore the earlier edition. Verify both bodies, the sent message and unsent draft. Check recovery of the displaced edition, separately from Ctrl+Z, and reload durability. Switch entries and close the tab during editing. Track inaccessible actions and separate untested cases from failures. Record exact values, hashes and screenshots. Test full screen, separate tabs and disposable local voting.

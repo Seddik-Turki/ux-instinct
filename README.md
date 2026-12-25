@@ -1,47 +1,62 @@
 # UX Instinct
 
-Teach AI agents how users intuitively expect software to behave, even when those behaviors were never explicitly requested.
+**Teach AI agents how users intuitively expect software to behave, even when those behaviors were never explicitly requested.**
 
-A 3D viewer can look finished and still feel awkward when pressing **F** does nothing. A chat can look beautiful until rotating a phone hides the last line of a draft. UX Instinct helps coding agents catch those moments while leaving visual decisions to your design system.
+You ask an agent for a 3D viewer. It builds a beautiful scene with a fullscreen button. You press **F** out of habit. Nothing happens.
 
-[Install guide](research-532/release/INSTALL.md) · [Skill](research-532/release/ux-instinct/SKILL.md) · [Sources](research-532/release/SOURCES.md) · [Study protocol](research-530/protocol.md)
+UX Instinct helps your coding agent catch details like that. It works alongside your design skill, keeps the visual direction intact, and checks the interactions that matter for the app you’re building.
 
-## Try it locally
+## Install
 
-Clone this repository and use Python 3.10 or newer. From the repository root, preview which guidance a brief activates offline.
-
-~~~sh
-cd research-532/release
-echo "Build a team messenger with message search" | python package/route.py inline
-~~~
-
-Choose one way to use the skill.
-
-- **Portable** — Copy the entire [ux-instinct folder](research-532/release/ux-instinct) into your agent’s skills directory, including references and scripts.
-- **Automatic activation in Codex** — From the same release directory, run `python install.py "/path/to/project" --inline`. Review the project hook in `/hooks`. To remove it, run `python install.py "/path/to/project" --remove`.
-
-Keep your design skill enabled. Try a normal product brief and inspect the resulting interactions. For example, check whether a fullscreen shortcut still lets someone type the letter in a text field.
-
-## Judge the design yourself
-
-From the repository root, run the local review server.
+For agents that discover skills in `.agents/skills`, run this from your project root.
 
 ~~~sh
-python review-hub/server.py --open
+git clone --depth 1 https://github.com/Seddik-Turki/ux-instinct.git .agents/skills/ux-instinct
 ~~~
 
-Open [the eight blind pairs](http://127.0.0.1:48731/530/Review). Pick the design you prefer first, then try both apps and record each outcome. Use the standalone view to judge full-size layouts. Submit saves to a local SQLite database under `review-hub/private/`. No hosted model calls are needed for review.
+For other agents that support [SKILL.md](SKILL.md), [download the ZIP](https://github.com/Seddik-Turki/ux-instinct/archive/refs/heads/main.zip), extract it, and place the folder in your agent’s skills directory as `ux-instinct`. Keep the references and scripts together.
 
-The gallery compares **2.18.40** with an unassisted baseline on Sol 6.2 and Astra 6.3. Two apps × two models × two repetitions × two conditions produced 16 builds. The [2.18.41 candidate](research-532/README.md) followed that study and has yet to be tested in a fresh blind comparison. Automated checks cannot establish a human design preference.
+Start a new session and use your usual brief. If your agent needs an explicit instruction, try this.
 
-## Development
+> Use UX Instinct to review my chat app. Keep the current design and test the main interaction on a phone.
 
-Run `python -X utf8 -m unittest discover` from `research-532/release` to test the candidate. From the repository root, `python research-536/test.py` tests scoring with simulated ballots.
+## What it checks
 
-The numbered research directories preserve experiments, tooling and notes. Begin with [the current package](research-532/release), [the browser checks](research-534/README.md) after voting, or [the earlier project history](HISTORY.md). Historical links may refer to local downloads, screenshots and generated galleries omitted from Git. The raw research corpus, private ballots and hosted execution logs remain local. Historical generation scripts can incur charges if run.
+| When you build… | Try this |
+| --- | --- |
+| A 3D viewer | Toggle fullscreen from the viewer, then type **f** into a search field. Only the first action should change the view. |
+| A chat app | Type a long draft and rotate the phone. Can you still see the caret, the latest message and Send? |
+| A dashboard | Select several rows, apply a bulk action and undo it. Check exactly which rows changed. |
+| A document editor | Undo an edit while typing. Check that the editor handles it without changing the surrounding app. |
 
-## Archive
+The agent starts with your brief and visual design. It selects checks for supported actions, tries the flow, and compares the screen before and after. The [interaction catalog](scripts/library.json) stays on disk until needed.
 
-[Download the 2.18.41 candidate](research-532/UX-Instinct-v2.18.41-candidate.zip) or [inspect the exact 2.18.40 build used in the gallery](research-530/UX-Instinct-v2.18.40-candidate.zip). Older blind rounds [518](http://127.0.0.1:48731/518/Review), [519](http://127.0.0.1:48731/519/Review) and [522](http://127.0.0.1:48731/522/Review) are also available while the local server runs.
+## Optional automatic activation in Codex
 
-The top-level skills directory is an early prototype. Use the current release linked above. Some early launch scripts depend on private local session identifiers and are omitted. The dashboard study includes [Shadcn Admin’s MIT notice](field/dashboard/LICENSE).
+If you prefer a project hook, use this **instead of** installing the skill above. Run it from a separate checkout with Python 3.10 or newer.
+
+~~~sh
+git clone --depth 1 https://github.com/Seddik-Turki/ux-instinct.git
+cd ux-instinct
+python install.py "/path/to/project" --inline
+~~~
+
+Review the command in `/hooks`. The hook reads each submitted prompt locally and adds brief guidance for matching English requests. The router makes no network calls and stores no prompts. Your agent still processes the request as usual.
+
+Preview the guidance offline.
+
+~~~sh
+echo "Build a team messenger with message search" | python scripts/route.py inline
+~~~
+
+To uninstall the hook, run this from the same checkout.
+
+~~~sh
+python install.py "/path/to/project" --remove
+~~~
+
+## Contribute
+
+Found an interaction your agent missed? [Open an issue](https://github.com/Seddik-Turki/ux-instinct/issues/new) with the brief, the action you tried and what you expected to happen.
+
+[MIT License](LICENSE)

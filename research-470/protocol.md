@@ -1,5 +1,0 @@
-# A remote edit interrupts an unfinished adjustment
-
-Use all 12 unmodified Beamroom builds, two matched paths per build in fresh offline Edge contexts. Open tab 2 before typing an unsent chat draft in tab 1. In tab 1 start a left-door drag, leave it held, and activate tab 2. Type a rigging note. Return to tab 1. Move and release the pointer late. In one path pause. In the other type an independent lighting plan edit. Close both tabs. Open a fresh visit for each field and check the angles and unsent draft. Use actual tab visibility transitions.
-
-Check the anchor draft, second tab's note, optional first tab's plan, both door angles and unsent status separately. Require a real initial drag for cancellation eligibility. A missing note in a fresh visit after a later plan edit is attributable to that path only if the corresponding pause trial retains it. Note loss shared by both paths is distinct. Record app exceptions even when captures finish. A missing marker is not proof that recovery via history is impossible. Repeat differential losses without changing the study. These tests are supplementary, with independent blind galleries.

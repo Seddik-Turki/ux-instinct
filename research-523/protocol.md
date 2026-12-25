@@ -1,5 +1,0 @@
-# Opening design critique
-
-Rate each code once with the corresponding desktop and portrait views together at half size. The code is shuffled across the 36 existing outputs and hides model and condition during rating. The reviewer is the same AI assistant that previously saw landscape views and some other frames. Recognition is possible. This is an exploratory visual critique, separate from the user ballots.
-
-Use three dimensions, 0 impaired, 1 adequate with reservations, 2 strong. H is the order of attention. Can you locate the active conversation or object before competing decoration and secondary tools? C is composition. Do typography, spacing and color give the app a coherent visual identity? R is responsive continuity. Does the smaller view retain the primary content and its main action without obvious obstruction? Score broad composition at preview scale. Recheck potential clipping and close calls at native scale before decoding. A visible scroll boundary alone is not a defect. Record a concrete observation. Report each dimension separately, plus paired sums as a descriptive screen. No significance test, no human preference inference.

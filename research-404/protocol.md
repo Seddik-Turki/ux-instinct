@@ -1,5 +1,0 @@
-# Knuckle · transfer test
-
-Unseen synthetic brief. Frozen 2.18.4 candidate. Automatic hook-inline selection. No manual topic choice, design add-on, tools, UX checklist in the brief, rerolls or repairs. Two samples per arm per model, Astra 6.3 and Sol 6.2. Preserve all original outputs. Blind interactive pairs by model and repetition, live full screen and new tab, replay and local submission.
-
-Test joint isolation by dragging each visible arm at a point away from its pivot in the starting view. Measure both angle readouts. Test cancellation with Escape followed by further motion, release and reload, and undo/redo after committing. Separately test slider arrows when present. Use calibrated coordinates on each app, record inaccessible or ambiguous gestures. Check whether both copy fields and the draft survive movement. Check independent introduction/rationale Undo after writing in all three fields, prototype switching, immediate close recovery, delivery in another tab, stale retry and intentional repeat, and newer typing. Record original startup failures and separate diagnostic measurements. Never infer visual preference from mechanics.

@@ -1,5 +1,0 @@
-# Default camera and panel picking
-
-A diagnostic motivated by a panel that was almost edge-on in one fresh Sunyard result. Use only that original and a paired copy with the default azimuth reflected from 0.64 to π − 0.64 radians. Keep the elevation, angles, artwork, scale and controls fixed. No edits to the main benchmark. This is a human-directed implementation test, separate from the generated model results.
-
-At desktop, split and phone widths, scroll the scene into view if needed. Use browser hit testing over the SVG scene at two CSS-pixel intervals. Count sampled points where the innermost visible element belongs to panel A or B. Report approximate pickable area and the span of the contiguous target near the center of each panel. Test actual initial drags near the front surface. Record pointer targets, whether unrelated controls moved, and the angle after release. A larger target cannot establish visual preference or user success rates. Supply a blind gallery and check its snapshots.

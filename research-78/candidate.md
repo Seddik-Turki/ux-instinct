@@ -1,1 +1,0 @@
-While an IME conversion is active, keep provisional text local to the composer. Do not sync, queue or send it. Protect the conversion from incoming updates. Publish only confirmed edits. Test a second tab, cancellation and a normal send afterward.

@@ -1,1 +1,0 @@
-# Unmodified gallery guard.

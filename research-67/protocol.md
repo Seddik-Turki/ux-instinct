@@ -1,4 +1,0 @@
-# Block
-Compare the unmodified stage starter with or without the portable package and unchanged Relay guide. Reverse order across two models. No skill request. Run native offline browser checks at 390 and 1280 CSS pixels. Preserve raw output and score only visible interactions. One pair per model. No visual winner without ballots.
-
-Pick Ruby and drag from an interior point after orbit and resize. Use rendered color masks for the moving piece and the other pieces. Evaluate screen-space displacement and camera drift separately. Reset the view and inspect displayed coordinates. Test interrupted object movement with a real pointer drag and synthetic window blur or pointer cancellation before moving farther. Test keyboard fullscreen entry and exit, Fit and selection. Capture interactions separately from appearance voting. Record unresolved observations and avoid conflating viewport repeats with new generations.

@@ -1,3 +1,0 @@
-# Short screens and orientation changes
-
-Use the 16 unmodified messaging apps in visual round 507. For each app, enter a four-line draft at 390 × 844. Keep the same page and focused draft while reducing height to 430, rotating to 680 × 360, then restoring the original size. No refocusing, manual scroll or scroll-into-view after typing. Inspect horizontal overflow, the draft, focus, the Send button center and four inset hit points, and whether the transcript still has visible space. Retain matched captures. A layout viewport resize is a stress test, not an emulation of a native keyboard or device. No aesthetic score is assigned. Use matching viewport and state across sides.

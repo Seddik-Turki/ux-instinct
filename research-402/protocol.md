@@ -1,5 +1,0 @@
-# Relay · cross-tab send retest
-
-Freeze candidate 2.18.4. Generate two new assisted samples each with GPT-6.3 Astra and GPT-6.2 Sol, same 398 prompt, automatic inline cue, no design add-on, no retries. Use the unchanged four 398 controls and their native measurements after hash verification. Known case, targeted test. No global deployment.
-
-Preserve the three-field Undo, story switching, close and reopen, Send and linked-tab checks. Also check what happens if a second tab sends a shared draft while the first field is focused, whether a stale retry can create duplicates, and whether typing identical text again results in a second distinct message. Probe newer typing while the other tab submits the old version. Separate truly overlapping edits from sequential writes by verifying what the sender had at click time. Capture results in offline contexts without mutating the original outputs. Keep all pairs interactive and blind with full screen, independent tabs and local voting. Count separately cases in which no shared draft was available. No human visual preference inferred.
