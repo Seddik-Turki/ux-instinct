@@ -16,3 +16,10 @@ iframe{display:block;width:100%;height:clamp(505px,57vh,700px);border:none;backg
 @media(max-height:860px) and (min-width:901px){.heading{margin:18px 0 15px}h1{font-size:43px}.heading p{margin-top:5px}.task{margin:16px 0 12px}.bar{height:43px}header .wrap{height:54px}}
 @media(max-width:600px){.stage[data-example=editor] iframe:not(:fullscreen){width:100%;height:640px;zoom:.65}.stage[data-example=grid] iframe:not(:fullscreen){margin-top:12px}.stage[data-example=todo] iframe:not(:fullscreen){height:555px}}
 
+
+nav{flex-wrap:wrap;justify-content:center}
+nav a{padding-inline:14px}
+@media(max-width:1040px) and (min-width:611px){nav a{padding-inline:10px;font-size:13px}}
+@media(max-width:610px){nav a{padding-inline:5px}nav a:last-child{grid-column:1/-1}}
+@media(max-width:1150px) and (min-width:901px){.stage[data-example=chat] iframe:not(:fullscreen){zoom:.75;height:690px}}
+@media(max-width:610px){.stage[data-example=chat] iframe:not(:fullscreen){zoom:.6;height:810px}.stage[data-example=board] iframe:not(:fullscreen){zoom:.78;height:625px}}

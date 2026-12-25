@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Try UX Instinct on TodoMVC, CodeMirror, Vue and Three.js. Test four interactions before and after changing the behavior.">
+<meta name="description" content="Try seven interactive examples including Excalidraw, a React storefront and Socket.IO chat. Compare behavior with the same design.">
 <title>UX Instinct · Interaction lab</title>
-<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="lab.css?v=7"><link rel="icon" href="mark.svg">
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="./"><img src="mark.svg" alt="" width="30" height="30">UX Instinct</a>
@@ -11,6 +11,9 @@
 <main class="wrap">
 <div class="heading"><h1>Same design. <em>Different behavior.</em></h1><p>Try the same task in two live versions of an open-source app.</p></div>
 <nav aria-label="Examples">
+<a href="#board"><svg viewBox="0 0 24 24"><path d="m3 21 5-1L21 7l-4-4L4 16zM14 6l4 4M4 16l4 4"/></svg>Excalidraw</a>
+<a href="#cart"><svg viewBox="0 0 24 24"><path d="M2 3h3l3 12h11l3-9H6M10 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0m10 0a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>React Cart</a>
+<a href="#chat"><svg viewBox="0 0 24 24"><path d="M21 13a4 4 0 0 1-4 4h-6l-7 4V7a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4zM8 8h9M8 12h6"/></svg>Socket.IO Chat</a>
 <a href="#todo"><svg viewBox="0 0 24 24"><path d="M3 6l2 2 4-5M3 17l2 2 4-5M13 6h8m-8 11h8"/></svg>TodoMVC</a>
 <a href="#grid"><svg viewBox="0 0 24 24"><path d="M2 4h20L12 21Z M7 4l5 9 5-9"/></svg>Vue Grid</a>
 <a href="#editor"><svg viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>CodeMirror</a>
@@ -28,5 +31,5 @@
 <template id="panel"><article><div class="bar"><div><span class="dot"></span><b></b><small></small></div>
 <div><button class="full" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button><a class="out" target="_blank" rel="noopener" title="Open as a standalone page"><svg viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14M9 5H4v15h15v-5"/></svg></a></div></div>
 <iframe allow="fullscreen" allowfullscreen></iframe></article></template>
-<script type="module" src="lab.js"></script></body></html>
+<script type="module" src="lab.js?v=7"></script></body></html>
 

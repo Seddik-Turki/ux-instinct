@@ -1,0 +1,52 @@
+import React from 'react'
+import {createRoot} from 'react-dom/client'
+import {Excalidraw,convertToExcalidrawElements,serializeAsJSON} from '@excalidraw/excalidraw'
+import '@excalidraw/excalidraw/index.css'
+const patch=new URLSearchParams(location.search).get('mode')==='after'
+const key='ux-instinct:board:1'
+const shape=(type,x,y,width,height,color,label)=>({type,x,y,width,height,backgroundColor:color,fillStyle:'solid',strokeColor:'#34334e',roughness:1.2,roundness:{type:3},label:{text:label,fontSize:20,strokeColor:'#24223b'}})
+const link=(x,y,dx,dy)=>({type:'arrow',x,y,points:[[0,0],[dx,dy]],strokeColor:'#524e73',strokeWidth:2})
+const scene=convertToExcalidrawElements([
+ shape('rectangle',20,40,150,70,'#e5dbff','Sketch'),
+ link(180,75,71,0),shape('rectangle',260,40,150,70,'#a5d8ff','Build'),
+ link(335,118,0,50),shape('rectangle',260,180,150,70,'#ffec99','Review'),
+ link(251,214,-70,0),shape('rectangle',20,180,150,70,'#b2f2bb','Ship')
+])
+// Identical rough strokes on both runs.
+scene.forEach((item,i)=>{item.seed=7241+17*i})
+let initial={elements:scene,scrollToContent:true}
+if(patch)try{
+ const data=JSON.parse(sessionStorage.getItem(key))
+ if(Array.isArray(data?.elements))initial={...data,scrollToContent:true}
+}catch{}
+let api, initialized=false
+function save(){
+ if(!api||!patch||!initialized)return
+ try{
+  const text=serializeAsJSON(api.getSceneElements(),api.getAppState(),api.getFiles(),'local')
+  sessionStorage.setItem(key,text)
+  window.boardSaved=true
+ }catch{ window.boardSaved=false }
+}
+function change(els,state){
+ if(state.isLoading||!api)return
+ if(!initialized&&!els.length)return
+ initialized=true
+ const version=els.map(e=>e.id+':'+e.versionNonce).join('|')
+ if(version!==change.last){change.last=version;save()}
+ window.boardReady=true
+}
+window.addEventListener('pagehide',save)
+window.addDecision=()=>{
+ const elements=api.getSceneElements()
+ const maxY=Math.max(250,...elements.map(e=>e.y+e.height))
+ const more=convertToExcalidrawElements([link(95,maxY+9,0,44),shape('rectangle',20,maxY+66,150,68,'#ffc9c9','Follow up')])
+ more.forEach((e,i)=>{e.seed=9135+i})
+ api.updateScene({elements:[...elements,...more]})
+ api.scrollToContent(api.getSceneElements(),{fitToContent:true,maxZoom:1,animate:false})
+ save()
+}
+createRoot(document.getElementById('root')).render(<Excalidraw initialData={initial}
+ excalidrawAPI={value=>{api=value;window.board=api}}
+ onChange={change} UIOptions={{canvasActions:{loadScene:false,export:{saveFileToDisk:true},saveToActiveFile:false},tools:{image:false}}}
+ handleKeyboardGlobally={false} />)

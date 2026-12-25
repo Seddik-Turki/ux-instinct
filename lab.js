@@ -1,4 +1,4 @@
-import {cases} from './cases.js'
+import {cases} from './cases.js?v=7'
 const $=s=>document.querySelector(s)
 const delay=ms=>new Promise(r=>setTimeout(r,ms))
 const stage=$('.stage'), run=$('#run'), status=$('#feedback')
@@ -6,7 +6,7 @@ let active, version=0
 const frames=()=>Array.from(stage.querySelectorAll('iframe'))
 const windows=()=>frames().map(f=>f.contentWindow)
 async function loaded(current){
- for(let n=0;n<160;n++){
+ for(let n=0;n<600;n++){
   if(current!==version)return
   if(windows().every(w=>cases[active].ready(w)&&w.document.readyState==='complete'))return
   await delay(100)
@@ -17,7 +17,7 @@ async function reload(current){
  await delay(850)
  if(current!==version)return
  const wait=frames().map(f=>new Promise((resolve,reject)=>{
-  const t=setTimeout(()=>reject(new Error('Reload timed out. Use Reset.')),16000)
+  const t=setTimeout(()=>reject(new Error('Reload timed out. Use Reset.')),60000)
   f.addEventListener('load',()=>{clearTimeout(t);resolve()},{once:true})
  }))
  windows().forEach(w=>w.location.reload())
@@ -53,7 +53,7 @@ async function show(){
  run.textContent=c.run;run.disabled=true
  status.textContent='Loading both versions…'
  $('#source').innerHTML='<a href="https://github.com/'+c.repo+'" target="_blank" rel="noopener">Original source ↗</a>'
- $('#detail').innerHTML='<p>'+c.detail+' <a href="'+active+'/after.js">Read the change ↗</a></p><p>'+c.fact+' <a href="'+c.ref+'">'+c.label+' ↗</a></p>'
+ $('#detail').innerHTML='<p>'+c.detail+' <a href="'+active+'/'+(c.patch||'after.js')+'">Read the change ↗</a></p><p>'+c.fact+' <a href="'+c.ref+'">'+c.label+' ↗</a></p>'
  stage.replaceChildren()
  stage.dataset.example=active
  panel('before','Before','Original behavior')
@@ -73,9 +73,9 @@ run.onclick=async()=>{
  finally{if(current===version)run.disabled=false}
 }
 $('#reset').onclick=()=>{
- if(active==='editor'){
+ if(['editor','board','cart'].includes(active)){
   frames().forEach(f=>f.remove())
-  try{sessionStorage.removeItem('ux-instinct:active-line:1')}catch{}
+  try{sessionStorage.removeItem('ux-instinct:'+(active==='editor'?'active-line':active)+':1')}catch{}
  }
  show()
 }

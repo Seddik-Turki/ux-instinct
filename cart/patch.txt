@@ -1,0 +1,76 @@
+import {useLayoutEffect,useRef} from 'react'
+import {useCartContext} from './contexts/cart-context/CartContextProvider'
+import useCartTotal from './contexts/cart-context/useCartTotal'
+import catalog from './static/json/products.json'
+const key='ux-instinct:cart:1'
+const enabled=new URLSearchParams(location.search).get('mode')==='after'
+export function useRecovery(){
+ const {products,setProducts,isOpen,setIsOpen}=useCartContext()
+ const {updateCartTotal}=useCartTotal()
+ const focus=useRef<HTMLElement|null>(null)
+ useLayoutEffect(()=>{
+  if(!enabled)return
+  try{
+   const items=JSON.parse(sessionStorage.getItem(key)||'[]')
+   const rows=items.flatMap(({id,quantity})=>{
+    const item=catalog.data.products.find(p=>p.id===id)
+    return item && Number.isSafeInteger(quantity) && quantity>0 && quantity<=99999 ? [{...item,quantity}]:[]
+   })
+   if(rows.length){setProducts(rows);updateCartTotal(rows)}
+  }catch{}
+  function remember(e:Event){
+    const target=(e.target as Element).closest('button,[tabindex="1"]') as HTMLElement
+    if(target?.matches('[data-drawer]') && !document.querySelector('[role=dialog]'))focus.current=target
+    if(target && !document.querySelector('[data-drawer]')?.parentElement?.contains(target))
+      focus.current=target
+  }
+  document.addEventListener('click',remember,true)
+  document.addEventListener('keyup',remember,true)
+  return ()=>{document.removeEventListener('click',remember,true);document.removeEventListener('keyup',remember,true)}
+ },[])
+ useLayoutEffect(()=>{
+  if(!enabled)return
+  try{
+   if(products.length)sessionStorage.setItem(key,JSON.stringify(products.map(({id,quantity})=>({id,quantity}))))
+   else sessionStorage.removeItem(key)
+  }catch{}
+ },[products])
+ useLayoutEffect(()=>{
+  if(!enabled)return
+  const toggle=document.querySelector('[data-drawer]') as HTMLButtonElement
+  toggle.setAttribute('aria-label',isOpen?'Close cart':'Open cart')
+  if(!isOpen){
+   const previous=focus.current
+   focus.current=null
+   if(previous?.isConnected)previous.focus({preventScroll:true})
+   return
+  }
+  const panel=toggle.parentElement!
+  panel.setAttribute('role','dialog')
+  panel.setAttribute('aria-label','Shopping cart')
+  panel.setAttribute('aria-modal','true')
+  const siblings=Array.from(panel.parentElement!.children).filter(el=>el!==panel) as HTMLElement[]
+  siblings.forEach(el=>el.inert=true)
+  toggle.focus({preventScroll:true})
+  function handle(e:KeyboardEvent){
+   if(e.defaultPrevented||e.isComposing)return
+   if(e.key==='Escape'){
+    e.preventDefault()
+    if(!focus.current)focus.current=toggle
+    setIsOpen(false)
+   }
+   if(e.key==='Tab'){
+    const targets=Array.from(panel.querySelectorAll<HTMLButtonElement>('button:enabled'))
+    const first=targets[0],last=targets.at(-1)!
+    if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus()}
+   }
+  }
+  document.addEventListener('keydown',handle)
+  return ()=>{
+   panel.removeAttribute('role');panel.removeAttribute('aria-label');panel.removeAttribute('aria-modal')
+   siblings.forEach(el=>el.inert=false)
+   document.removeEventListener('keydown',handle)
+  }
+ },[isOpen])
+}

@@ -1,4 +1,6 @@
+import {extended} from './extended.js'
 export const cases={
+ ...extended,
  todo:{
   title:'Recover a cleared task list',hint:'Clear the completed tasks. Then try to bring them back without retyping them.',run:'Clear completed in both',
   repo:'tastejs/todomvc/tree/ff43b02e59dfa604386bb382034b2cd07c2bcd8a/examples/javascript-es5',
