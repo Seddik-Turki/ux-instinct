@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interaction checks · UX Instinct</title>
+<meta name="description" content="Explore the 107 interaction checks in UX Instinct and try them in a live comparison.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="lab.css?v=8">
+<style>
+main.wrap{max-width:860px;padding-bottom:72px}
+.links>a:first-child{display:flex}
+.heading p a{display:inline;color:var(--violet);white-space:nowrap}
+form{display:flex;flex-wrap:wrap;gap:10px}
+input,select{border:1px solid #c8c8d4;border-radius:10px;padding:12px 14px;background:white;color:inherit;font:inherit;min-width:0}
+input{flex:1 1 285px}select{flex:1 1 148px}
+output{display:block;margin:18px 0 12px;color:var(--muted);font-size:14px}
+section{border:1px solid var(--border);border-radius:16px;background:white;overflow:hidden}
+details{border:none;padding:0;scroll-margin-top:20px}
+details+details{border-top:1px solid var(--border)}
+details[open]{background:#f6f5ff}
+summary{display:flex;align-items:center;gap:12px;padding:17px 22px;font-size:16px;list-style:none;line-height:1.45}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline-offset:-4px}
+summary:after{content:'+';margin-left:auto;font:22px/1 system-ui;color:#5445b1}
+details[open] summary:after{content:'−'}
+small{color:#5436d7;background:#ece8ff;padding:3px 8px;border-radius:6px;font-size:12px}
+small.updated{color:#195948;background:#def4ec}
+.copy{padding:0 22px 21px;line-height:1.65;font-size:15px}
+.copy p{margin:0 0 12px}
+.copy div{display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap;font-size:13px}
+code{overflow-wrap:anywhere;font-size:13px;color:#484461}
+[hidden]{display:none}
+@media(max-width:610px){.links a:first-child{display:none}.links .button{padding:8px 11px}input{flex-basis:100%;font-size:16px}summary{padding:15px;gap:8px;font-size:15px}.copy{padding:0 15px 18px}.heading{margin:24px auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="./"><img src="mark.svg" alt="" width="30" height="30">UX Instinct</a>
+<div class="links"><a href="https://github.com/Seddik-Turki/ux-instinct#install">Install the skill</a><a class="button" href="./">← Live demos</a></div></div></header>
+<main class="wrap">
+<div class="heading"><h1>Interaction <em>checks</em></h1>
+<p>Explore the guidance your agent gets from <a href="https://github.com/Seddik-Turki/ux-instinct/blob/d38f518/scripts/library.json">UX Instinct ↗</a></p></div>
+<form role="search">
+<input type="search" placeholder="Search by task, control or keyword" aria-label="Find a check">
+<select aria-label="Filter by change"><option value="">All 107 checks</option><option value="new">15 new</option><option value="updated">13 updated</option><option value="demo">With a live demo</option></select>
+<button type="reset">Reset</button>
+</form>
+<output aria-live="polite">Loading checks…</output>
+<section aria-label="Interaction checks"></section>
+<noscript>Enable JavaScript to filter the checks, or read the <a href="https://github.com/Seddik-Turki/ux-instinct/blob/d38f518/scripts/library.json">skill catalog</a>.</noscript>
+</main>
+<script type="module" src="checks.js?v=8"></script>
+</body></html>

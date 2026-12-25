@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field notebook</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f3ec;color:#1e352d;font:16px/1.5 system-ui,sans-serif}
+main{width:min(600px,94%);margin:clamp(20px,7vh,80px) auto;padding:0 8px}
+header,nav,footer,h2,li time,button{display:flex;align-items:center;gap:10px}
+header{margin-bottom:22px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+header svg{width:36px;height:36px;color:#b44b2c}
+h1{margin:0;font:normal clamp(32px,6vw,42px) Georgia,serif;letter-spacing:-1px}
+button{cursor:pointer;font:600 15px system-ui;border:0;border-radius:9px;background:transparent;color:inherit;min-height:44px;padding:0 16px;justify-content:center}
+button:hover{filter:brightness(.92);text-decoration:underline}
+button:focus-visible,textarea:focus-visible{outline:3px solid #b44b2c;outline-offset:2px}
+nav{padding:4px;background:#e5e7dc;border-radius:12px;gap:4px}
+nav button{flex:1}
+nav [aria-pressed=true]{background:#fffef8;box-shadow:0 1px 4px #0001}
+form{background:#fffef8;margin-top:18px;padding:16px;border:1px solid #ced4c8;border-radius:14px;box-shadow:0 3px 6px #202a2310}
+textarea{display:block;resize:vertical;width:100%;background:transparent;border:0;font:17px/1.55 system-ui;color:inherit;margin-bottom:12px;padding:3px 0;min-height:100px}
+footer,nav,header{flex-wrap:wrap}footer{border-top:1px solid #e3e5dc;padding-top:14px;justify-content:space-between}
+#mic{background:#ecf0e8;padding:0 12px;gap:6px}
+#mic[aria-pressed=true]{background:#fbe2d7;color:#862d14}
+#post{background:#1c5543;color:#fff}
+#post:disabled{opacity:.65;cursor:auto}
+[hidden]{display:none}#cancel{margin-bottom:6px;padding:0;color:#862d14;text-decoration:underline}#status{overflow-wrap:anywhere;color:#804222;font-size:14px}
+#status:not(:empty){margin:0 0 8px}
+h2,time{font-size:12px;text-transform:uppercase;letter-spacing:1.5px}
+h2{margin:28px 0 0}
+h2:after{content:"";height:1px;background:#c9cec5;flex:1}
+ul{margin:0;padding:0;list-style:none}
+li{padding:18px 2px;border-bottom:1px solid #d9dcd3;white-space:pre-wrap;overflow-wrap:anywhere}
+li time{color:#576d60;margin-bottom:6px;font-weight:600;letter-spacing:.8px}
+li time:before{content:"";background:#b44b2c;border-radius:100%;width:6px;height:6px}
+@media(max-width:360px){button{padding:0 10px}form{padding:12px}}
+</style>
+<main>
+<header><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="3" width="22" height="26" rx="3"/><path d="M3 9h6M3 16h6M3 23h6M14 10h9M14 15h6"/></svg><h1>Field notebook</h1></header>
+<nav aria-label="Project rooms"><button aria-pressed="true">Canopy</button><button aria-pressed="false">Tide</button></nav>
+<form>
+<textarea aria-label="Note" rows="3" placeholder="Write a field note…"></textarea>
+<div role="status" id="status">Simulated dictation · No microphone needed</div><button id="cancel" type="button" hidden>Cancel dictation</button>
+<footer>
+<button type="button" id="mic" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg><span>Dictate</span></button>
+<button id="post" disabled>Post note <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+</footer>
+</form>
+<section aria-labelledby="room"><h2 id="room"></h2><ul></ul></section>
+</main>
+<script src="app.js"></script>
+</html>

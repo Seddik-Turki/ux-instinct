@@ -20,6 +20,7 @@ iframe{display:block;width:100%;height:clamp(505px,57vh,700px);border:none;backg
 nav{flex-wrap:wrap;justify-content:center}
 nav a{padding-inline:14px}
 @media(max-width:1040px) and (min-width:611px){nav a{padding-inline:10px;font-size:13px}}
-@media(max-width:610px){nav a{padding-inline:5px}nav a:last-child{grid-column:1/-1}}
+@media(max-width:610px){nav a{padding-inline:5px}.links{gap:12px}.links a{font-size:12px}}
 @media(max-width:1150px) and (min-width:901px){.stage[data-example=chat] iframe:not(:fullscreen){zoom:.75;height:690px}}
 @media(max-width:610px){.stage[data-example=chat] iframe:not(:fullscreen){zoom:.6;height:810px}.stage[data-example=board] iframe:not(:fullscreen){zoom:.78;height:625px}}
+@media(max-width:375px){.git span{display:none}.git{padding:9px}.brand{gap:4px}.links{gap:10px}}

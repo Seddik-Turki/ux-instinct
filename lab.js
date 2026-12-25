@@ -1,4 +1,4 @@
-import {cases} from './cases.js?v=7'
+import {cases} from './cases.js?v=8'
 const $=s=>document.querySelector(s)
 const delay=ms=>new Promise(r=>setTimeout(r,ms))
 const stage=$('.stage'), run=$('#run'), status=$('#feedback')
@@ -52,11 +52,19 @@ async function show(){
  $('#tip').textContent=c.hint
  run.textContent=c.run;run.disabled=true
  status.textContent='Loading both versions…'
- $('#source').innerHTML='<a href="https://github.com/'+c.repo+'" target="_blank" rel="noopener">Original source ↗</a>'
+ const topics={board:['reentry','editor'],cart:['checkout','dialog'],chat:['chat','feed'],todo:['undo'],grid:['search','navigation'],editor:['reentry','edits'],orbit:['media','manipulation'],voice:['voice','chat']}
+ $('#checks').replaceChildren('Related skill checks ')
+ for (const key of topics[active]){
+  const link=document.createElement('a')
+  link.href='checks.html#'+key
+  link.textContent=key
+  $('#checks').append(link,'  ')
+ }
+ $('#source').innerHTML='<a href="https://github.com/'+c.repo+'" target="_blank" rel="noopener">'+(active==='voice'?'Notebook source':'Original source')+' ↗</a>'
  $('#detail').innerHTML='<p>'+c.detail+' <a href="'+active+'/'+(c.patch||'after.js')+'">Read the change ↗</a></p><p>'+c.fact+' <a href="'+c.ref+'">'+c.label+' ↗</a></p>'
  stage.replaceChildren()
  stage.dataset.example=active
- panel('before','Before','Original behavior')
+ panel('before','Before',active==='voice'?'Unguarded demo':'Original behavior')
  panel('after','After','With UX Instinct')
  try{
   await loaded(current)
