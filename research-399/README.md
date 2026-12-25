@@ -1,0 +1,7 @@
+# Separate history for multiple prose fields · 2.18.3 experimental
+
+Relay has an introduction, script and chat. Grouping the first two under one native editing history can redirect or block Undo. In research-398/isolation.py, the one, two and three document fixtures passed 0, 4 and 12 of 12 cases respectively. Each of the three fields was the first target with both empty and populated history, followed by edits in both other fields. The test refocused the target before Undo and Redo via shortcuts or document.execCommand in Edge. Browser menu actions and other engines are untested.
+
+The initial heuristic counted draft and translation as distinct fields, failing six tests. See first/, initial.log and initial.json. The revised rule uses explicit plural field counts, repeated editable language with two writing terms, or coordinated prose pairs. This is an experiment limited to existing inline cues describing two isolated fields. It does not replace rich-text engine behavior. It may still miss implicit fields.
+
+Run patch.py, pack.py and regress.py, then unittest discovery in release and integration.py with the zip. All 221 unit tests, 13 integration briefs and four exclusions passed. Among 103 historical prompts including Relay, only Relay changed, by one character (1253 to 1254). See cue.txt and diff.json. No global installation. Frozen SHA256 f61686bfc4ef762a56e659af32795efd19fe4b8a59b65f08e273c6fb7b1b71b8. This fixture evidence alone does not show better generated apps.

@@ -1,0 +1,8 @@
+apps/
+hosts/
+*.tmp
+*.zip
+__pycache__/
+shots/
+Compare.html
+

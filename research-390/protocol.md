@@ -1,0 +1,5 @@
+# Canopy
+Two repetitions each for GPT-6.3 Astra and GPT-6.2 Sol with and without 2.17.97. Same synthetic brief. Frozen local hook-inline output appended automatically only for assisted builds. This measures routing and context effects, not host installation. No rerolls for broken outputs. Blind review by randomized side with models and conditions withheld until voting.
+
+Record startup, control type, movement from the inspector on held ArrowRight, one Undo and Redo, separate taps, Undo before movement and protection of draft and planting plan. Record discrete inputs separately from sliders. Check drag on visible geometry, cancellation, recovery after reload, and text Undo across fields. Keep failures visible. Report unsupported steps and access issues separately. All tests are repeated measurements within eight apps.
+Amendment before starting this follow-up. Version 2.17.98, tuned on this brief after the 2.17.97 routing miss. Reuse the original four matching controls unchanged and regenerate the four assisted apps only. This is a targeted development comparison. It cannot establish generalization.

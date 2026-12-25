@@ -1,0 +1,5 @@
+The desktop and phone checks used 1280 and 390 CSS pixels. All eight standalone builds fit both page widths. No text collision was confirmed in the initial phone captures. These checks cannot establish a visual winner.
+
+On the native command test, two skill builds handled both Undo steps but failed to redo. One failed from the first Undo. Only the skill build that used separate native editing documents passed all four steps. This is an association in a small sample. The same build required the preview adapter. Another skill build kept the queued text visible until reconnect. It still delivered exactly once and preserved new unsent typing.
+
+Original standalone files are retained for inspection. Use a disposable offline context per build when reproducing tests. The browser probes use isolated contexts and blocking network rules. A failed preliminary browser launch on a blank page was replaced by an offline synthetic page to test the sandbox. All measurements are local. No retries based on quality.

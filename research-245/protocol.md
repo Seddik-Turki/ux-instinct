@@ -1,0 +1,5 @@
+# Resize while dragging
+
+Reuse every Orbit Hall and Kiln build from studies 218 and 227. Pair a fixed 1280-pixel viewport with a fresh, identical browser context narrowed by 240 pixels before release. Preserve height. Drag the blue object 45 pixels right and 21 down, then hold, resize in the second context only, move 2 pixels right, release and test keyboard Undo and Redo. Closing a side panel is simulated by changing the available viewport, with no real panel or device rotation.
+
+Require matching initial and preview coordinates, a blue-only preview, and a trusted movement with the primary button held after the wait. Record changes from preview to resized state and from that state to the final two-pixel movement. Flag a large jump when the total distance from preview to release exceeds 0.75 metre and three times the fixed-width distance. Count restoration to the original pose separately as possible cancellation. Do not confuse screen-space tracking with world-space continuity. Inspect warnings visually. This threshold is an exploratory diagnostic on synthetic examples.

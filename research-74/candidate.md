@@ -1,0 +1,1 @@
+For reversible 3D edits, preview from a snapshot. Commit a changed pose once on the owning pointer’s release. If Escape, cancellation, lost capture or blur interrupts the drag first, restore the pose and preserve redo. Ignore late events from a finished drag. Test move → undo → interrupted drag → redo.

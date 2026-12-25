@@ -1,0 +1,5 @@
+### Standalone HTML startup and composer state
+
+For a standalone app with a classic script, keep app-specific declarations in a local scope. An immediately invoked function expression (IIFE) prevents names such as top and location from colliding with browser globals. Keep event bindings in that scope and use addEventListener. Preserve an existing module boundary or intentional public API. Smoke-test the actual document, including the first render, console, one edit and one drag. A syntax check outside a browser can miss a collision.
+
+When sending consumes a draft, the sent record and cleared composer can share a revision ID. Check the state transition too. After persisting the send, clear exactly the draft that was sent in both the storage model and the visible editor. A revision comparison alone may leave the sent text on screen. Preserve later typing. Check both click and keyboard, one local and one remote send, then Undo twice, Redo and reopen. Require one sent message, no stale text in the next draft, and no resurrection of the retired revision.

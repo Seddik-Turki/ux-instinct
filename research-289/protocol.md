@@ -1,0 +1,3 @@
+# Conflicting drafts
+
+In Edge start a composition on a shared field in one tab. While preedit is active in that tab, enter another edit at the start of the same field in a second tab. Confirm the first composition, save both if applicable, close both tabs and reopen. Use synthetic markers and the exact same initial text. Check both the active value and other drafts a user can reach through the UI. Log raw storage marker presence separately. This probes the browser simulation of ongoing text input. Edge CDP gives an untrusted compositionend even in an empty plain field. Do not infer physical keyboard results. Distinguish setup failures, merged text and conflict choices. Check chat and briefing separately. Preserve all first attempts.

@@ -1,0 +1,10 @@
+### When a visible control is hard to use
+
+At the narrowest target width, inspect any icon that carries an action by itself. Can you tell what it does? Check both the rendered symbol and the accessible name. A menu can have a good name and an empty square on screen. For SVG sprites inspect the referenced shape, viewBox, stroke and fill on the rendered instance. Keep intentional filled artwork intact. Recheck hover, focus and any supported alternate color modes.
+
+When a chat or activity feed has a floating jump action, pause at several scroll positions. Try a reaction or message action beneath it. If it blocks reading or clicking, first reuse available space near the composer or reserve a small strip while the jump action is present. Check for scroll jumps, loss of reading space and overlap as it hides. Do not add a jump action solely for this check.
+
+If browser scripting is available, optionally evaluate [visual-probe.js](../scripts/visual-probe.js) as a function inside the affected frame. It returns candidate rectangles for missing or possibly unpainted local SVG references and controls whose center hits another control. Review the actual pixels and try the action before editing. A normal scroll boundary, an intentionally covered background in a dialog, and a confirmed obstruction have different remedies. This sample misses text-only overlaps, partial coverage away from the center, shadow trees and images drawn on canvas. Keep this probe out of production.
+
+[USWDS icon guidance](https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/icon/guidance/accessibility.md) distinguishes decorative and meaningful icons. [Mozilla Protocol](https://github.com/mozilla/protocol/blob/b453864f121ca58b2540952e857ea7343cfee7af/components/button/button--with-icon.readme.md) discusses color inheritance. The [W3C button example](https://github.com/w3c/wai-aria-practices/blob/7a4a3977f6a6939737a72e12a2845a82d97b446c/ARIA/apg/patterns/button/examples/button.md) shows sizing and paint for a reusable symbol. The jump-action check comes from local app tests.
+

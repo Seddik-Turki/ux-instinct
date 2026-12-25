@@ -1,0 +1,32 @@
+from pathlib import Path
+import hashlib,zipfile
+prev=Path('../research-453')
+archive=next(prev.glob('UX-*.zip'))
+assert hashlib.sha256(archive.read_bytes()).hexdigest()=='79be6c8f98d6b4d289cdcf5c6f9a05ea5070caf82381dada07c648bc3e4863bd'
+with zipfile.ZipFile(archive) as z:data={k:z.read(k) for k in z.namelist()}
+src=prev/'candidate/route.py'
+s=src.read_text(encoding='utf8')
+anchor=' return ids,body'+chr(10)
+assert s.count(anchor)==1
+s=s.replace(anchor,Path('checks.py').read_text(encoding='utf8')+chr(10)+anchor)
+Path('candidate/library.json').write_bytes(data['package/library.json'])
+Path('candidate/route.py').write_text(s,encoding='utf8')
+for k in ['package/route.py','ux-instinct/scripts/route.py']:
+ assert data[k].decode()==src.read_text(encoding='utf8')
+ data[k]=s.encode()
+for k in ['README.md','INSTALL.md']:data[k]=data[k].replace(b'2.18.19 candidate',b'2.18.20 candidate')
+data['ux-instinct/references/commands.md']+=b'\n\n'+Path('changes.md').read_bytes()
+assert 'test_composing.py' not in data
+data['test_composing.py']=Path('test_composing.py').read_bytes()
+dest=Path('UX-Instinct-v2.18.20-candidate.zip')
+with zipfile.ZipFile(dest,'w') as z:
+ for k,v in sorted(data.items()):z.writestr(zipfile.ZipInfo(k),v,zipfile.ZIP_DEFLATED)
+with zipfile.ZipFile(dest) as z:
+ assert not z.testzip()
+ z.extractall('release')
+print(hashlib.sha256(dest.read_bytes()).hexdigest())
+
+
+
+
+

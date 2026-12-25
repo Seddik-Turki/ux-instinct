@@ -1,0 +1,46 @@
+import sys,unittest,json,subprocess,tempfile,os,shlex
+from pathlib import Path
+from install import setup
+root=Path(__file__).resolve().parent
+sys.path.insert(0,str(root/'package'))
+import route
+class Test(unittest.TestCase):
+ def test_topics(self):
+  entries=route.library()
+  self.assertEqual(len(entries),50)
+  self.assertEqual(len(set(x['id'] for x in entries)),50)
+  for k,q in json.loads((root/'requests.json').read_text(encoding='utf8')).items():
+   self.assertEqual(route.select(q)[0],[k])
+ def test_skips(self):
+  for q in ['Summarize my chat transcript','Explain autocomplete','Build a backend-only checkout service','Change only the color of a toast','Write documentation for tabs','Create a static site about video players']:
+   self.assertEqual(route.prepare(q),q)
+ def test_limits(self):
+  ids,body=route.select('Build a modal with a carousel, chat, login form, file picker and a notification')
+  self.assertEqual(len(ids),4)
+  self.assertLessEqual(len(body),route.LIMIT)
+ def test_f(self):
+  self.assertIn('media',route.select('Create a 3D website')[0])
+  self.assertIn('framing',route.select('Build a 3D editor')[1])
+ def test_install(self):
+  with tempfile.TemporaryDirectory(prefix='ux demo ') as d:
+   p=Path(d)/'.codex/hooks.json';p.parent.mkdir()
+   obj={'hooks':{'Stop':[]}}
+   p.write_text(json.dumps(obj))
+   setup(d);setup(d)
+   items=json.loads(p.read_text())['hooks']['UserPromptSubmit']
+   self.assertEqual(len(items),1)
+   cmd=items[0]['hooks'][0]['command']
+   for q in [*json.loads((root/'requests.json').read_text(encoding='utf8')).values(),'Summarize chat']:
+    r=subprocess.run(cmd if os.name=='nt' else shlex.split(cmd),input=json.dumps({'prompt':q}),capture_output=True,text=True,check=True)
+    self.assertEqual(json.loads(r.stdout or '{}'),route.hook(q))
+   setup(d,True)
+   self.assertEqual(json.loads(p.read_text()),obj)
+ def test_safety(self):
+  with tempfile.TemporaryDirectory() as d:
+   p=Path(d)/'AGENTS.md'
+   p.write_text('<!-- ux-instinct:begin -->')
+   self.assertRaises(ValueError,setup,d)
+   p.unlink();setup(d)
+   (Path(d)/'.codex/ux-instinct/route.py').write_text('modified')
+   self.assertRaises(ValueError,setup,d,True)
+if __name__=='__main__':unittest.main()

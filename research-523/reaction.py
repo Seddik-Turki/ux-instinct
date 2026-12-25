@@ -1,0 +1,32 @@
+from probe import *
+scan=Path('release/ux-instinct/scripts/visual-probe.js').read_text()
+with sync_playwright() as pw:
+ b=pw.chromium.launch(channel='msedge')
+ p=b.new_page(offline=True);p.route('**/*',lambda r:r.abort())
+ f=openapp(p,32,390,True)
+ f.locator('#jump').wait_for()
+ hits=f.evaluate(scan)
+ assert len(hits)==2
+ f.evaluate("""hits=>{for(const [i,{box:[x,y,w,h]}] of hits.entries()){
+ const target=document.elementsFromPoint(x+w/2,y+h/2).find(el=>el.matches('.reactions button'))
+ target.dataset.qa=String(i)
+ }}""",hits)
+ f.evaluate(dock)
+ p.wait_for_timeout(400)
+ p.mouse.move(160,450);p.mouse.wheel(0,132);p.wait_for_timeout(500)
+ def center(e):
+  return e.evaluate('e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))}')
+ assert f.locator('#jump').is_visible()
+ for i in [0,1]:assert center(f.locator(f'[data-qa="{i}"]'))
+ p.screenshot(path='reaction-visible.jpg',quality=90)
+ t=f.locator('[data-qa="0"]')
+ before=t.inner_text()
+ t.click()
+ p.wait_for_timeout(500)
+ print('before',before,'updated',f.locator('.reactions').all_inner_texts()[:2],flush=True)
+ p.screenshot(path='reaction-click.jpg',quality=90)
+ assert f.locator('#jump').is_visible()
+ f.locator('#jump').click()
+ p.wait_for_timeout(450)
+ assert f.evaluate("()=>{let e=document.querySelector('#messages');return e.scrollHeight-e.clientHeight-e.scrollTop<1}")
+ b.close()

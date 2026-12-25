@@ -1,0 +1,15 @@
+from transfer import *
+def samples(f):
+ result={}
+ for rep in ['one','two']:
+  for mode in modes:
+   r=read(here/(f.stem+'.'+rep+'.'+mode))
+   assert r['source']==matches(f)['output'] and not r.get('issue') and not r['errors'] and len(r['steps'])==8,(f,mode)
+   result[rep+mode]=r['steps']
+ r=read(f.with_suffix('.handoff'))
+ assert r['source']==matches(f)['output'] and not r.get('issue') and not r['errors']
+ result['handoff']=[[r[k]['draft'],str(r[k]['copies']),'Yes' if r[k]['sent'] else 'No'] for k in ['before','typed','reopened','online','final']]
+ d=read(here/(f.stem+'.departure'))
+ assert d['source']==matches(f)['output'] and not d.get('issue') and not d['errors'] and len(d['steps'])==6,(f.name,d.get('issue'))
+ result['departure']=[[ch,txt,num+' / '+saved] for ch,txt,num,saved in d['steps']]
+ return result

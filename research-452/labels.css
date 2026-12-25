@@ -1,0 +1,2 @@
+.panel-tag:after{top:var(--start);height:var(--lead);transform-origin:top left;transform:rotate(var(--tilt));pointer-events:none}
+.panel-tag:before{top:calc(var(--start) + var(--dy) - 4px);left:calc(50% + var(--dx) - 4px);pointer-events:none}

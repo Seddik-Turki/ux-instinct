@@ -1,0 +1,733 @@
+--- a/src/features/tasks/components/tasks-table.tsx
++++ b/src/features/tasks/components/tasks-table.tsx
+@@ -1,7 +1,16 @@
+-import { useEffect, useState } from 'react'
+-import { getRouteApi } from '@tanstack/react-router'
+ import {
++  useEffect, useMemo,
++  useRef,
++  useState,
++  type KeyboardEvent,
++} from 'react'
++import { getRouteApi, useRouterState } from '@tanstack/react-router'
++import {
++  type ColumnFiltersState,
++  type PaginationState,
++  type RowSelectionState,
+   type SortingState,
++  type Updater,
+   type VisibilityState,
+   flexRender,
+   getCoreRowModel,
+@@ -13,7 +22,7 @@
+   useReactTable,
+ } from '@tanstack/react-table'
+ import { cn } from '@/lib/utils'
+-import { useTableUrlState } from '@/hooks/use-table-url-state'
++import { Button } from '@/components/ui/button'
+ import {
+   Table,
+   TableBody,
+@@ -29,113 +38,373 @@
+ import { tasksColumns as columns } from './tasks-columns'
+ 
+ const route = getRouteApi('/_authenticated/tasks/')
++const searchPlaceholder = 'Filter by title or ID...'
++const defaultPageSize = 10
++
++const facets = [
++  { columnId: 'status', title: 'Status', options: statuses },
++  { columnId: 'priority', title: 'Priority', options: priorities },
++]
+ 
+ type DataTableProps = {
+   data: Task[]
+ }
+ 
++type FilterSearch = {
++  filter?: string
++  status?: (typeof statuses)[number]["value"][]
++  priority?: (typeof priorities)[number]["value"][]
++}
++
++type FilterUpdate = (search: FilterSearch) => FilterSearch
++
++type Selection = {
++  scope: string
++  revision: number
++  rows: RowSelectionState
++  revisions: Partial<Record<string, number>>
++}
++
++function positiveInteger(value: unknown, fallback: number) {
++  return typeof value === 'number' && Number.isSafeInteger(value) && value > 0
++    ? value
++    : fallback
++}
++
++function resolveUpdate<T>(update: Updater<T>, previous: T): T {
++  return typeof update === 'function'
++    ? (update as (value: T) => T)(previous)
++    : update
++}
++
++function readFacets(search: FilterSearch): ColumnFiltersState {
++  const filters: ColumnFiltersState = []
++  if (search.status?.length) filters.push({ id: 'status', value: search.status })
++  if (search.priority?.length) {
++    filters.push({ id: 'priority', value: search.priority })
++  }
++  return filters
++}
++
++function readFacet(filters: ColumnFiltersState, key: 'status' | 'priority') {
++  const value = filters.find((filter) => filter.id === key)?.value
++  const options = key === 'status' ? statuses : priorities
++  const selected = options
++    .map((option) => option.value)
++    .filter((option) => Array.isArray(value) && value.includes(option))
++  return selected.length ? selected : undefined
++}
++
++function getPageIndex(page: number, pageSize: number, rowCount: number) {
++  return Math.min(page - 1, Math.max(0, Math.ceil(rowCount / pageSize) - 1))
++}
++
++function keepVisibleSelection(selection: Selection, visibleIds: Set<string>) {
++  const rows: RowSelectionState = {}
++  const revisions: Selection['revisions'] = {}
++
++  for (const id of visibleIds) {
++    if (selection.rows[id] === true) {
++      rows[id] = true
++      revisions[id] = selection.revisions[id]
++    }
++  }
++
++  return { ...selection, rows, revisions }
++}
++
+ export function TasksTable({ data }: DataTableProps) {
+-  // Local UI-only states
+-  const [rowSelection, setRowSelection] = useState({})
++  const search = route.useSearch()
++  const navigate = route.useNavigate()
++  const rawSearch: Record<string, unknown> = useRouterState({ select: (state) => state.location.search })
++  const globalFilter = search.filter ?? ''
++  const columnFilters = useMemo(
++    () => readFacets({status: search.status, priority: search.priority}),
++    [search.status, search.priority]
++  )
++  const needle = globalFilter.trim().toLowerCase()
++  const searchable = useMemo(() => new Map(data.map(task => [task, task.id.toLowerCase() + '\n' + task.title.toLowerCase()])), [data])
++  const page = positiveInteger(search.page, 1)
++  const pageSize = Math.min(50, positiveInteger(search.pageSize, defaultPageSize))
++  const scope = JSON.stringify([
++    globalFilter,
++    [...(search.status ?? [])].sort(),
++    [...(search.priority ?? [])].sort(),
++    page,
++    pageSize,
++  ])
++
++  const [selection, setSelection] = useState<Selection>({
++    scope,
++    revision: 0,
++    rows: {},
++    revisions: {},
++  })
+   const [sorting, setSorting] = useState<SortingState>([])
+   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
+-
+-  // Local state management for table (uncomment to use local-only state, not synced with URL)
+-  // const [globalFilter, onGlobalFilterChange] = useState('')
+-  // const [columnFilters, onColumnFiltersChange] = useState<ColumnFiltersState>([])
+-  // const [pagination, onPaginationChange] = useState<PaginationState>({ pageIndex: 0, pageSize: 10 })
+-
+-  // Synced with URL states (updated to match route search schema defaults)
+-  const {
+-    globalFilter,
+-    onGlobalFilterChange,
+-    columnFilters,
+-    onColumnFiltersChange,
+-    pagination,
+-    onPaginationChange,
+-    ensurePageInRange,
+-  } = useTableUrlState({
+-    search: route.useSearch(),
+-    navigate: route.useNavigate(),
+-    pagination: { defaultPage: 1, defaultPageSize: 10 },
+-    globalFilter: { enabled: true, key: 'filter' },
+-    columnFilters: [
+-      { columnId: 'status', searchKey: 'status', type: 'array' },
+-      { columnId: 'priority', searchKey: 'priority', type: 'array' },
+-    ],
+-  })
++  const toolbarRef = useRef<HTMLDivElement>(null)
++  const queuedFilters = useRef<FilterUpdate[]>([])
++
++  function updateFilters(update: FilterUpdate) {
++    queuedFilters.current.push(update)
++    if (queuedFilters.current.length > 1) return
++
++    // The shared toolbar resets both filter controls in the same event.
++    queueMicrotask(() => {
++      const updates = queuedFilters.current
++      queuedFilters.current = []
++      void navigate({
++        search: (previous) => ({
++          ...rawSearch,
++          ...previous,
++          ...updates.reduce<FilterSearch>(
++            (current, apply) => ({ ...current, ...apply(current) }),
++            {
++              filter: previous.filter,
++              status: previous.status,
++              priority: previous.priority,
++            }
++          ),
++          page: undefined,
++        }),
++      })
++    })
++  }
++
++  const activeSelection = selection.scope === scope ? selection.rows : {}
+ 
+   // eslint-disable-next-line react-hooks/incompatible-library
+   const table = useReactTable({
+     data,
+     columns,
++    getRowId: (task) => task.id,
+     state: {
+       sorting,
+       columnVisibility,
+-      rowSelection,
++      rowSelection: activeSelection,
+       columnFilters,
+       globalFilter,
+-      pagination,
+-    },
++      pagination: { pageIndex: page - 1, pageSize },
++    },
++    autoResetPageIndex: false,
+     enableRowSelection: true,
+-    onRowSelectionChange: setRowSelection,
++    onRowSelectionChange: (update) => {
++      setSelection((previous) => {
++        const current =
++          previous.scope === scope
++            ? previous
++            : { ...previous, scope, rows: {}, revisions: {} }
++        const next = resolveUpdate(update, current.rows)
++        const revision = current.revision + 1
++        const rows: RowSelectionState = {}
++        const revisions: Selection['revisions'] = {}
++
++        for (const id of visibleIds) {
++          if (next[id] === true) {
++            rows[id] = true
++            revisions[id] = current.revisions[id] ?? revision
++          }
++        }
++
++        return { scope, revision, rows, revisions }
++      })
++    },
+     onSortingChange: setSorting,
+     onColumnVisibilityChange: setColumnVisibility,
+-    globalFilterFn: (row, _columnId, filterValue) => {
+-      const id = String(row.getValue('id')).toLowerCase()
+-      const title = String(row.getValue('title')).toLowerCase()
+-      const searchValue = String(filterValue).toLowerCase()
+-
+-      return id.includes(searchValue) || title.includes(searchValue)
+-    },
++    // Search the two fields once per record, regardless of visible columns.
++    getColumnCanGlobalFilter: column => column.id === 'id',
++    globalFilterFn: (row) => searchable.get(row.original)?.includes(needle) ?? false,
+     getCoreRowModel: getCoreRowModel(),
+     getFilteredRowModel: getFilteredRowModel(),
+     getPaginationRowModel: getPaginationRowModel(),
+     getSortedRowModel: getSortedRowModel(),
+     getFacetedRowModel: getFacetedRowModel(),
+     getFacetedUniqueValues: getFacetedUniqueValues(),
+-    onPaginationChange,
+-    onGlobalFilterChange,
+-    onColumnFiltersChange,
++    onPaginationChange: (update) => {
++      const current = { pageIndex: page - 1, pageSize }
++      const next = resolveUpdate<PaginationState>(update, current)
++      const nextSize = positiveInteger(next.pageSize, defaultPageSize)
++      const nextIndex = getPageIndex(
++        positiveInteger(next.pageIndex + 1, 1),
++        nextSize,
++        rowCount
++      )
++
++      if (nextIndex === current.pageIndex && nextSize === pageSize) return
++
++      void navigate({
++        search: (previous) => ({
++          ...rawSearch,
++          ...previous,
++          page: nextIndex === 0 ? undefined : nextIndex + 1,
++          pageSize: nextSize === defaultPageSize ? undefined : nextSize,
++        }),
++      })
++    },
++    onGlobalFilterChange: (update: Updater<string>) => {
++      updateFilters((current) => ({
++        filter: resolveUpdate(update, current.filter ?? '') || undefined,
++      }))
++    },
++    onColumnFiltersChange: (update) => {
++      updateFilters((current) => {
++        const next = resolveUpdate(update, readFacets(current))
++        return {
++          status: readFacet(next, 'status')?.filter((v): v is (typeof statuses)[number]['value'] => statuses.some(x=>x.value===v)),
++          priority: readFacet(next, 'priority')?.filter((v): v is (typeof priorities)[number]['value'] => priorities.some(x=>x.value===v)),
++        }
++      })
++    },
+   })
+ 
+-  const pageCount = table.getPageCount()
++  const rowCount = table.getPrePaginationRowModel().rows.length
++  const rows = table.getRowModel().rows
++  const visibleIds = new Set(rows.map((row) => row.id))
++  const selectedIds = rows.filter((row) => row.getIsSelected()).map((row) => row.id)
++  const lastValidPage = getPageIndex(page, pageSize, rowCount) + 1
++  const needsPageCorrection =
++    (search.page !== undefined && search.page !== lastValidPage) ||
++    (search.pageSize !== undefined && search.pageSize !== pageSize)
++
+   useEffect(() => {
+-    ensurePageInRange(pageCount)
+-  }, [pageCount, ensurePageInRange])
+-
++    if (!needsPageCorrection) return
++
++    void navigate({
++      replace: true,
++      search: (previous) => {
++        if (previous.page !== search.page || previous.pageSize !== search.pageSize) {
++          return { ...rawSearch, ...previous }
++        }
++
++        return {
++          ...rawSearch,
++          ...previous,
++          page: lastValidPage === 1 ? undefined : lastValidPage,
++          pageSize: pageSize === defaultPageSize ? undefined : pageSize,
++        }
++      },
++    })
++  }, [
++    lastValidPage,
++    navigate,
++    needsPageCorrection,
++    pageSize,
++    rawSearch,
++    search.page,
++    search.pageSize,
++  ])
++
++  // Reconcile before rendering children so hidden checks cannot reach bulk actions.
++  if (selection.scope !== scope) {
++    setSelection({ ...selection, scope, rows: {}, revisions: {} })
++  } else if (Object.keys(selection.rows).length !== selectedIds.length) {
++    setSelection(keepVisibleSelection(selection, visibleIds))
++  }
++
++  // Existing bulk handlers retain this table for the lifetime of their operation.
++  const selectedRevisions = selection.revisions
++  const bulkTable = {
++    ...table,
++    resetRowSelection: () => {
++      setSelection((current) => {
++        if (current.scope !== scope) return current
++
++        const completedIds = selectedIds.filter(
++          (id) =>
++            current.rows[id] === true &&
++            current.revisions[id] === selectedRevisions[id]
++        )
++        if (!completedIds.length) return current
++
++        const rows = { ...current.rows }
++        const revisions = { ...current.revisions }
++        for (const id of completedIds) {
++          delete rows[id]
++          delete revisions[id]
++        }
++        return { ...current, rows, revisions }
++      })
++    },
++  }
++
++  function handleToolbarKeyDown(event: KeyboardEvent<HTMLDivElement>) {
++    if (
++      event.key !== 'Escape' ||
++      event.defaultPrevented ||
++      event.nativeEvent.isComposing ||
++      !(event.target instanceof HTMLInputElement) ||
++      event.target.placeholder !== searchPlaceholder ||
++      event.target.value === ''
++    ) {
++      return
++    }
++
++    event.preventDefault()
++    event.stopPropagation()
++    table.setGlobalFilter('')
++  }
++
++  function clearFilters() {
++    updateFilters(() => ({
++      filter: undefined,
++      status: undefined,
++      priority: undefined,
++    }))
++    toolbarRef.current?.querySelector('input')?.focus()
++  }
++
++  const hasFilters = Boolean(globalFilter || columnFilters.length)
++
++
++  const mobileCell: Record<string, string> = {
++    select: '@max-3xl/content:[grid-area:1/1] @max-3xl/content:self-center',
++    id: '@max-3xl/content:[grid-area:1/2/2/4] @max-3xl/content:self-center',
++    actions: '@max-3xl/content:[grid-area:1/4] @max-3xl/content:justify-self-end',
++    title: '@max-3xl/content:[grid-area:2/2/3/5] @max-3xl/content:w-auto @max-3xl/content:max-w-none @max-3xl/content:min-w-0',
++    status: '@max-3xl/content:[grid-area:3/2] @max-3xl/content:text-xs',
++    priority: '@max-3xl/content:[grid-area:3/3/4/5] @max-3xl/content:text-xs',
++  }
+   return (
+     <div
+       className={cn(
+-        'max-sm:has-[div[role="toolbar"]]:mb-16', // Add margin bottom to the table on mobile when the toolbar is visible
+-        'flex flex-1 flex-col gap-4'
++
++        'flex min-w-0 flex-1 flex-col gap-4'
+       )}
+     >
+-      <DataTableToolbar
+-        table={table}
+-        searchPlaceholder='Filter by title or ID...'
+-        filters={[
+-          {
+-            columnId: 'status',
+-            title: 'Status',
+-            options: statuses,
+-          },
+-          {
+-            columnId: 'priority',
+-            title: 'Priority',
+-            options: priorities,
+-          },
+-        ]}
+-      />
+-      <div className='overflow-hidden rounded-md border'>
+-        <Table className='min-w-xl'>
+-          <TableHeader>
+-            {table.getHeaderGroups().map((headerGroup) => (
+-              <TableRow key={headerGroup.id}>
+-                {headerGroup.headers.map((header) => {
+-                  return (
++      <div ref={toolbarRef} onKeyDown={handleToolbarKeyDown}>
++        <DataTableToolbar
++          table={table}
++          searchPlaceholder={searchPlaceholder}
++          filters={facets}
++        />
++      </div>
++
++      <div className='sticky top-16 z-20 flex min-h-14 flex-wrap items-center justify-between gap-2 bg-background py-1'>
++      <div role='status' className='flex flex-wrap items-center justify-between gap-2 text-sm tabular-nums @max-3xl/content:w-full'>
++        <span className='text-muted-foreground'>
++          {rowCount === 0 ? 'No matches' : `${(lastValidPage-1)*pageSize+1}–${(lastValidPage-1)*pageSize+rows.length} of ${rowCount.toLocaleString("en-US")} tasks`}
++        </span>
++        {selectedIds.length > 0 ? (
++          <span className='rounded-md bg-primary px-2 py-1 text-xs font-medium text-primary-foreground'>{selectedIds.length} selected on this page</span>
++        ) : globalFilter ? <span className='text-xs text-muted-foreground'>Esc clears search</span> : null}
++      </div>
++      <DataTableBulkActions key={scope} table={bulkTable} />
++      </div>
++      <div
++        role='region'
++        aria-label='Tasks table'
++        tabIndex={0}
++        className='overflow-x-auto rounded-md border focus-visible:outline-2 focus-visible:outline-ring'
++      >
++        <div className='@3xl/content:min-w-xl'>
++          <Table aria-label='Tasks' className='@max-3xl/content:block'>
++            <TableHeader className='@max-3xl/content:block @max-3xl/content:overflow-x-auto @max-3xl/content:[&_tr]:flex @max-3xl/content:[&_tr]:items-center @max-3xl/content:[&_th]:flex @max-3xl/content:[&_th]:w-auto @max-3xl/content:[&_th]:max-w-none @max-3xl/content:[&_th]:items-center @max-3xl/content:[&_th]:px-2 @max-3xl/content:[&_th]:text-xs'>
++              {table.getHeaderGroups().map((headerGroup) => (
++                <TableRow key={headerGroup.id}>
++                  {headerGroup.headers.map((header) => (
+                     <TableHead
+                       key={header.id}
++                      aria-sort={header.column.getIsSorted() === 'asc' ? 'ascending' : header.column.getIsSorted() === 'desc' ? 'descending' : undefined}
+                       colSpan={header.colSpan}
+                       className={cn(
+                         header.column.columnDef.meta?.className,
+@@ -149,16 +418,15 @@
+                             header.getContext()
+                           )}
+                     </TableHead>
+-                  )
+-                })}
+-              </TableRow>
+-            ))}
+-          </TableHeader>
+-          <TableBody>
+-            {table.getRowModel().rows?.length ? (
+-              table.getRowModel().rows.map((row) => (
++                  ))}
++                </TableRow>
++              ))}
++            </TableHeader>
++            <TableBody className='@max-3xl/content:block'>
++              {rows.map((row) => (
+                 <TableRow
+                   key={row.id}
++                  className='scroll-mt-48 data-[state=selected]:bg-sky-50 dark:data-[state=selected]:bg-sky-950 @max-3xl/content:grid @max-3xl/content:grid-cols-[26px_1fr_1fr_32px] @max-3xl/content:gap-x-1 @max-3xl/content:gap-y-2 @max-3xl/content:p-3'
+                   data-state={row.getIsSelected() && 'selected'}
+                 >
+                   {row.getVisibleCells().map((cell) => (
+@@ -166,32 +434,43 @@
+                       key={cell.id}
+                       className={cn(
+                         cell.column.columnDef.meta?.className,
+-                        cell.column.columnDef.meta?.tdClassName
++                        cell.column.columnDef.meta?.tdClassName, '@max-3xl/content:block @max-3xl/content:p-0', mobileCell[cell.column.id]
+                       )}
+                     >
+-                      {flexRender(
+-                        cell.column.columnDef.cell,
+-                        cell.getContext()
+-                      )}
++                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                     </TableCell>
+                   ))}
+                 </TableRow>
+-              ))
+-            ) : (
+-              <TableRow>
+-                <TableCell
+-                  colSpan={columns.length}
+-                  className='h-24 text-center'
+-                >
+-                  No results.
+-                </TableCell>
+-              </TableRow>
+-            )}
+-          </TableBody>
+-        </Table>
++              ))}
++              {rowCount === 0 && (
++                <TableRow>
++                  <TableCell
++                    colSpan={table.getVisibleLeafColumns().length}
++                    className='h-24 text-center text-muted-foreground'
++                  >
++                    {hasFilters ? 'No tasks match your filters.' : 'No tasks.'}
++                  </TableCell>
++                </TableRow>
++              )}
++            </TableBody>
++          </Table>
++        </div>
+       </div>
++
++      {rowCount === 0 && hasFilters && (
++        <Button
++          type='button'
++          variant='outline'
++          size='sm'
++          className='self-start'
++          onClick={clearFilters}
++        >
++          Clear filters
++        </Button>
++      )}
++
+       <DataTablePagination table={table} className='mt-auto' />
+-      <DataTableBulkActions table={table} />
++
+     </div>
+   )
+ }
+--- a/src/components/data-table/bulk-actions.tsx
++++ b/src/components/data-table/bulk-actions.tsx
+@@ -143,17 +143,17 @@
+         tabIndex={-1}
+         onKeyDown={handleKeyDown}
+         className={cn(
+-          'fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-xl',
+-          'transition-all delay-100 duration-300 ease-out hover:scale-105',
++          entityName === 'task' ? 'max-w-full rounded-xl max-sm:w-full' : 'fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-xl',
++          'transition-all delay-100 duration-300 ease-out motion-reduce:transition-none',
+           'focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none'
+         )}
+       >
+         <div
+           className={cn(
+-            'p-2 shadow-xl',
++            entityName === 'task' ? 'p-1.5 shadow-sm max-sm:justify-between' : 'p-2 shadow-xl',
+             'rounded-xl border',
+-            'bg-background/95 backdrop-blur-lg supports-backdrop-filter:bg-background/60',
+-            'flex items-center gap-x-2'
++            'bg-background',
++            'flex items-center gap-x-2 max-sm:gap-x-1'
+           )}
+         >
+           <Tooltip>
+@@ -162,7 +162,7 @@
+                 variant='outline'
+                 size='icon'
+                 onClick={handleClearSelection}
+-                className='size-6 rounded-full'
++                className='size-8 rounded-full'
+                 aria-label='Clear selection'
+                 title='Clear selection (Escape)'
+               >
+@@ -196,7 +196,7 @@
+               {entityName}
+               {selectedCount > 1 ? 's' : ''}
+             </span>{' '}
+-            selected
++            <span className="max-[380px]:sr-only">selected</span>
+           </div>
+ 
+           <Separator
+--- a/src/components/data-table/pagination.tsx
++++ b/src/components/data-table/pagination.tsx
+@@ -25,7 +25,7 @@
+   className,
+ }: DataTablePaginationProps<TData>) {
+   const currentPage = table.getState().pagination.pageIndex + 1
+-  const totalPages = table.getPageCount()
++  const totalPages = Math.max(1, table.getPageCount())
+   const pageNumbers = getPageNumbers(currentPage, totalPages)
+ 
+   return (
+--- a/src/components/data-table/toolbar.tsx
++++ b/src/components/data-table/toolbar.tsx
+@@ -34,21 +34,21 @@
+       <div className='flex flex-1 flex-col-reverse items-start gap-y-2 sm:flex-row sm:items-center sm:space-x-2'>
+         {searchKey ? (
+           <Input
+-            placeholder={searchPlaceholder}
++            aria-label={searchPlaceholder} placeholder={searchPlaceholder}
+             value={
+               (table.getColumn(searchKey)?.getFilterValue() as string) ?? ''
+             }
+             onChange={(event) =>
+               table.getColumn(searchKey)?.setFilterValue(event.target.value)
+             }
+-            className='h-8 w-37.5 lg:w-62.5'
++            className='h-9 w-full sm:w-44 lg:w-62.5'
+           />
+         ) : (
+           <Input
+-            placeholder={searchPlaceholder}
++            aria-label={searchPlaceholder} placeholder={searchPlaceholder}
+             value={table.getState().globalFilter ?? ''}
+             onChange={(event) => table.setGlobalFilter(event.target.value)}
+-            className='h-8 w-37.5 lg:w-62.5'
++            className='h-9 w-full sm:w-44 lg:w-62.5'
+           />
+         )}
+         <div className='flex gap-x-2'>
+--- a/src/features/tasks/index.tsx
++++ b/src/features/tasks/index.tsx
+@@ -25,7 +25,7 @@
+           <div>
+             <h2 className='text-2xl font-bold tracking-tight'>Tasks</h2>
+             <p className='text-muted-foreground'>
+-              Here&apos;s a list of your tasks for this month!
++              Review priorities and update tasks in batches.
+             </p>
+           </div>
+           <TasksPrimaryButtons />
+--- a/src/features/tasks/components/tasks-columns.tsx
++++ b/src/features/tasks/components/tasks-columns.tsx
+@@ -17,15 +17,15 @@
+         }
+         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
+         aria-label='Select all'
+-        className='translate-y-0.5'
++        className='translate-y-0.5 rounded-sm @max-3xl/content:size-5'
+       />
+     ),
+     cell: ({ row }) => (
+       <Checkbox
+         checked={row.getIsSelected()}
+         onCheckedChange={(value) => row.toggleSelected(!!value)}
+-        aria-label='Select row'
+-        className='translate-y-0.5'
++        aria-label={`Select row ${row.original.id}`}
++        className='translate-y-0.5 rounded-sm @max-3xl/content:size-5'
+       />
+     ),
+     enableSorting: false,
+@@ -36,7 +36,7 @@
+     header: ({ column }) => (
+       <DataTableColumnHeader column={column} title='Task' />
+     ),
+-    cell: ({ row }) => <div className='w-20'>{row.getValue('id')}</div>,
++    cell: ({ row }) => <div className='w-20 tabular-nums text-xs font-semibold tracking-tight'>{row.getValue('id')}</div>,
+     enableSorting: false,
+     enableHiding: false,
+   },
+@@ -53,9 +53,9 @@
+       const label = labels.find((label) => label.value === row.original.label)
+ 
+       return (
+-        <div className='flex space-x-2'>
++        <div className='flex space-x-2 @max-3xl/content:flex-col-reverse @max-3xl/content:gap-2 @max-3xl/content:space-x-0'>
+           {label && <Badge variant='outline'>{label.label}</Badge>}
+-          <span className='truncate font-medium'>{row.getValue('title')}</span>
++          <span title={row.original.title} className='truncate font-medium @max-3xl/content:whitespace-normal @max-3xl/content:leading-5 @max-3xl/content:break-words'>{row.getValue('title')}</span>
+         </div>
+       )
+     },
+@@ -108,7 +108,7 @@
+           {priority.icon && (
+             <priority.icon className='size-4 text-muted-foreground' />
+           )}
+-          <span>{priority.label}</span>
++          <span className={priority.value === 'high' ? 'font-semibold text-amber-800 dark:text-amber-300' : ''}>{priority.label}</span>
+         </div>
+       )
+     },
+--- a/src/features/tasks/components/tasks-multi-delete-dialog.tsx
++++ b/src/features/tasks/components/tasks-multi-delete-dialog.tsx
+@@ -33,12 +33,12 @@
+       return
+     }
+ 
++    setValue('')
+     onOpenChange(false)
+ 
+     toast.promise(sleep(2000), {
+       loading: 'Deleting tasks...',
+       success: () => {
+-        setValue('')
+         table.resetRowSelection()
+         return `Deleted ${selectedRows.length} ${
+           selectedRows.length > 1 ? 'tasks' : 'task'
+@@ -51,7 +51,10 @@
+   return (
+     <ConfirmDialog
+       open={open}
+-      onOpenChange={onOpenChange}
++      onOpenChange={(next) => {
++        if (!next) setValue('')
++        onOpenChange(next)
++      }}
+       form='tasks-multi-delete-form'
+       disabled={value.trim() !== CONFIRM_WORD}
+       title={

@@ -1,0 +1,153 @@
+{
+  "files": {
+    "sample.js": "9adeaba3d79b3427bf64d3ce8c4e634811b724e08aff857ccd651c4e32bf070b",
+    "metrics.py": "7ddbb695ada91ec307d07370a37e9bc500db5f073edae1112705325170e44fc8",
+    "prepare.py": "945e7cea76bc88d8f102fe826e4ad38600cdaa0d28fbdc2582296f6fe17e3420",
+    "ballot.py": "327e9202c48cde739ded34d0a8509eec6ccb335bdeca9328db16ef98c788c306",
+    "task.js": "d67db0ab5e6a904015d8417b5f3f92bf0552bd5ab96f1cca866d984de4952310",
+    "task.html": "9fa0dc626c82f0ae8c0781d63aca9768f10bf13a49107440dd6639f7c5bb810e",
+    "release/ux-instinct/scripts/visual-probe.js": "95c98072bbd6199d25d22bfd8b01f0a1a970f06561c118bb76cd7e325c1abd9f",
+    "freeze.py": "ecb4ba2c17ad9a1b7ffc45108d45af7f55110da6a7e2b6004488ac74baebce85",
+    "protocol.md": "d17f3232b9cabc1dcb5f5a7e3c750f459f8074599a5395c2fe1712a9588910fd",
+    "UX-Instinct-v2.18.40-candidate.zip": "57eb77b9a986d2270522b7a12fb8dacdc8af059828e2822f9f636ebb428bce62",
+    "host.py": "3b5d38c9f5cd7a703a6f9434b1fba5c34ff77b20823b2386a67cef1920c932bc",
+    "run.py": "0b040c180c7574387c2c756e1ba7a777db9f1ff2ce6fa8ae124aa6d429dd68f9",
+    "release/package/route.py": "139402bd14c535e6e37c775c7251f83955b1e2e308def62e3137513de5390520",
+    "release/package/library.json": "17550adcacebdb7208ca3062a02ed0269db450588a8cd57761c55ef37c9211fc",
+    "screen.txt": "b1fe6c5f2977424075845ad565e464469ce4164df05cc94721e2091a0beeba58",
+    "wardrobe.txt": "33648b7b6dcbdaf9ab54058e0e2e1e3e2d4ae2f901006e48a34521f0f987bf04",
+    "screen-cue.txt": "07d6806f670b939b5f75488d0925c1ccab0ce49a43d1696e3f61f1a21e6b4e2f",
+    "wardrobe-cue.txt": "82ee1744a59372e76e1f6f1a499267167b30440d1407460731e2f59357032d71"
+  },
+  "version": "2.18.40",
+  "plan": [
+    {
+      "app": "screen",
+      "repeat": 1,
+      "model": "gpt-6.2-sol",
+      "arm": "skill",
+      "digest": "f3dc5fc5da8014a2c9b1e587df2700e1f96d29e2bd24504f0d0f58d12d8dee29",
+      "id": "screen-sol-1-skill"
+    },
+    {
+      "app": "screen",
+      "repeat": 1,
+      "model": "gpt-6.2-sol",
+      "arm": "control",
+      "digest": "232a39e3220b7d7374db5ff73d55da6a1f90d8b9b60b94cf55ef4047a4012e1a",
+      "id": "screen-sol-1-control"
+    },
+    {
+      "app": "screen",
+      "repeat": 1,
+      "model": "gpt-6.3-astra",
+      "arm": "control",
+      "digest": "232a39e3220b7d7374db5ff73d55da6a1f90d8b9b60b94cf55ef4047a4012e1a",
+      "id": "screen-astra-1-control"
+    },
+    {
+      "app": "screen",
+      "repeat": 1,
+      "model": "gpt-6.3-astra",
+      "arm": "skill",
+      "digest": "f3dc5fc5da8014a2c9b1e587df2700e1f96d29e2bd24504f0d0f58d12d8dee29",
+      "id": "screen-astra-1-skill"
+    },
+    {
+      "app": "wardrobe",
+      "repeat": 1,
+      "model": "gpt-6.2-sol",
+      "arm": "control",
+      "digest": "035c26866dacec02444372dd10d0036994f4020c1377212ad23562c9f348eb7f",
+      "id": "wardrobe-sol-1-control"
+    },
+    {
+      "app": "wardrobe",
+      "repeat": 1,
+      "model": "gpt-6.2-sol",
+      "arm": "skill",
+      "digest": "84c8de72fdad2ec5e83bcef4dc842ffdbd4d6459370bd1849b51047712de8997",
+      "id": "wardrobe-sol-1-skill"
+    },
+    {
+      "app": "wardrobe",
+      "repeat": 1,
+      "model": "gpt-6.3-astra",
+      "arm": "skill",
+      "digest": "84c8de72fdad2ec5e83bcef4dc842ffdbd4d6459370bd1849b51047712de8997",
+      "id": "wardrobe-astra-1-skill"
+    },
+    {
+      "app": "wardrobe",
+      "repeat": 1,
+      "model": "gpt-6.3-astra",
+      "arm": "control",
+      "digest": "035c26866dacec02444372dd10d0036994f4020c1377212ad23562c9f348eb7f",
+      "id": "wardrobe-astra-1-control"
+    },
+    {
+      "app": "screen",
+      "repeat": 2,
+      "model": "gpt-6.2-sol",
+      "arm": "control",
+      "digest": "232a39e3220b7d7374db5ff73d55da6a1f90d8b9b60b94cf55ef4047a4012e1a",
+      "id": "screen-sol-2-control"
+    },
+    {
+      "app": "screen",
+      "repeat": 2,
+      "model": "gpt-6.2-sol",
+      "arm": "skill",
+      "digest": "f3dc5fc5da8014a2c9b1e587df2700e1f96d29e2bd24504f0d0f58d12d8dee29",
+      "id": "screen-sol-2-skill"
+    },
+    {
+      "app": "screen",
+      "repeat": 2,
+      "model": "gpt-6.3-astra",
+      "arm": "skill",
+      "digest": "f3dc5fc5da8014a2c9b1e587df2700e1f96d29e2bd24504f0d0f58d12d8dee29",
+      "id": "screen-astra-2-skill"
+    },
+    {
+      "app": "screen",
+      "repeat": 2,
+      "model": "gpt-6.3-astra",
+      "arm": "control",
+      "digest": "232a39e3220b7d7374db5ff73d55da6a1f90d8b9b60b94cf55ef4047a4012e1a",
+      "id": "screen-astra-2-control"
+    },
+    {
+      "app": "wardrobe",
+      "repeat": 2,
+      "model": "gpt-6.2-sol",
+      "arm": "skill",
+      "digest": "84c8de72fdad2ec5e83bcef4dc842ffdbd4d6459370bd1849b51047712de8997",
+      "id": "wardrobe-sol-2-skill"
+    },
+    {
+      "app": "wardrobe",
+      "repeat": 2,
+      "model": "gpt-6.2-sol",
+      "arm": "control",
+      "digest": "035c26866dacec02444372dd10d0036994f4020c1377212ad23562c9f348eb7f",
+      "id": "wardrobe-sol-2-control"
+    },
+    {
+      "app": "wardrobe",
+      "repeat": 2,
+      "model": "gpt-6.3-astra",
+      "arm": "control",
+      "digest": "035c26866dacec02444372dd10d0036994f4020c1377212ad23562c9f348eb7f",
+      "id": "wardrobe-astra-2-control"
+    },
+    {
+      "app": "wardrobe",
+      "repeat": 2,
+      "model": "gpt-6.3-astra",
+      "arm": "skill",
+      "digest": "84c8de72fdad2ec5e83bcef4dc842ffdbd4d6459370bd1849b51047712de8997",
+      "id": "wardrobe-astra-2-skill"
+    }
+  ]
+}

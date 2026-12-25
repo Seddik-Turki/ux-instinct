@@ -1,0 +1,484 @@
+[
+ {
+  "id": "navigation",
+  "pattern": "records? list|orders table|results page|filters|dashboard filters|paginated|master.detail|task queue|work queue|order queue|triage table|filtered list",
+  "text": "Restore shareable non-sensitive filters, search and page from URL on load and history traversal. Keep private searches in session history. Push detail once. Back restores rows, controls, focus and scroll. Preserve unrelated keys."
+ },
+ {
+  "id": "edits",
+  "pattern": "edits?|editing form|edit form|editable notes|save changes|autosave|drafts?|editable dashboard|unsaved input|unsaved changes|panel layout|arrange panels",
+  "text": "Keep non-secret edits per record. Under shared lock compare saved vs base revision. Merge disjoint edits or save a conflict copy. Protect other records and new typing on failure. Edit one phrase in two tabs. Close all. Reopen both via UI. Preview without saving. Test zero idle writes.",
+  "extra": "Track revisions while saving. An older acknowledgement cannot clear newer dirty work. Flush queued changes and verify after reload."
+ },
+ {
+  "id": "media",
+  "pattern": "media viewer|3d (?:product )?(?:viewer|website|site|experience|editor)|fullscreen|full screen|model viewer|lightbox|immersive|3d (?:model|exhibit|scene|showcase|explorer|preview|canvas|configurator|tour)s?|3[- ]?d (?:\\w+ ){0,3}(?:viewer|preview|inspector|simulator|visuali[sz]er|explorer|scene|model|display|workspace|editor|studio|catalog|gallery|exhibit|showroom|object|rendering|configurator|sandbox|visuali[sz]ation)s?|(?:webgl|three\\.js|orbit) (?:viewer|scene|canvas|experience)|orbit controls|inspect (?:a |the )?3d|interactive 3d",
+  "text": "Share native fullscreen with focused F. Keep exit inside. Sync on fullscreenchange and Escape. Skip typing, IME, 229, repeats, modifiers and handled keys. Preserve editor F for framing.",
+  "extra": "Keep exit and controls usable after resize. Handle rejection. Reuse presentation controls when equivalent."
+ },
+ {
+  "id": "chat",
+  "pattern": "chat|message composer|messaging|send messages|unsent message|conversation|messenger|chatrooms?|team messages|chats|conversations|(?:team|direct|private|group|instant|channel|room|threaded|secure) messag(?:es|ing)|discussion (?:threads?|rooms?|channels?)|message (?:threads?|inbox|history|board)|threaded (?:replies|discussions?)|reply to messages|inbox with replies|talk to each other|chat (?:workspace|app)|team channels?|group dms?|channel conversations?|direct messages?|chat rooms?",
+  "text": "Preserve configured keys and existing send hints at every width. Never choose Enter by width. Only in new compact chats without bindings default to Enter for nonblank sends and Shift+Enter for lines. Respect IME including 229. Keep drafts per conversation and reload support. Capture room, draft revision and payload. Clear only that revision in its original room on success. Keep newer typing and failed drafts.",
+  "extra": "Keep conversation context and Send reachable on short screens. Follow incoming messages only near the bottom. When prepending history, preserve a visible message ID and pixel offset after layout."
+ },
+ {
+  "id": "dialog",
+  "pattern": "modal|dialogs?|popup|modal windows?|(?:cart|basket|modal|checkout) (?:drawer|sidebar)",
+  "text": "For a blocking drawer or modal, focus inside on open, contain Tab both ways and restore opener on close, including existing Escape handlers. Only dismiss the top layer. Protect unsaved edits. Make choices keyboard operable."
+ },
+ {
+  "id": "tabs",
+  "pattern": "tabs?|tablist|tab strip|tabbed|tab panel",
+  "text": "Use one tab stop. Horizontal arrows wrap past disabled tabs. Home and End jump. Keep focus, selection and panel aligned for automatic activation. Manual activation uses Enter or Space."
+ },
+ {
+  "id": "suggestions",
+  "pattern": "autocomplete|typeahead|combobox|suggestions?",
+  "text": "Keep input focus. Arrows navigate results, Enter commits the active option outside composition. Escape dismisses without clearing the query. Ignore late responses after edits or dismissal."
+ },
+ {
+  "id": "upload",
+  "pattern": "file (?:picker|upload|uploader)|upload (?:a )?files?|drop ?zone|uploads?|import (?:files|recordings|photos|media)|ingest(?:ion)? (?:queue|workspace)",
+  "text": "Offer file picking and dropping. Snapshot chosen files then reset the picker for same-file reselection. Validate both paths. Cancel and retry individually. Ignore late progress.",
+  "extra": "Distinguish transfer from processing and final readiness. Indicate indeterminate work honestly. Keep item errors visible. Resume at the failed stage without re-uploading successes."
+ },
+ {
+  "id": "sortable",
+  "pattern": "sortable list|reorder|rearrange|kanban|dragging (?:list )?(?:cards|items|rows)|drag.and.drop|reordering|dragging list items",
+  "text": "Offer non-drag controls. Keep keyboard focus on the moved item or an available control within it, including at boundaries. Announce position. Restore order on cancellation."
+ },
+ {
+  "id": "gallery",
+  "pattern": "gallery|carousel|slideshow|lightbox|product (?:photos?|images?)|inspect (?:images|photographs|photos)",
+  "text": "Use previous/next buttons and focused left/right arrows, preserving text editing. Stop autoplay on focus or hover and offer pause. Restore originating thumbnail focus.",
+  "extra": "Provide visible single-tap navigation and position. Give measurements named axes and units in text. Keep product choices when switching views."
+ },
+ {
+  "id": "calendar",
+  "pattern": "date ?picker|calendar widget",
+  "text": "Separate day focus from commitment. Use arrow navigation across date boundaries. Escape restores the opener without changing the date. Respect local calendar days."
+ },
+ {
+  "id": "checkout",
+  "pattern": "checkout|shopping cart|basket|cart quantities|cart (?:drawer|sidebar|items?)|cart (?:page|removal|management|editor|contents|lines?)",
+  "text": "Retain cart quantities through reload and Back. Bound quantities and recalculate totals. After rendering, restore focus to the same row action. Escape closes an open cart overlay and returns focus to its opener. Recheck stock and prior submissions before retrying. Never persist payment secrets.",
+  "extra": "Show guest entry where possible. Allow manual address fallback and editable billing copies. When revising fulfillment, recheck dependent payments and totals. Preserve edits through review. Name the final commitment and match it to the saved record."
+ },
+ {
+  "id": "menu",
+  "pattern": "context menu|menu button|action menu|dropdown menu",
+  "text": "Open action menus by keyboard. Focus first enabled command. Arrows move between commands. Escape returns focus to opener. Let Tab exit. Preserve native editing menus."
+ },
+ {
+  "id": "zoom",
+  "pattern": "map viewer|interactive map|zoomable|pan and zoom",
+  "text": "Provide bounded keyboard and button alternatives for zoom. Require deliberate map engagement or a modifier for wheel zoom so ordinary page scrolling works. Cancel gestures cleanly."
+ },
+ {
+  "id": "toast",
+  "pattern": "notifications?|toast|snackbar",
+  "text": "Announce results without taking focus. Avoid duplicate notices. Keep recovery available. A notice must not cover controls or block clicks. Pause timed dismissal on hover and focus. Keep actionable errors available until resolved."
+ },
+ {
+  "id": "auth",
+  "pattern": "login (?:page|form)|sign.in (?:page|form)|verification code|authentication form",
+  "text": "Support password managers with username and current-password autocomplete for login. Allow paste and autofill. Keep invalid input recoverable without persisting secrets."
+ },
+ {
+  "id": "accordion",
+  "pattern": "accordion",
+  "text": "Use heading buttons. Track aria-expanded and aria-controls against actual panel visibility. Enter and Space toggle. Preserve independent open panels unless exclusive behavior is required."
+ },
+ {
+  "id": "checkbox",
+  "pattern": "checkbox(?:es)?|select all|tri.state",
+  "text": "Reflect partial selection with native indeterminate or aria-checked=mixed. All selected checks the parent. None clears it. Recompute after individual changes. Preserve Space activation."
+ },
+ {
+  "id": "radio",
+  "pattern": "radio (?:group|buttons?)|radiogroup",
+  "text": "Outside toolbars arrow keys move focus and select together, wrapping around disabled options. Use one tab stop, Space to choose and exactly one checked option after selection."
+ },
+ {
+  "id": "switch",
+  "pattern": "(?:custom |toggle |power |a |the )switch(?:es)?|toggle control",
+  "text": "Use role switch with stable label and synchronized aria-checked. Space toggles once without scrolling. Avoid firing twice on native controls."
+ },
+ {
+  "id": "slider",
+  "pattern": "slider|range control",
+  "text": "Expose min, max and current value. Support arrows by step and Home/End to bounds. Clamp and avoid page scroll on handled keys. Offer a precise alternative."
+ },
+ {
+  "id": "spinbutton",
+  "pattern": "spin ?button|number input|numeric stepper",
+  "text": "Up and Down step by the declared increment. Clamp at both ends including fractional bounds. Synchronize aria-valuenow. Preserve normal text editing when editable."
+ },
+ {
+  "id": "tree",
+  "pattern": "tree ?view|file tree|tree control",
+  "text": "Right expands then enters first child. Left collapses or returns to parent. Up/Down visit visible nodes only. Keep one tab stop and synchronize expanded state."
+ },
+ {
+  "id": "grid",
+  "pattern": "data ?grid|gridcell|spreadsheet grid",
+  "text": "Move DOM focus by one cell with arrow keys. Stop at edges for data grids. Use a single tab entry. Separate selection and navigation. Preserve caret keys during editing.",
+  "extra": "For virtual rows, move logical focus by record and column before scrolling them into view. After recycling the visible cells, verify the focused value still belongs to the announced headers."
+ },
+ {
+  "id": "toolbar",
+  "pattern": "toolbar|tool bar",
+  "text": "Use one tab stop in a toolbar. Move focus with arrows along its orientation, skipping unavailable buttons without invoking them. Preserve navigation keys in embedded inputs."
+ },
+ {
+  "id": "tooltip",
+  "pattern": "tooltips?",
+  "text": "Show help on keyboard focus as well as hover. Reference it with aria-describedby. Escape dismisses while focus stays put. Keep hover content reachable. Use a popover for interactive content."
+ },
+ {
+  "id": "disclosure",
+  "pattern": "disclosure|expandable details",
+  "text": "Use a button with aria-expanded synchronized in both directions. Enter and Space toggle once. Hide collapsed contents from tab order. Keep focus on the trigger."
+ },
+ {
+  "id": "splitter",
+  "pattern": "splitter|split pane|resizable panes?",
+  "text": "Use a focusable separator with orientation and current size. Arrow keys perpendicular to the divider resize within bounds. Offer a non-drag alternative."
+ },
+ {
+  "id": "listbox",
+  "pattern": "list ?box",
+  "text": "Use Arrow keys, Home/End and prefix typeahead. Keep the active option visible. Distinguish focus and selection. Use roving focus or aria-activedescendant consistently."
+ },
+ {
+  "id": "table",
+  "pattern": "sortable table|column sort|sort (?:a |the )?table|sort(?:able|ing)? (?:the )?(?:data|sales|orders?|inventory|results?) table|sort (?:by|on) (?:price|quantity|revenue|date|amount)",
+  "text": "Use real header buttons. Put aria-sort ascending or descending on the single sorted header. Compare numbers numerically. Keep focus and preserve equal-row order.",
+  "extra": "Preserve the active sort and stable row IDs on refresh. Sort raw values, with a consistent missing-value policy. Do not conflate a missing amount and zero."
+ },
+ {
+  "id": "pagination",
+  "pattern": "pagination|page controls|page numbers?",
+  "text": "Reset or clamp page when the result set shrinks. Guard boundaries even under repeated activation. Indicate current page and retain shareable position when appropriate."
+ },
+ {
+  "id": "search",
+  "pattern": "clear search|search (?:bar|box|field|input)|search query",
+  "text": "Clearing search restores input focus and refreshes results. Escape clears a focused query only after any suggestions are dismissed. Cancel obsolete searches."
+ },
+ {
+  "id": "validation",
+  "pattern": "form validation|invalid fields?|validation errors?|(?:registration|application|enrolment|enrollment) (?:portal|form|page)|submit (?:a |an )?(?:registration|application)|web forms?|multi.step (?:application|registration|form)|(?:application|intake|registration|enrollment|address|billing|signup|sign.up) forms?|form validation|invalid fields?|validation errors?",
+  "text": "After a rejected submit keep correct entries. Identify all actionable errors in text. Focus the summary or first invalid control. Link each summary item to its actual field, with matching wording and aria-invalid. Clear errors as corrected.",
+  "extra": "Try two errors on different steps. Return to the first failing step. Correct both in one pass and resubmit once. Ignore stale validation for replaced values. Wait for complete dates."
+ },
+ {
+  "id": "submit",
+  "pattern": "form submission|submit (?:button|form)|double submit|submit twice|pending updates?|bulk update",
+  "text": "Guard pending submissions synchronously including keyboard and repeated clicks. Show progress. Confirm success only after resolution. Explain failure and enable a safe retry."
+ },
+ {
+  "id": "password",
+  "pattern": "show password|password (?:visibility|toggle|field)|reveal password",
+  "text": "Toggle visibility without changing value, selection or caret. Expose the toggle state and keep it operable by keyboard. Allow paste. Never log or store credentials."
+ },
+ {
+  "id": "otp",
+  "pattern": "otp|one.time (?:code|password)|verification code|(?:emailed|email|sms|sign.in|login) (?:access )?codes?",
+  "text": "Allow full code paste across boxes, filter input and preserve leading zeros. Advance on valid digits. Backspace in an empty box returns to the previous digit. Support one-time-code autofill.",
+  "extra": "Accept one full paste including leading zeroes. Resending replaces the pending challenge and clears partial input. Ignore old replies. Commit once."
+ },
+ {
+  "id": "clipboard",
+  "pattern": "clipboard|copy (?:button|the input|to clipboard)",
+  "text": "Wait for the clipboard promise before confirming. On rejection show a visible failure and manual copy path. Announce feedback without stealing focus."
+ },
+ {
+  "id": "undo",
+  "pattern": "undo|delete actions?|(?:delete|remove|deleting|removing) (?:an? |the |selected |these |multiple )?(?:products?|items?|rows?|records?|entries|tasks?|transactions?|files?|lines?|orders?)|(?:line[- ]items?|items?|rows?|records?|cart|basket|products?|tasks?|files?) (?:removals?|deletions?)|(?:cart|basket) (?:drawer|sidebar|items?)|(?:bulk|batch) delet(?:e|ion)s?|reversible (?:deletion|removal)|(?:remove|delete) (?:actions?|buttons?|controls?) (?:for|on|to) (?:each |every |a )?(?:item|row|record|task|order)|automated (?:edits?|corrections?|changes?)|correction proposals?|ai (?:editor|edits?|suggestions?)",
+  "text": "For reversible removal, including quantity reaching zero, remove immediately and offer a contextual Undo outside the removed row, even when empty. Snapshot ID, quantity and position first. Restore once without losing intervening edits. Restore focus and totals. Expire stale recovery on checkout. Confirm irreversible actions instead.",
+  "extra": "For assisted changes undo a scoped patch by stable ID. Preserve later unrelated edits and resolve overlap before overwriting. Separate text history from file creation and deletion."
+ },
+ {
+  "id": "editor",
+  "pattern": "document editor|text editor|code editor|rich text|editing (?:desk|workspace)|subtitle editor|subtitle files|(?:collaborative|shared|rich.text|markdown|prose|manuscript) editors?|collaborative writing|word processor",
+  "text": "When saving is supported in the focused editor, route Ctrl/Cmd+S through Save and prevent browser saving there. Preserve plain typing, composition and native undo. Capture selection before a dialog steals focus. Restore the range and editing focus on dismissal.",
+  "extra": "Maintain independent history per document. Clone templates by value. Avoid merging unrelated edits into one undo step."
+ },
+ {
+  "id": "shortcuts",
+  "pattern": "keyboard shortcuts?|hotkeys?|key bindings?",
+  "text": "Scope printable shortcuts to the focused component. Ignore editable descendants, composing, repeated or handled events and unrelated modifiers. Provide visible controls and a way to disable global bindings."
+ },
+ {
+  "id": "skip",
+  "pattern": "skip (?:link|navigation|to content)",
+  "text": "Put a visible-on-focus skip link before navigation. Move scroll and actual focus to the main target using tabindex=-1 if needed. Next Tab should continue within content."
+ },
+ {
+  "id": "motion",
+  "pattern": "animated scrolling|smooth scroll|reduced motion|motion preferences",
+  "text": "Respect prefers-reduced-motion at runtime. Replace smooth scrolling and nonessential motion with immediate state changes. Preserve the destination and feedback."
+ },
+ {
+  "id": "video",
+  "pattern": "video player|video playback|playback controls",
+  "text": "Focused video Space toggles playback without scrolling. Preserve typing and native button behavior. Reflect actual play, pause, ended and rejected play states. Keep captions accessible."
+ },
+ {
+  "id": "infinite",
+  "pattern": "load more|infinite scroll",
+  "text": "Allow one in-flight request per page. Append unique results once. Keep a reachable load button and focus. Release pending state and allow retry on failure. Stop at the end."
+ },
+ {
+  "id": "feed",
+  "pattern": "live feed|auto.scroll|scroll to bottom|streaming chat|busy (?:chat|room)|(?:earlier|older|incoming|new) messages|chat history|chat (?:room|feed|timeline)",
+  "text": "Follow appended content only if already near the end before insertion. Keep the reading position when scrolled away. Offer a jump to latest and avoid focus theft."
+ },
+ {
+  "id": "tags",
+  "pattern": "tags? input|chips? input|token field",
+  "text": "Enter commits nonblank tags outside composition. Backspace removes or selects the previous tag only when the field is empty. Preserve ordinary editing. Provide labeled removal controls."
+ },
+ {
+  "id": "rating",
+  "pattern": "star rating|rating (?:control|widget)",
+  "text": "Treat stars as labeled radio options. Arrow keys select and move focus together with wrapping. Keep one tab stop. Separate hover preview from the committed score."
+ },
+ {
+  "id": "wizard",
+  "pattern": "wizard|multi.step form|stepper form|check (?:your )?answers|review (?:your )?(?:application|answers)|review step",
+  "text": "Preserve non-sensitive values across steps and Back. Move focus to the new heading or first field and announce progress. Validate the current step without losing later input.",
+  "extra": "On review, label each Change link by field. Reopen with saved values and return straight to review. If the edit changes a branch, ask only newly required questions and omit inapplicable answers from submission."
+ },
+ {
+  "id": "popover",
+  "pattern": "popover|nonmodal panel",
+  "text": "For dismissible nonmodal popovers Escape closes and restores trigger focus. Outside clicks close without stealing focus from the clicked target. Do not trap Tab."
+ },
+ {
+  "id": "timer",
+  "pattern": "countdown|pause timer|timer control",
+  "text": "Prevent concurrent timers on repeated starts. Preserve remaining time across pause and resume. Reset cancels stale ticks. Use elapsed time to avoid drift. Announce completion once."
+ },
+ {
+  "id": "bulk",
+  "pattern": "(?:bulk|batch|mass)[ -](?:(?:order|ticket|task|record|item|row|customer|inventory|shipment|payment|product|status|state|price|owner|assignee|tag|field|category|role|priority|label|shipping|fulfillment)[ -]){0,3}(?:actions?|changes?|operations?|updates?|edits?|deletes?|deletions?|assignments?|assign|move|approve|archive|processing)|multiple rows|selected (?:tasks?|records?|rows?|orders?|tickets?|products?|items?)|(?:update|change|assign|approve|archive|delete|edit|mark|move|ship) (?:the )?(?:(?:the )?(?:status|owner|priority|assignee|price|state) of )?(?:multiple|several|many|all selected) (?:orders?|rows?|products?|tasks?|tickets?|items?|records?)|(?:orders|rows|tickets|records|products|items|tasks) (?:in bulk|at once)|work[ -]orders? (?:console|dashboard|queue|management)|dispatch (?:console|queue)|triage (?:queue|inbox)",
+  "text": "Key selections by record ID. Unless cross-page selection is explicit, select only visible rows. Clear selected IDs on every search, filter or page change, including Back. Returning must not revive checks. Show count and scope before applying. Submit a snapshot once. Keep later picks separate from pending results. Reset confirmation text on dismissal.",
+  "extra": "Show tools on selection. Exclude locked IDs. Retry only failures. For checkbox ranges, Shift+click and Shift+Space extend from a stable anchor through eligible rows in display order. Reset the anchor after sorting or filtering."
+ },
+ {
+  "id": "booking",
+  "pattern": "booking (?:form|flow|page|widget|app|site|system)|(?:restaurant|hotel|table|appointment|flight|ticket|room) (?:booking|reservations?)|(?:book|reserve) (?:a |an )?(?:table|room|appointment|flight)|availability search|reservation (?:form|flow|widget|page)",
+  "text": "Offer editable, low-risk defaults. Keep alternatives reachable and preserve manual choices. Put verified availability by Search. On change, clear stale counts, ignore older replies and distinguish checking, none and failed. Suggest another time without silently booking it.",
+  "layer": "principle"
+ },
+ {
+  "id": "purchase",
+  "pattern": "product (?:details?|pages?|variants?|configurator)|add.to.cart|unit pric(?:e|ing)|quantity (?:selector|stepper)|sold by weight|pack sizes?|grocery (?:app|store)|product pages?|product variants?|choose (?:a )?(?:finish|variant|size)",
+  "text": "Group variant, unit price and quantity with the purchase action. Show the current line subtotal beside it or in its label. Derive presets, custom amounts and cart from one price calculation. Disable unavailable combinations. Keep paid extras opt-in.",
+  "layer": "principle",
+  "extra": "Use the same selected variant for price, inventory, image context and cart writes."
+ },
+ {
+  "id": "onboarding",
+  "pattern": "onboarding|first[- ](?:run|use|visit)|getting started (?:flow|checklist)|welcome (?:flow|wizard)|profile (?:completion|setup)|guest (?:preview|mode)|setup checklist",
+  "text": "Make the first useful task obvious. Where permissions allow, let people try a real example before registration. Preserve work through sign-in and return to it. Separate optional setup. Count only completed work and let people resume without repeating it.",
+  "layer": "principle"
+ },
+ {
+  "id": "goals",
+  "pattern": "habit (?:tracker|tracking|app)|streaks?|gamif(?:y|ied|ication)|daily goals?|weekly goals?|goal track(?:er|ing)|learning progress|workout tracker|activity rings?|practice tracker",
+  "text": "Show progress toward a user-chosen outcome in real units, with a text equivalent and a next step. Count verified work once. Let people pause or resume after a gap without erasing history or using shame. Avoid rewards for empty visits.",
+  "layer": "principle"
+ },
+ {
+  "id": "ranking",
+  "pattern": "leaderboards?|personal bests?|personal records?|segment rankings?|competitive rankings?|team standings",
+  "text": "Give rankings a clear scope, period, metric and unit. Offer a meaningful smaller comparison or personal best. Keep the selected scope visible when results change. Respect privacy and participation choices. Distinguish no attempts from last place.",
+  "layer": "principle"
+ },
+ {
+  "id": "outcome",
+  "pattern": "outbox|email composer|send (?:an? )?(?:email|newsletter)|undo send|scheduled send|publishing queue|publish (?:an? )?(?:article|post)|file transfers?|background (?:imports?|exports?)|upload queue",
+  "text": "Show the state of the affected item where the user can find it. Distinguish queued, in progress, done and failed. Pair status with the real next action, such as View, Retry or Cancel. Offer Undo only while reversal works. Keep the result discoverable after a notice closes.",
+  "layer": "principle"
+ },
+ {
+  "id": "facets",
+  "pattern": "spare[ -]parts?|accessories|faceted search|product comparison|compare products?|compatibility filters?",
+  "text": "Parse intended item separately from compatible device or model. Match exact supported models, flag unknown compatibility and let people relax it. Combine values within a facet by OR and facets by AND. Keep comparison IDs across pages. Normalize equivalent units."
+ },
+ {
+  "id": "reviews",
+  "pattern": "product reviews?|browse reviews|rating distribution|customer reviews?",
+  "text": "Offer keyboard-operable filters on rating counts, mark active stars, update results and count together, and provide an obvious reset. Keep the full distribution visible."
+ },
+ {
+  "id": "timezones",
+  "pattern": "time ?zones?|scheduling (?:desk|app|dashboard|tool|calendar)|recurring events?|weekly (?:events?|schedule|appointments?|meetings?)|birthdays?",
+  "text": "Separate calendar dates from instants. Keep recurring local time anchored in the named source zone and convert each occurrence. Flag nonexistent times and disambiguate repeated times with offsets before saving. Never shift a date-only field through UTC."
+ },
+ {
+  "id": "locale",
+  "pattern": "arabic|rtl|multilingual|bilingual|language switcher|right.to.left|locali[sz]ed (?:site|app)",
+  "text": "Persist an explicit language choice through navigation without losing the record. Set language and direction. Mirror table headings, cells and sort targets together. Isolate mixed scripts, code and punctuation while preserving logical copy order. Allow single names, Unicode and punctuation."
+ },
+ {
+  "id": "charts",
+  "pattern": "dashboards?|charts?|data visuali[sz]ation|time series|metric panels?|sparklines?|trend lines?|analytics (?:overview|workspace|screen)|graphs? of (?:sales|revenue|traffic)|kpi (?:cards?|tiles?)",
+  "text": "Name each chart and its scope. Support both overview and exact lookup without hover or color alone. Keep units, values and summary in sync with filters. Distinguish zero from missing. While refreshing, label stale results and ignore late responses.",
+  "extra": "Test by keyboard and touch. Inspect a second point, dismiss it, then leave the chart. Preserve page scrolling and an exit path. Avoid hundreds of tab stops."
+ },
+ {
+  "id": "empty",
+  "pattern": "empty states?|no results|no matches|zero (?:items|records|files)|intake workspace|first.use",
+  "text": "Distinguish first use, no matches, denied access and failure. Offer creation or import, clear filters, permission help or retry respectively. Allow skipping optional setup. Remove stale private data on loss of access."
+ },
+ {
+  "id": "consent",
+  "pattern": "unsubscribe|subscription (?:settings|management|cancellation)|cancel (?:a |my )?subscription|consent (?:banner|dialog|settings)|cookie preferences|cookie (?:notices?|banners?|dialogs?|settings|consent)",
+  "text": "Make decline and exit easy to locate. Show the actual scope and timing of cancellation. Keep optional offers separate. Confirm persisted preferences after reload, with no silent reenrollment.",
+  "extra": "For cookie choices use a named region, real buttons and comparable paths to accept or reject. Test with headings and keyboard only. After dismissing, keep focus on a meaningful destination. Verify actual optional storage before and after refusal."
+ },
+ {
+  "id": "progress",
+  "pattern": "progress (?:bar|indicator)|export queue|processing (?:queue|status)|background tasks?",
+  "text": "Show the affected operation and actual stage. Use measured progress or an indeterminate state. Make failures recoverable and distinguish closing a panel from cancelling the job.",
+  "extra": "When a task is resumable, show the last saved step or time in its existing entry. Return to that step after interruption. Avoid pressure or invented urgency."
+ },
+ {
+  "id": "availability",
+  "pattern": "disabled (?:actions?|controls?|buttons?)|unavailable (?:controls?|actions?)",
+  "text": "Explain unmet conditions near the action without relying on hover. Preserve readable labels and distinguish pending from unavailable. Recheck permission on action."
+ },
+ {
+  "id": "notifications",
+  "pattern": "notification (?:settings|preferences|center|centre)|mute thread|alert preferences|mute (?:a |the )?(?:conversation|channel|room)|muted (?:channels?|rooms?)",
+  "text": "Group low priority alerts. Offer channel and thread controls with clear scope. Request permissions in context and respect denial without prompting on every visit.",
+  "extra": "Test one muted and one unmuted thread. Verify the actual alert, mentions policy and read count separately. Never infer availability from chat activity alone."
+ },
+ {
+  "id": "identity",
+  "pattern": "(?:ask(?:s|ing)? for|collect) gender|gender (?:field|identity|options?|input|selector|dropdown|question)|(?:profile|intake|registration|signup|sign.up) (?:form|screen|page) (?:with |including )(?:a )?\\bgender",
+  "text": "Where gender is already requested, check purpose and schema. Do not infer it from a title or default a binary choice. Preserve skipped and self-described answers distinctly through edit and save. Test reopening with a value outside the preset list. If the API cannot represent it, surface the mismatch before overwriting."
+ },
+ {
+  "id": "historyscope",
+  "pattern": "(?:shared|collaborative|multi.user|infinite) (?:whiteboard|drawing board|canvas)|(?:3d|vector|drawing|diagram|modeling|modelling) (?:editor|modeller|modeler)|whiteboard app|co[ -]?editing (?:a |the |shared )?(?:document|file|manuscript)s?|real.time (?:document )?co[ -]?editing",
+  "text": "For existing editing history, identify the command target before reversing it. Finish a drag as one edit. In shared work, undo A after a collaborator edits B. Preserve B. Keep text undo in focused inputs. Repeated undo or erase in a test can signal a bad tool mode. Replay the preceding action before changing controls."
+ },
+ {
+  "id": "reading",
+  "pattern": "(?:mobile|phone|ebook|e-book|document|article|book|story) reader|reading mode|paginated (?:reader|article|story)",
+  "text": "Keep the chosen reading mode. A phone screen alone does not justify pagination. Preserve a content anchor through reflow, font resizing and return from a note. Test with the same paragraph after rotation. Respect deliberate navigation to a different chapter."
+ },
+ {
+  "id": "readstate",
+  "pattern": "unread (?:messages?|badges?|counts?|counters?|markers?|threads?|indicators?)|mark (?:messages? |as |messages? as )?(?:read|unread)|read receipts?|chat (?:digest|summar(?:y|ies))|catch up on (?:messages|chat)|read markers?|last read message|mark (?:a |the )?message as unread",
+  "text": "Distinguish fetched, seen, marked read and shared receipts. Background arrival alone must not consume unread state. Honor explicit read policy and privacy. For “unread from here”, scope to this view. Jump from a digest to the exact message and restore the reading position on return. Test a muted room while reading elsewhere."
+ },
+ {
+  "id": "productdetail",
+  "pattern": "product (?:details?|pages?|specifications?|reviews?|comparisons?|configurators?)|compare products|product detail pages?|pdp",
+  "text": "Keep the current variant, price and availability associated with the product heading. Give existing specifications and reviews distinct headings or named controls. Test reaching one specification by heading, returning to the chosen variant, then switching variants. Neither stale details nor another item’s review count should carry over."
+ },
+ {
+  "id": "manipulation",
+  "pattern": "3[- ]?d (?:object )?(?:manipulation|rotation|placement|transform|gizmos?)|transform gizmo|orbit (?:camera|controls)|rotate (?:a |the )?(?:3d )?(?:model|object)|(?:3d |viewport )?camera controls?",
+  "text": "A gizmo or object drag must not orbit the camera. Keep the pivot. For edits, snapshot on grab. Commit a change once on owner release. Earlier Escape, cancel, blur or lost capture restores pose and preserves redo. Ignore late events. Ctrl/Cmd+Z undoes, add Shift to redo. Leave camera and typing alone. Pinch without moving the object or leaving a drag active."
+ },
+ {
+  "id": "cellcontext",
+  "pattern": "(?:(?:data|results?|comparison|financial|sales|pricing|wide|responsive|scrollable|numeric|report|pivot|sortable|inventory|orders?|metrics?|performance|specifications?|transaction|transactions) )tables?|tables? (?:of|with) (?:sales|prices|metrics|numbers|statistics|measurements|transactions|grouped headers)|(?:grouped|multi.level) (?:column )?headers",
+  "text": "For a read-only table use native semantics. Associate the table with its title and each value with its row, column, group and unit. Check the last cell after horizontal scroll and at phone width. Keep labels with values when stacking. Avoid grid key handling on ordinary tables."
+ },
+ {
+  "id": "linkscope",
+  "pattern": "cross[ -]?filter(?:ing|s|ed)?|linked (?:views?|charts?|plots?|tables?|selections?)|coordinated (?:views?|charts?)|brushing and linking|drill[ -]?down|(?:click|select|tap)(?:ing)? (?:on )?(?:a |the )?(?:bar|segment|data point|chart point) (?:to |should )?(?:show|filter|update|open)s?",
+  "text": "Separate hover preview from committed selection. Match linked views by stable keys, not displayed row position. Keep the active slice apparent. Apply it to all dependent values together. Clear only that selection, preserving other filters. Sort a linked table before repeating the action."
+ },
+ {
+  "id": "observations",
+  "pattern": "missing (?:observations?|readings?|samples?|data points?|values?|measurements?)|(?:sparse|incomplete|gappy|irregular|sensor) (?:series|data|measurements?|readings?)|gaps? in (?:the |a )?(?:data|chart|graph|series)|time[ -]series|sensor (?:dashboard|history|trends?)|telemetry (?:charts?|dashboard)",
+  "text": "Try measured zero, absent, estimated and still loading in the same series. Preserve time spacing. Avoid silently joining gaps or counting missing as zero. Reflect the same provenance in detail, summary and export. For an empty slice avoid a fabricated average."
+ },
+ {
+  "id": "forecast",
+  "pattern": "forecast (?:bands?|charts?|plots?|dashboard|graph|intervals?|visuali[sz]ation)|(?:confidence|prediction|credible|uncertainty) (?:intervals?|bands?)|error bars?|projected (?:revenue|sales|growth)|actuals? (?:vs\\.?|versus|and) (?:forecast|predicted|projected)",
+  "text": "Distinguish observed and projected periods. If bounds exist, expose estimate, lower and upper values with units and the supplied interval meaning. Never invent a confidence level. Check the last actual and first forecast after changing dates. Exclude future estimates from actual totals."
+ },
+ {
+  "id": "panelcompare",
+  "pattern": "small multiples|(?:compare|comparing) (?:monthly |weekly |daily )?(?:trends?|time series|sales trends?)|(?:side.by.side|synchronized|faceted) (?:charts?|plots?|graphs?)|(?:trend|period) comparison|year.over.year|month.over.month|week.over.week",
+  "text": "Align the intended comparison by period and unit. Flag partial periods and independent scales. When comparing points use the same timestamp, not the same array index. Preserve the chosen series on resize. Check the comparison without requiring users to remember a previous animation frame."
+ },
+ {
+  "id": "insight",
+  "pattern": "(?:dashboard|analytics|metric|sales|chart|revenue|performance) (?:summar(?:y|ies)|insights?|narrative)|(?:ai|generated|automatic) (?:insights?|chart descriptions?|dashboard summaries)|summari[sz]e (?:the )?(?:chart|dashboard) (?:on|in|after|when)",
+  "text": "Bind the narrative to the same filters, time window, precision and response version as the values. Separate observed change from speculation. For a zero baseline avoid infinite growth. Change filters twice and confirm the old explanation cannot appear over the new result."
+ },
+ {
+  "id": "correction",
+  "pattern": "(?:edit(?:ing)?|delet(?:e|ing)|recall(?:ing)?|retract(?:ing)?|unsend(?:ing)?|correct(?:ing)?|remov(?:e|ing)) (?:a |the |my |your |their |our )?(?:sent |last |own |previous |chat ){0,2}messages?|message (?:edits?|editing|deletion|recall|retraction)|unsend|delete for (?:me|everyone)|(?:take back|change|amend) (?:a |the |my |their )?(?:last |sent |previous |chat )?message|(?:fix|correct) (?:a |my |the )?(?:typo|mistake) in (?:a |the |my |their )?(?:sent |chat )?message",
+  "text": "Bind correction to message ID, room and revision. Keep the composer draft separate. On cancel or expired permission, preserve both original and unsent work. Distinguish local removal from recall. Respect the product policy for edits, copies and unavailable references."
+ },
+ {
+  "id": "forwarding",
+  "pattern": "forward(?:ing)? (?:a |the |selected |private |chat |a selected ){0,2}messages?|message forwarding|forward (?:a |an )?(?:quote|excerpt|snippet)|share (?:a |an )?(?:chat excerpt|message excerpt)|(?:send|share) (?:a )?copy of (?:a |the |this )?message",
+  "text": "Review the exact excerpt and destination together before forwarding. Recheck sharing rights. Avoid carrying hidden history or active mentions across rooms. Distinguish copied content from a live reference. Test revoked access and a cancelled forward."
+ },
+ {
+  "id": "outbox",
+  "pattern": "(?:offline|queued|pending|failed|duplicate|delayed|outgoing|undelivered) (?:messages?|chat|sends?)|message (?:queue|outbox|delivery|retry|duplicates?)|retry (?:a |the |sending |failed ){0,2}(?:send|messages?)|messages? (?:arrive|appear|show up|send|sent) twice|chat outbox|(?:chat |same )?messages? (?:appears?|arrives?|shows? up|sends?) twice|(?:chat|messenger|messaging) (?:that )?(?:works? |while )?offline",
+  "text": "Deliver once on a normal reconnect. Reuse the room and operation ID for an unchanged draft across tabs and retries. Only edits get new IDs. A stale tab must not erase a send. Keep drafts separate. Serialize by ID. Test two tabs and deliberate repeats. Simulate lost receipts only in tests."
+ },
+ {
+  "id": "reviewedits",
+  "pattern": "track(?:ed|ing)? changes|suggest(?:ed|ing)? (?:edits?|changes|mode)|inline (?:comments?|suggestions?|annotations?)|(?:accept|reject|resolve|review) (?:a |the |individual )?(?:suggestions?|revisions?|edits?)|document review|comment threads? on (?:text|paragraphs?)|redlin(?:e|es|ing)|propos(?:e|ed|ing) (?:edits?|changes) to (?:the )?(?:text|paragraphs?|manuscript|document)|(?:document|editor) collaboration tab",
+  "text": "Track anchors through duplicate text. Flag lost targets. After autosave resolve by document and proposal ID. Keep author and location. Return focus. Test Ctrl/Cmd+Z immediately after accept or reject, then redo. Restore text, anchor and proposal status together. Type, undo typing, undo review. Offer contextual touch undo."
+ },
+ {
+  "id": "versions",
+  "pattern": "(?:merge|sync|save|editing|version|revision|autosave) conflicts?|(?:compare|restore|recover) (?:a |two |the |an )?(?:earlier |old |previous |older |document )?(?:versions?|revisions?)|version history|concurrent (?:edits?|editing)|conflicting (?:edits?|versions?|changes)|newer (?:copy|revision|version)|overwrit(?:es?|ing) (?:my |their |the )?(?:changes|edits|work) (?:from|in|by|made)",
+  "text": "Compare local, base and saved revisions. Serialize read-merge-write via transaction or shared lock. Patch only dirty IDs. Preserve both conflicting edits. Remote events refresh without saving back. Keep tab selection local. Verify zero idle writes after overlap. Cancel safely. Keep recovery until durably saved. Check reopening. Keep controls usable during warnings."
+ },
+ {
+  "id": "reentry",
+  "pattern": "(?:recover|restore|resume|reopen|continue) (?:an? |the |my |their |your |unfinished |interrupted |saved |unsaved |previous ){0,4}(?:session|drafts?|progress|work|forms?|application|task|document|wizard|checkout)|(?:crash|draft|session|interruption|autosave) recovery|(?:pick up|continue|resume) where .*?left off|(?:after|across|on) (?:a |an |page |browser |tab |unexpected ){0,3}(?:reload|refresh|crash|restart|interruption|reconnect)|save (?:and|&) (?:resume|continue later|return later)|interrupted (?:flow|task|form|session)|keep (?:my|your|their|the) place in (?:the |a )?(?:form|application|document|wizard|checkout)|(?:finish|complete|resume) (?:it |the form )?later",
+  "text": "Restore eligible non-secret work by account and record. Keep step, field and range. Resume on intent. Respect clicks. Never replay submissions. Retire the completed revision. An older tab moving the caret must not revive it. Save real new edits separately. Save a fresh copy and reopen it. Check storage failure.",
+  "extra": "Clamp offsets and avoid focus theft at load. Keep notices clear of Save. Test two tabs, then reopen the second field."
+ },
+ {
+  "id": "picking",
+  "pattern": "(?:ray ?cast(?:ing)?|hit[ -]?test(?:ing)?|object picking|pick(?:ing)? (?:a |an |the )?(?:part|object|mesh|component)s?|(?:part|object|mesh|box|rectangle|marquee|lasso) selection|select(?:ing)? (?:a |an |the |individual |overlapping ){0,2}(?:parts?|meshes|objects?|components?)|selection tree|scene tree|clickable (?:meshes|parts?|objects?)|click (?:on )?(?:a |the )?part)|(?:choose|clicking|choosing) (?:on )?(?:a |the |an )?(?:part|object|component|mesh)|(?:entity |mesh |part |depth )?picking|box element selection|(?:tree )?sync selection",
+  "text": "Pick frontmost eligible geometry after resize. Respect locks. Use rays or integer scanline IDs in draw order. Preserve display DPR. Map CSS taps to mask scale. Capture drag. Clear on cancel, lost capture or blur. Ignore clicks after drag. Box matches preview both ways. Cancel restores."
+ },
+ {
+  "id": "framing",
+  "pattern": "(?:frame|focus on|orbit around|center on|zoom (?:in )?to|fit) (?:a |an |the |selected |active |individual ){0,3}(?:selection|parts?|objects?|meshes|mesh|components?|model|view)|(?:view|navigation|orientation) ?cube|(?:camera|view) (?:presets?|bookmarks?)|orthographic (?:projection|view|camera)|exploded (?:view|diagram|assembly)|(?:assembly|parts?) (?:viewer|explorer|inspector)|exploded (?:views|assemblies|diagrams)|fit all(?: visible)?|box zoom|zoom (?:to|into) (?:a |the )?(?:rectangle|region|area)|frame all",
+  "text": "Fit off-center bounds using aspect, projection and clipping. Keep fitted bounds visible on resize. Check small parts after explosion and precise list selection. Keep orbit pivot and target on reorientation. Stop easing on input. Keep selection and geometry on reset.",
+  "extra": "For precise orientation, check front and top against an existing asymmetric landmark. Respect explicit overview behavior."
+ },
+ {
+  "id": "dispatch",
+  "pattern": "(?:schedule|scheduled|scheduling|reschedule|rescheduling|delayed) (?:a |an |the |outgoing |chat |direct |team ){0,3}messages?|message schedul(?:e|es|ing)|(?:send|deliver) (?:a |the |this |chat ){0,3}messages? (?:later|tomorrow|at .+)|(?:chat|messenger) (?:with )?send later",
+  "text": "Separate scheduled and sent. Show room, time and zone. Reschedule or cancel by ID. Recheck permissions and delivery races. No closed-tab timer claims. Serialize shared read-change-write via transaction or shared lock. Patch only dirty IDs. Never echo remote writes. Stale drafts must not erase jobs or revive canceled ones."
+ },
+ {
+  "id": "findmessage",
+  "pattern": "(?:find|search|searching|look up) (?:for |through |my |older |old |past |previous |all |chat |direct |channel |team ){0,4}messages?|(?:message|conversation|chat) search|search (?:a |the |across |within |in |all ){0,3}(?:conversations?|chat history|chat rooms?|channels?)",
+  "text": "Keep the search scope explicit. Jump to the exact message ID with context. Return to the private query, focused result and position. Test duplicate snippets across rooms and revoked access. A preview alone must not mark a whole thread read."
+ },
+ {
+  "id": "snapshots",
+  "pattern": "(?:recover|restore|compare|preview|browse|open) (?:a |the |an |older |last |previous |saved |file |document |note ){0,3}snapshots?|(?:note|file|document|draft) recovery|snapshot history|sync history|(?:document|editor|note|file) snapshots?",
+  "text": "Show which document and revision a snapshot contains. Preview and cancel preserve edits. If restoring a copy, distinguish it in the existing list even for identical titles and timestamps. Reopen both by ID after switching away. Verify contents. State actual retention limits."
+ },
+ {
+  "id": "selectiontree",
+  "pattern": "(?:tree (?:sync |synchronized )?selection|sync (?:tree )?selection|synchroni[sz]e (?:the )?(?:scene tree|selection|hierarchy)|linked (?:model tree|scene tree|outliner)|(?:model|scene|assembly|component) tree)",
+  "text": "Link stable object IDs. Pick either way to mark row and geometry itself. Give the visible silhouette a contrasting outline through orbit. Use exact unblended IDs, never antialiased face colors. Outline only ID boundaries. Clear on hide. Keep focus, materials and multiselect. Reveal ancestors. Expansion never selects."
+ }
+]

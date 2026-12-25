@@ -1,0 +1,32 @@
+from pathlib import Path
+s=Path('live.py').read_text()
+a=s.index(' label=name_button(panel)')
+b=s.index(' return result',a)
+s=s[:a]+""" label=name_button(panel)
+ label.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+ p.wait_for_timeout(300)
+ before=coordinates(panel)
+ label.click()
+ for _ in range(7):p.keyboard.down('ArrowRight')
+ p.keyboard.up('ArrowRight')
+ first=coordinates(panel)
+ p.keyboard.press('Control+z')
+ undone=coordinates(panel)
+ c.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+ p.wait_for_timeout(350)
+ pt=c.evaluate(find)[0]
+ assert pt
+ rect=fr.bounding_box()
+ offset=fr.evaluate('e=>[e.clientLeft,e.clientTop]')
+ x,y=rect['x']+offset[0]+pt[0],rect['y']+offset[1]+pt[1]
+ move(p,x,y,-38,16)
+ held=coordinates(panel)
+ p.keyboard.press('Escape')
+ p.mouse.up()
+ last=coordinates(panel)
+ p.keyboard.press('Control+Shift+z')
+ redone=coordinates(panel)
+ result=dict(app=name,width=w,before=before,first=first,undone=undone,held=held,last=last,redone=redone,right=isolated(before,first),undo=before==undone,picked=isolated(undone,held),restored=last==before and redone==first)
+"""+s[b:]
+s=s.replace("Path('live'","Path('historyLive'").replace("for w in [1280,390]:","for w in [1280]:").replace("else:p.click('#both')","else:p.click('#solo'+side)")
+exec(s)

@@ -1,0 +1,3 @@
+Development retest of Kiln with frozen 2.17.43 and the same synthetic user brief and tasks as study 200. Generate two assisted builds per model from scratch, with no quality retries. The routing change was informed by 200. Reuse both previous arms without regenerating them. Blind presentation is preserved, but outputs from study 200 are repeats and the corrected arm is generated later. Do not treat this as an independent blind holdout or pool design votes.
+
+Require the original transfer, return and mixed workflows for both fields using keyboard shortcuts and native browser commands. Score offline handoff, switching, restart, sequential typing and layout separately.

@@ -1,0 +1,257 @@
+[
+  {
+    "id": "navigation",
+    "pattern": "records? list|orders table|results page|filters|dashboard|paginated|master.detail|task queue|work queue|order queue|triage table|filtered list",
+    "text": "Restore shareable non-sensitive filters and page from the URL. Push detail once, restore focus and scroll on Back. Clear hidden selections after filtering. Preserve unrelated query keys."
+  },
+  {
+    "id": "edits",
+    "pattern": "edits?|editing form|edit form|editable notes|save changes|autosave|drafts?|dashboard|unsaved input|unsaved changes",
+    "text": "Keep unsaved non-secret edits per record across switches. Isolate pending writes by record and revision. Coalesce repeats, retain failed input and reconcile uncertain saves before retry."
+  },
+  {
+    "id": "media",
+    "pattern": "media viewer|3d (?:product )?(?:viewer|website|site|experience|editor)|fullscreen|full screen|model viewer|lightbox|immersive",
+    "text": "On a focused media surface F toggles fullscreen. Ignore editable targets, modifiers, repeat, IME and handled events. Sync controls on fullscreenchange. Preserve editor F for framing."
+  },
+  {
+    "id": "chat",
+    "pattern": "chat|message composer|messaging|send messages|unsent message|conversation",
+    "text": "Enter sends nonblank chat. Shift+Enter inserts a newline. Never send composing Enter including keyCode 229. Preserve unsent messages per conversation and isolate late failure from newer drafts."
+  },
+  {
+    "id": "dialog",
+    "pattern": "modal|dialogs?|popup|modal windows?",
+    "text": "Focus inside a modal, contain Tab, close only the top layer on Escape and restore trigger focus. Protect unsaved edits before dismissing."
+  },
+  {
+    "id": "tabs",
+    "pattern": "tabs?|tablist|tab strip|tabbed|tab panel",
+    "text": "Use one tab stop. Horizontal arrows wrap past disabled tabs. Home and End jump. Keep focus, selection and panel aligned for automatic activation. Manual activation uses Enter or Space."
+  },
+  {
+    "id": "suggestions",
+    "pattern": "autocomplete|typeahead|combobox|suggestions?",
+    "text": "Keep input focus. Arrows navigate results, Enter commits the active option outside composition. Escape dismisses without clearing the query. Ignore late responses after edits or dismissal."
+  },
+  {
+    "id": "upload",
+    "pattern": "file (?:picker|upload|uploader)|upload (?:a )?files?|drop ?zone",
+    "text": "Offer file picking and dropping. Snapshot chosen files then reset the picker for same-file reselection. Validate both paths. Cancel and retry individually. Ignore late progress."
+  },
+  {
+    "id": "sortable",
+    "pattern": "sortable list|reorder|rearrange|kanban|dragging (?:list )?(?:cards|items|rows)|drag.and.drop|reordering|dragging list items",
+    "text": "Offer non-drag controls. Keep keyboard focus on the moved item or an available control within it, including at boundaries. Announce position. Restore order on cancellation."
+  },
+  {
+    "id": "gallery",
+    "pattern": "gallery|carousel|slideshow|lightbox",
+    "text": "Use previous/next buttons and focused left/right arrows, preserving text editing. Stop autoplay on focus or hover and offer pause. Restore originating thumbnail focus."
+  },
+  {
+    "id": "calendar",
+    "pattern": "date ?picker|calendar widget",
+    "text": "Separate day focus from commitment. Use arrow navigation across date boundaries. Escape restores the opener without changing the date. Respect local calendar days."
+  },
+  {
+    "id": "checkout",
+    "pattern": "checkout|shopping cart|basket|cart quantities",
+    "text": "Retain non-sensitive cart quantities across reload and Back. Enforce bounds and recalculate totals. Recheck availability and previous submissions before retrying. Never persist payment secrets."
+  },
+  {
+    "id": "menu",
+    "pattern": "context menu|menu button|action menu|dropdown menu",
+    "text": "Open action menus by keyboard. Focus first enabled command. Arrows move between commands. Escape returns focus to opener. Let Tab exit. Preserve native editing menus."
+  },
+  {
+    "id": "zoom",
+    "pattern": "map viewer|interactive map|zoomable|pan and zoom",
+    "text": "Provide bounded keyboard and button alternatives for zoom. Require deliberate map engagement or a modifier for wheel zoom so ordinary page scrolling works. Cancel gestures cleanly."
+  },
+  {
+    "id": "toast",
+    "pattern": "notifications?|toast|snackbar",
+    "text": "Announce outcomes without taking focus. Pause auto-dismiss during hover and focus. Keep recovery available after dismissal. Avoid stacking duplicate announcements."
+  },
+  {
+    "id": "auth",
+    "pattern": "login (?:page|form)|sign.in (?:page|form)|verification code|authentication form",
+    "text": "Support password managers with username and current-password autocomplete for login. Allow paste and autofill. Keep invalid input recoverable without persisting secrets."
+  },
+  {
+    "id": "accordion",
+    "pattern": "accordion",
+    "text": "Use heading buttons. Track aria-expanded and aria-controls against actual panel visibility. Enter and Space toggle. Preserve independent open panels unless exclusive behavior is required."
+  },
+  {
+    "id": "checkbox",
+    "pattern": "checkbox(?:es)?|select all|tri.state",
+    "text": "Reflect partial selection with native indeterminate or aria-checked=mixed. All selected checks the parent. None clears it. Recompute after individual changes. Preserve Space activation."
+  },
+  {
+    "id": "radio",
+    "pattern": "radio (?:group|buttons?)|radiogroup",
+    "text": "Outside toolbars arrow keys move focus and select together, wrapping around disabled options. Use one tab stop, Space to choose and exactly one checked option after selection."
+  },
+  {
+    "id": "switch",
+    "pattern": "(?:custom |toggle |power |a |the )switch(?:es)?|toggle control",
+    "text": "Use role switch with stable label and synchronized aria-checked. Space toggles once without scrolling. Avoid firing twice on native controls."
+  },
+  {
+    "id": "slider",
+    "pattern": "slider|range control",
+    "text": "Expose min, max and current value. Support arrows by step and Home/End to bounds. Clamp and avoid page scroll on handled keys. Offer a precise alternative."
+  },
+  {
+    "id": "spinbutton",
+    "pattern": "spin ?button|number input|numeric stepper",
+    "text": "Up and Down step by the declared increment. Clamp at both ends including fractional bounds. Synchronize aria-valuenow. Preserve normal text editing when editable."
+  },
+  {
+    "id": "tree",
+    "pattern": "tree ?view|file tree|tree control",
+    "text": "Right expands then enters first child. Left collapses or returns to parent. Up/Down visit visible nodes only. Keep one tab stop and synchronize expanded state."
+  },
+  {
+    "id": "grid",
+    "pattern": "data ?grid|gridcell|spreadsheet grid",
+    "text": "Move DOM focus by one cell with arrow keys. Stop at edges for data grids. Use a single tab entry. Separate selection and navigation. Preserve caret keys during editing."
+  },
+  {
+    "id": "toolbar",
+    "pattern": "toolbar|tool bar",
+    "text": "Use one tab stop in a toolbar. Move focus with arrows along its orientation, skipping unavailable buttons without invoking them. Preserve navigation keys in embedded inputs."
+  },
+  {
+    "id": "tooltip",
+    "pattern": "tooltips?",
+    "text": "Show help on keyboard focus as well as hover. Reference it with aria-describedby. Escape dismisses while focus stays put. Keep hover content reachable. Use a popover for interactive content."
+  },
+  {
+    "id": "disclosure",
+    "pattern": "disclosure|expandable details",
+    "text": "Use a button with aria-expanded synchronized in both directions. Enter and Space toggle once. Hide collapsed contents from tab order. Keep focus on the trigger."
+  },
+  {
+    "id": "splitter",
+    "pattern": "splitter|split pane|resizable panes?",
+    "text": "Use a focusable separator with orientation and current size. Arrow keys perpendicular to the divider resize within bounds. Offer a non-drag alternative."
+  },
+  {
+    "id": "listbox",
+    "pattern": "list ?box",
+    "text": "Use Arrow keys, Home/End and prefix typeahead. Keep the active option visible. Distinguish focus and selection. Use roving focus or aria-activedescendant consistently."
+  },
+  {
+    "id": "table",
+    "pattern": "sortable table|column sort|sort (?:a |the )?table",
+    "text": "Use real header buttons. Put aria-sort ascending or descending on the single sorted header. Compare numbers numerically. Keep focus and preserve equal-row order."
+  },
+  {
+    "id": "pagination",
+    "pattern": "pagination|page controls|page numbers?",
+    "text": "Reset or clamp page when the result set shrinks. Guard boundaries even under repeated activation. Indicate current page and retain shareable position when appropriate."
+  },
+  {
+    "id": "search",
+    "pattern": "clear search|search (?:bar|box|field|input)|search query",
+    "text": "Clearing search restores input focus and refreshes results. Escape clears a focused query only after any suggestions are dismissed. Cancel obsolete searches."
+  },
+  {
+    "id": "validation",
+    "pattern": "form validation|invalid fields?|validation errors?",
+    "text": "On failed submission identify errors in text, mark fields aria-invalid, link explanations and focus the first invalid field or summary. Preserve values and clear stale errors after correction."
+  },
+  {
+    "id": "submit",
+    "pattern": "form submission|submit (?:button|form)|double submit|submit twice|pending updates?|bulk update",
+    "text": "Guard pending submissions synchronously including keyboard and repeated clicks. Show progress. Confirm success only after resolution. Explain failure and enable a safe retry."
+  },
+  {
+    "id": "password",
+    "pattern": "show password|password (?:visibility|toggle|field)|reveal password",
+    "text": "Toggle visibility without changing value, selection or caret. Expose the toggle state and keep it operable by keyboard. Allow paste. Never log or store credentials."
+  },
+  {
+    "id": "otp",
+    "pattern": "otp|one.time (?:code|password)|verification code",
+    "text": "Allow full code paste across boxes, filter input and preserve leading zeros. Advance on valid digits. Backspace in an empty box returns to the previous digit. Support one-time-code autofill."
+  },
+  {
+    "id": "clipboard",
+    "pattern": "clipboard|copy (?:button|the input|to clipboard)",
+    "text": "Wait for the clipboard promise before confirming. On rejection show a visible failure and manual copy path. Announce feedback without stealing focus."
+  },
+  {
+    "id": "undo",
+    "pattern": "undo|delete action|delete (?:item|row|record)",
+    "text": "For reversible deletion offer visible Undo. Restore the original item, position and relevant focus exactly once. Handle pending server changes. Confirm high-cost irreversible actions."
+  },
+  {
+    "id": "editor",
+    "pattern": "document editor|text editor|code editor|rich text",
+    "text": "When saving is supported in the focused editor, route Ctrl/Cmd+S through Save and prevent browser saving there. Preserve plain typing, composition and native undo."
+  },
+  {
+    "id": "shortcuts",
+    "pattern": "keyboard shortcuts?|hotkeys?|key bindings?",
+    "text": "Scope printable shortcuts to the focused component. Ignore editable descendants, composing, repeated or handled events and unrelated modifiers. Provide visible controls and a way to disable global bindings."
+  },
+  {
+    "id": "skip",
+    "pattern": "skip (?:link|navigation|to content)",
+    "text": "Put a visible-on-focus skip link before navigation. Move scroll and actual focus to the main target using tabindex=-1 if needed. Next Tab should continue within content."
+  },
+  {
+    "id": "motion",
+    "pattern": "animated scrolling|smooth scroll|reduced motion|motion preferences",
+    "text": "Respect prefers-reduced-motion at runtime. Replace smooth scrolling and nonessential motion with immediate state changes. Preserve the destination and feedback."
+  },
+  {
+    "id": "video",
+    "pattern": "video player|video playback|playback controls",
+    "text": "Focused video Space toggles playback without scrolling. Preserve typing and native button behavior. Reflect actual play, pause, ended and rejected play states. Keep captions accessible."
+  },
+  {
+    "id": "infinite",
+    "pattern": "load more|infinite scroll",
+    "text": "Allow one in-flight request per page. Append unique results once. Keep a reachable load button and focus. Release pending state and allow retry on failure. Stop at the end."
+  },
+  {
+    "id": "feed",
+    "pattern": "live feed|auto.scroll|scroll to bottom|streaming chat",
+    "text": "Follow appended content only if already near the end before insertion. Keep the reading position when scrolled away. Offer a jump to latest and avoid focus theft."
+  },
+  {
+    "id": "tags",
+    "pattern": "tags? input|chips? input|token field",
+    "text": "Enter commits nonblank tags outside composition. Backspace removes or selects the previous tag only when the field is empty. Preserve ordinary editing. Provide labeled removal controls."
+  },
+  {
+    "id": "rating",
+    "pattern": "star rating|rating (?:control|widget)",
+    "text": "Treat stars as labeled radio options. Arrow keys select and move focus together with wrapping. Keep one tab stop. Separate hover preview from the committed score."
+  },
+  {
+    "id": "wizard",
+    "pattern": "wizard|multi.step form|stepper form",
+    "text": "Preserve non-sensitive values across steps and Back. Move focus to the new heading or first field and announce progress. Validate the current step without losing later input."
+  },
+  {
+    "id": "popover",
+    "pattern": "popover|nonmodal panel",
+    "text": "For dismissible nonmodal popovers Escape closes and restores trigger focus. Outside clicks close without stealing focus from the clicked target. Do not trap Tab."
+  },
+  {
+    "id": "timer",
+    "pattern": "countdown|pause timer|timer control",
+    "text": "Prevent concurrent timers on repeated starts. Preserve remaining time across pause and resume. Reset cancels stale ticks. Use elapsed time to avoid drift. Announce completion once."
+  },
+  {
+    "id": "bulk",
+    "pattern": "bulk (?:actions?|changes?|operations?|update|edit|delete)|multiple rows|selected (?:tasks?|records?|rows?)|batch (?:update|edit|delete)",
+    "text": "In a bulk workflow bind selection to stable record IDs. Scope selection to the current visible page unless cross-page selection is explicit. Changing search, facets or page must not resurrect hidden checks. Show the count and scope before acting. Reset destructive confirmation text on every dismissal. Snapshot pending IDs and reconcile only that operation. Preserve newer selections."
+  }
+]

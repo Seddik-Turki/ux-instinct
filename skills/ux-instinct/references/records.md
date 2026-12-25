@@ -1,0 +1,17 @@
+# Records and forms
+
+## Return to a task
+
+Distinguish a navigation from a refinement. Store shareable query, facets and page together in the URL. Hydrate before first render, validate bounds, and rehydrate on history traversal. Replace transient refinements to avoid a history entry per letter. Push detail once. Back should return to the exact prior list and Forward should reopen the record. A direct detail link needs a usable way up without blindly leaving the app. Never include private values in URLs.
+
+Preserve list scroll and the invoking control per history entry. After rendering data, restore the visible anchor and focus the original control without scrolling it away. If a detail view replaces the list, move focus into the new context. If an anchor disappears, choose a nearby valid item. Check a second page after refresh and an empty result after a filter change.
+
+## Bulk actions
+
+Track stable record IDs. For paged data, scope a header checkbox to the visible page unless the product explicitly offers all matches. Keep count and checked or mixed state consistent after each individual change. Make any off-page selection obvious before committing. Clear stale selection when the result set changes unless deliberate cross-query selection is an explicit feature. Verify the actual affected IDs after changing page and filter. Reconcile page bounds after removal.
+
+## Edits
+
+Separate last confirmed value, local draft and in-flight snapshot by record. A delayed response belongs to the originating record and revision. Preserve newer typing and avoid replacing a different record's view. For non-sensitive unfinished work, restore a per-record session draft after interruption within the same tab where appropriate. Clear it on matching success, discard or account change. Never restore a draft into another record. Avoid silent overwrites of newer remote data.
+
+Coalesce repeated submissions until the operation settles. Retain input and make retry possible on confirmed failure. When the server may have committed despite a lost reply, check the authoritative value or reuse the same operation key on retry if supported. A distinct edit gets a distinct key. Do not claim success before confirmation. Test a slow double action, retry and navigation while saving.

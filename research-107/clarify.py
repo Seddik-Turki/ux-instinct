@@ -1,0 +1,10 @@
+from pathlib import Path
+p=Path('review.py')
+s=p.read_text(encoding='utf8').replace('states=states,task=task','states=states,task=task,stopped=[result(f,"click")["before"]!=[a,b] for f in pair]')
+s=s.replace(' s=re.sub',""" s=s.replace('s.append(f);', '''if(scenario==="click"&&r.stopped[i===sides[index]?1:0]){const msg=document.createElement("p");msg.className="halt";msg.textContent="Send skipped. The second tab replaced the first draft before the click.";msg.style.cssText="font-size:14px;margin:6px 0;color:#804020";s.append(msg)}s.append(f);''')
+ s=re.sub""")
+p.write_text(s,encoding='utf8')
+p=Path('qa.py')
+s=p.read_text(encoding='utf8').replace('      state=result(selected,mode)',"""      state=result(selected,mode)
+      assert p.locator('#panels > section').nth(j).locator('.halt').count()==int(mode=='click' and state['before']!=[a,b])""")
+p.write_text(s,encoding='utf8')

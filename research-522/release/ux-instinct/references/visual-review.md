@@ -1,0 +1,72 @@
+# Visual review evidence
+
+### Chat on a short screen
+Use the existing composer and shortcut controls. Type four lines, reduce height, then rotate. Read the last line in the screenshot. A focused field can hide the actual words. Keep Send reachable and leave room to read the thread.
+If the user was following the end, keep the last line in view by scrolling inside the draft after reflow. Check focus and a collapsed caret at the end before adjusting. Respect manual scrolling, earlier edits, selections and composition. Repeat after sending if the field is replaced. Compare the opening design before and after the fix.
+
+
+## Check what stays visible during use
+
+- For an adjustable 3D part, Tab to its control on a short landscape screen and press an arrow. Can you see the part move, the value change and the focus ring together? At 680 x 360 reserve room for the slider before sizing the scene. Check the canvas and its container together. Keep the artwork clear of captions and toolbars. On keyboard focus reveal both the model and the slider. Preserve the chosen camera and zoom. Drag without moving the page. Preserve the design at full size. If focus scrolls the part away, try a compact arrangement at that height before adding controls.
+- For chat, enter a multiline draft and shorten the viewport. Check that the latest line, nearby conversation and Send stay visible together. Let long drafts scroll within the field. Restore the original size and compare the layout again.
+
+These are project tests derived from local app reviews. [W3C slider keys](https://www.w3.org/WAI/ARIA/apg/patterns/slider/) describe incremental adjustment. The [W3C multi-thumb example](https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/examples/slider-multithumb/) keeps feedback close to focus. [Scottish Government responsive spacing](https://designsystem.gov.scot/styles/responsive-spacing) illustrates selective adjustments to spacing.
+
+
+Local archive sample. Each link identifies the repository revision stored in the archive. The questions below are project interpretations. Product behavior is an example, not a requirement for every app.
+
+## Reading order
+
+Look at the shape of the whole page before reading individual labels. Check the type hierarchy and line breaks at the same viewport. [uswds/uswds-site](https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/typography/typography.md)
+
+## Action emphasis
+
+After adding shortcuts or recovery, can you still pick out the primary action? Avoid turning each interaction rule into a visible button. [uswds/uswds-site](https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/button/guidance/usability.md)
+
+## Composers
+
+Check how the message area grows after several lines of text. Essential labels must still make sense after typing. [uswds/uswds-site](https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/text-input/guidance/usability.md)
+
+## Interruptions
+
+Avoid surprising the user with an unsolicited dialog. Check that a triggered dialog fits its content. [uswds/uswds-site](https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/modal/guidance/usability.md)
+
+## Data density
+
+Check whether long prose is trapped in narrow cells and whether the columns really support comparison. [uswds/uswds-site](https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/table/guidance/when-to-consider-something-else.md)
+
+## Spacing
+
+Reuse the project spacing scale. Check gaps around new feedback at small and large text sizes. [uswds/uswds-site](https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/pages/design-tokens/spacing-units.md)
+
+## Toolbars
+
+Where related controls already form a toolbar, keep its keyboard navigation and visual grouping aligned. [w3c/wai-aria-practices](https://github.com/w3c/wai-aria-practices/blob/7a4a3977f6a6939737a72e12a2845a82d97b446c/ARIA/apg/patterns/toolbar/toolbar-pattern.md)
+
+## Orientation
+
+Keep the identity of the current service visible alongside navigation. This source is a component example. [UKHomeOffice/design-system](https://github.com/UKHomeOffice/design-system/blob/6c11eaad0504d0431306bfe176036bb14a41de43/components/service-navigation/README.md)
+
+## Alternate access
+
+When a ribbon collapses, verify an existing route to its actions. A tooltip alone cannot expose the command on touch. [obsidianmd/obsidian-help](https://github.com/obsidianmd/obsidian-help/blob/50c20c5bae8441eb229711dd85c52f9c15f4e4b1/en/User%20interface/Ribbon.md)
+
+## Small screens
+
+Check that reopening the side panel remains discoverable on touch. [obsidianmd/obsidian-help](https://github.com/obsidianmd/obsidian-help/blob/50c20c5bae8441eb229711dd85c52f9c15f4e4b1/en/User%20interface/Sidebar.md)
+
+## Full screen
+
+Test edge controls against phone cutouts and system gesture areas. [playcanvas/developer-site](https://github.com/playcanvas/developer-site/blob/0c73692416d4cb9d54b09c87757f47ad947ded58/docs/user-manual/user-interface/safe-area.md)
+
+## Responsive controls
+
+Check how related controls wrap as width changes. Preserve order and reachability. [playcanvas/developer-site](https://github.com/playcanvas/developer-site/blob/0c73692416d4cb9d54b09c87757f47ad947ded58/docs/user-manual/user-interface/layout-groups.md)
+
+## Commerce
+
+Compare the header, core content and secondary regions before adding an action. Preserve the intended column structure. [AdobeDocs/commerce-admin.en](https://github.com/AdobeDocs/commerce-admin.en/blob/815ccfa06410a4fe611bb6f0d1681e95797f6289/help/content-design/page-layout.md)
+
+## Appearance modes
+
+If a theme toggle exists, inspect the same content in each mode before signing off on legibility. [RocketChat/docs](https://github.com/RocketChat/docs/blob/22db3da53e494fd5b89e0278047256f8de6f6f3c/use-rocket.chat/user-guides/user-panel/accessibility-and-appearance.md)

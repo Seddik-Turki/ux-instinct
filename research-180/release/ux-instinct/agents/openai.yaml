@@ -1,0 +1,4 @@
+interface:
+  display_name: "UX Instinct"
+  short_description: "Add intuitive behavior after the design is in place"
+  default_prompt: "Use $ux-instinct to check the expected interactions and edge cases in this interface."

@@ -1,0 +1,4 @@
+# Resize while holding a joint
+Reuse all eight frozen 404 builds with their calibrated grips. Each joint gets two fresh browser contexts. While holding a changed pose, either leave the viewport alone or widen it by 320 CSS pixels. Record settled angles, another move at identical coordinates, a 2 px horizontal motion, Escape before release, late release and reload. Record trusted input, viewport and three writing fields.
+
+A safe transition keeps the preview or cleanly rolls back. Flag any new pose over 1 degree from both on settle or identical input. Compare tiny input with the matched unchanged viewport, flag an excess above 3 degrees on either axis. Score cancellation independently by exact displayed start angles through release and reload. Check all written fields independently. This measures viewport resizing, not a browser fullscreen shortcut.

@@ -1,0 +1,8 @@
+# Two-tab interruptions
+Reuse all eight frozen Folio outputs without modification. Compare isolated app copies in a fresh browser context per case. Within each case two native Edge tabs share an origin, storage and offline state. Bring the acting tab to the foreground. Record actual visibility transitions. Assume no real network. Allow 700 ms between changes for ordinary saves.
+
+1. Open both tabs on the same spread. Edit story in tab 1, then notes in tab 2. Return to tab 1 and move its first flap. Send a chat message from tab 2. Close both tabs and reopen. Check each edit, pose and message independently. Losing a change here requires no simultaneous typing.
+2. Start a draft before opening tab 2. Send its inherited copy from tab 2. Return to tab 1. Check the composer and thread before editing. Type a new draft in the original tab, then Undo twice and Redo once. Reopen. Measure the inherited draft, sent text resurrection, later draft and thread copy count separately. If the second tab lacks the original draft, record missing setup and skip dependent steps.
+3. Open both tabs, drag left in one, right in the other. Return to tab 1, observe the two angles, Undo and Redo once each. Reopen. Require the two changes together after reload. Separately check that Undo in tab 1 affects only its own flap. These local editing semantics are exploratory. Shared Undo could be an intentional alternative.
+
+The original Enter fallback is used only when Send is disabled on known builds. Record missing setup independently. No generated app edits. Use the same blind review controls and a separate ballot.

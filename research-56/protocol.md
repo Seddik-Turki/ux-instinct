@@ -1,0 +1,7 @@
+# Round 56 · Browser feedback
+
+Replay every revision from Rounds 54 and 51. Preserve originals. Test the eight Round 54 outputs first, then the 24 Round 51 outputs, reusing identical artifacts by SHA-256. The four general Folio revisions are shared. Evaluate the same 390 and 1280 pixel widths, in separate offline Edge contexts. An uncaught startup error at either width qualifies a revision for one repair attempt. Record blank pages separately. Do not use behavioral grading to choose candidates.
+
+The model that generated the revision receives only the unmodified synthetic HTML, startup exceptions with browser locations where available and a request for a minimal exact text replacement. No edit hints, arm label, original brief, manual fix, private data, behavioral rubric or expected outcome. A local harness runs the browser. The model cannot use tools. Reject ambiguous replacements, large changes, and attempts to load remote resources. Record failed attempts as failures. Do not replace failed model calls with hand edits. After the change, repeat startup checks at both widths and run the original behavior checks on changed artifacts. Do not give the model these results. Preserve all earlier scores.
+
+The blind Folio gallery shows the corrected delivery alongside the other retained revisions. Keep original and post-repair scores separate. This tests a repair procedure on known data. It cannot measure spontaneous verification by an autonomous agent or establish that a skill causes syntax errors.

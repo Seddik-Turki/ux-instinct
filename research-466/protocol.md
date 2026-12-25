@@ -1,0 +1,3 @@
+# Wheel interaction during a drag and with browser modifiers
+
+Use unchanged Beamroom builds from 462. Exploratory after source inspection of the first four. Reproduce 463's matched 1 px test at the calibrated grip in fresh Edge contexts. Compare drag and anchor pose, page offset, jump over three degrees relative to the steady control, cancellation, late release and reopening. In two additional contexts click the lens and compare an ordinary upward wheel event and one with Control held. Observe the event after dispatch. Check modifiers and cancellation by the app, viewer scale and page movement independently. Do not infer actual OS/browser magnification from synthetic wheel dispatch. These are supplementary measurements, independent of 462 scores.

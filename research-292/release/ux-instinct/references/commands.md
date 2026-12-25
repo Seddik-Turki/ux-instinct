@@ -1,0 +1,81 @@
+# Short commands and the state they depend on
+
+Open only the active section. These archived guides illustrate conventions in specific products. The tests are engineering inferences, and the product's permissions, data model and native controls take precedence.
+
+## Schedule and find messages
+
+[Mattermost scheduling](https://github.com/mattermost/mattermost/blob/337442fe8ea6eba5d8e7b5849a5e759d7b880c81/docs/main/end-user-guide/collaborate/schedule-messages.mdx) describes a scheduled list, rescheduling and failure when the channel no longer accepts a post. Attachment policy can differ across products. The visible schedule and the actual delivery time must agree. Keep the planned time and destination together. If only local execution is possible, represent that limitation honestly. A tab timer cannot promise delivery while the app is closed.
+
+Schedule in one room. Type another message. Return to the scheduled item, change the time and cancel it before delivery. Check the original scheduled job and its revision, the other draft, and the correct room. In an isolated test let delivery finish during cancellation. Report the observed outcome. A pending cancellation is not proof the message was withdrawn.
+
+[Mattermost search](https://github.com/mattermost/mattermost/blob/337442fe8ea6eba5d8e7b5849a5e759d7b880c81/docs/main/end-user-guide/collaborate/search-for-messages.mdx) supports team scope and jumping into context. Search for a phrase that appears in two rooms. Open the second result, then go back. Preserve the private query, scope, focus and scroll position in the appropriate session. If access changes before opening, do not reuse an unauthorized snippet. A search should not mark a whole thread read just because a preview loaded.
+
+## Revisions and collaboration
+
+[Co-editing](https://github.com/ONLYOFFICE/web-apps/blob/f79972a400c3a696490094961772d1f86fac1b82/apps/documenteditor/main/resources/help/en/HelpfulHints/CollaborativeEditing.htm) and the [collaboration tab](https://github.com/ONLYOFFICE/web-apps/blob/f79972a400c3a696490094961772d1f86fac1b82/apps/documenteditor/main/resources/help/en/ProgramInterface/ReviewTab.htm) in ONLYOFFICE connect review, comments and document versions. Show only existing actions. Do not turn a collaboration request into a new permanent dashboard. Apply a local decision while a different paragraph changes elsewhere. Undo without replacing that other contribution.
+
+[File recovery](https://github.com/obsidianmd/obsidian-help/blob/50c20c5bae8441eb229711dd85c52f9c15f4e4b1/en/Plugins/File%20recovery.md) and [sync history](https://github.com/obsidianmd/obsidian-help/blob/50c20c5bae8441eb229711dd85c52f9c15f4e4b1/en/Obsidian%20Sync/Version%20history.md) in Obsidian have different purposes. When history exists, explain the scope of the snapshot and preserve the current draft through comparison and cancellation. Know which version was actually saved. Do not invent a retention window or promise a permanent backup. Reopen the recovered result from the normal entry list.
+
+## Picking, selection and camera control
+
+[PlayCanvas picking](https://github.com/playcanvas/developer-site/blob/0c73692416d4cb9d54b09c87757f47ad947ded58/docs/tutorials/entity-picking.md) and [screen-space picking](https://github.com/playcanvas/developer-site/blob/0c73692416d4cb9d54b09c87757f47ad947ded58/docs/user-manual/gaussian-splatting/building/picking.md) illustrate different implementations. Preserve the renderer. Test the user's result, including a small pick target after resizing, depth ordering, exclusions and parent-versus-child selection. With [tree synchronization](https://github.com/FreeCAD/FreeCAD-documentation/blob/0499378a238ce4c77c643b9cc4a03d0947381e45/wiki/Std_TreeSyncSelection.md), reveal the chosen object in the hierarchy only when linking is intended. A tree highlight should not silently change geometry.
+
+[Box element selection](https://github.com/FreeCAD/FreeCAD-documentation/blob/0499378a238ce4c77c643b9cc4a03d0947381e45/wiki/Std_BoxElementSelection.md) changes a selected set. [Box zoom](https://github.com/FreeCAD/FreeCAD-documentation/blob/0499378a238ce4c77c643b9cc4a03d0947381e45/wiki/Std_ViewBoxZoom.md) changes a view. [Fit all](https://github.com/FreeCAD/FreeCAD-documentation/blob/0499378a238ce4c77c643b9cc4a03d0947381e45/wiki/Std_ViewFitAll.md) uses visible objects. Verify that an invisible outlier cannot shrink everything else to a dot. A tiny, empty, or cancelled rectangle must leave a recoverable view. [Camera controls](https://github.com/playcanvas/developer-site/blob/0c73692416d4cb9d54b09c87757f47ad947ded58/docs/user-manual/graphics/cameras/camera-controls.md) can mean orbiting, flying or panning. Preserve existing mappings. A drag on the viewport must not silently become a selection on release.
+
+### Check the selected object
+
+Pick two visible siblings in succession from the tree. With the sidebar covered, can you tell which part is selected? With the viewport covered, can you identify its row? Try keyboard activation, touch and picking the mesh. Leave the camera in place. Reuse the renderer’s selection effect where available. Preserve original materials, transparency and depth. A hidden or fully occluded part should leave no floating contour unless the app intentionally displays through geometry. Show it again, orbit, and verify the cue follows only the selected part. Test with duplicate names and a collapsed ancestor.
+
+### Writes from an older tab
+
+Open two tabs. Schedule in the first and send to another room in the second. Reopen from storage and count both. Repeat with a job present before opening the second tab, then cancel in the first. A later draft save in the second must not resurrect it. Include navigation, clock ticks and startup writes. Prefer a transaction or conditional update against the authoritative revision. A fresh read alone cannot prevent simultaneous writes. Keep canceled and delivered jobs from being replayed by stale clients.
+
+For notes, replace a paragraph in each tab. Try different documents, then the same document. Save while storage is unavailable, continue typing, then retry. An old acknowledgement must not clear newer pending work. Reopen from another tab. Check the actual contents of both records or the offered recovery copy. If a new copy was needed, make its identity clear where the user resumes editing.
+
+### Overlapping edits
+
+Two tabs reading the latest value can both read the same revision. Test an intervening write immediately before commit. A third view should reopen both independent changes. When a shared store supports transactions or conditional updates, apply the change inside that boundary and handle a rejected revision. When coordinating browser tabs with a named lock, use one name for all writers of the shared store and read inside the lock. That only coordinates cooperating clients. Capture the intended record and edit at input time. Once queued, the user may switch documents. Keep newer typing and preserve unsaved work if coordination fails. Never report a successful save just because it entered a queue.
+
+For tree selection, inspect a smooth rounded form and a faceted one against light and dark backgrounds. An edge drawn around every triangle can change how the material reads. Check that an active cue distinguishes both shapes while leaving the resting view alone.
+
+### After the last edit
+
+Open different notes in two views. Commit one edit, allow pending work to finish, then count writes while idle. Expect none from these views. Never call save unconditionally from a storage or sync notification. Refresh clean records, preserve dirty input, and reconcile against its actual base. Keep active selection, scrolling and focus local to each view. A preference for where to resume can be stored separately. Confirm neither tab jumps when the other changes records. A lock alone can serialize a feedback loop indefinitely.
+
+### Find the restored work again
+
+Recover a copy twice within one displayed minute. Return from another notebook. Can someone choose the correct copy before opening it? Use the existing list label or metadata to distinguish the original, recovered copy and subsequent copies. Include a consistent accessible name. Keep the underlying title intact when the product treats it as user content. Distinguish items by stable identity in storage. Avoid a new panel or permanent instructions. Verify the recovered text, the original unsaved wording, and any same-title note in another notebook separately.
+
+### Return to the sender
+
+Hold a send pending. Move to another room and type there. Resolve the send and reopen both rooms from durable storage. The original message appears once in its destination. Its composer must no longer offer the sent draft. Keep the other roomâ€™s work. Repeat with a new draft in the original room that contains the very same text as the first. Matching text alone cannot identify the sent revision. A failed operation keeps the retryable payload separate from newer typing. Do not mark a queued operation delivered before confirmation.
+
+### Read a selected part at a glance
+
+At two camera angles, judge the scene with the tree out of sight. A small hue shift may blend into a similarly colored material. Use the rendererâ€™s selection pass or a contour of the visible selected region. Do not draw through other objects unless the product calls for it. Preserve the resting view. A color difference measurement can locate the change, but does not prove a user can identify it.
+
+### Test the other writer
+
+In tab A, disconnect and queue a unique message. In a tab opened before the send, type in another room. Open a fresh view, reconnect twice and look for one delivered message in A’s room, no copy elsewhere and the unsent draft in B’s room. Isolate transient navigation from durable records. A lock around a stale whole-workspace snapshot still loses changes. Read inside the transaction and apply only the intended operation. Preserve queued work after storage failure and show an honest pending state. Never imply background delivery without a supporting transport.
+
+[Send keys in Zulip](https://github.com/zulip/zulip/blob/23fcb17ac5830165a8925ecb87925f2714e19662/starlight_help/src/content/docs/configure-send-message-keys.mdx) illustrate configurable Enter behavior. [Draft settings in Mattermost](https://github.com/mattermost/mattermost/blob/337442fe8ea6eba5d8e7b5849a5e759d7b880c81/docs/main/end-user-guide/collaborate/send-messages.mdx) distinguish a draft in one view from a synchronized draft. Preserve the existing policy. Avoid storing confidential drafts where the app forbids it.
+
+### Verify keyboard history
+
+In editable prose with two identical phrases, accept the later proposal and type one word. The first undo removes the word. The next reverses the decision and restores the proposal at the correct occurrence. Redo both in order. Keep history local to its document. Preserve native editing, composition, selection and redo shortcuts, including the host’s platform conventions. Prefer an editor transaction with proposal metadata. A key listener alone cannot infer whether typing or a review action came last. Ignore shortcuts in unrelated inputs, during composition or when another handler has consumed them.
+
+### Undo before typing
+
+An accept or reject button can disappear while focused. Put the caret back in the affected passage as part of the same action. Use an existing toolbar or edit menu for a reversible touch action. Keep the resting page unchanged. Check the shortcut immediately, without clicking the editor first. Then type and undo twice. Redo twice. Verify the other proposal and earlier text survive, including duplicate phrases. Switch documents and check history isolation. Keep shortcuts scoped to their owner.
+
+### Accept after a save
+
+A save can replace document objects while a visible button still references the old proposal. Resolve its stable ID within the original document at action time. Recheck the current range, version and expected text. Stop on conflict. Commit text and proposal status atomically. Try prefixing the passage with a duplicate phrase. Accept once before autosave and once after it on fresh copies. Check that the intended occurrence alone changes, the right proposal closes and reload agrees. Repeat with rejection and keyboard undo.
+
+### Inspect dense assemblies
+
+A shaded pixel can combine colors from several faces. Keep part ownership discrete. With a scene graph, raycast current visible geometry and map each hit back to its part. In a software canvas renderer, fill a separate integer array at pixel centers using the same projection and draw order. Sample that array in its own coordinates, including after a resize. Compare neighboring owners to outline the visible selected region. Internal edges between faces of one part must stay invisible. Test five separated taps inside a thin component, then orbit and resize. Check both the object and the tree row.
+
+### Preserve display resolution
+
+Keep the visible color buffer at its original device pixel ratio, including after fullscreen, resize and display changes. A separate ownership mask may use CSS resolution. Convert offsets from the current canvas rectangle to the actual mask width and height before sampling. Scale an overlay into the same displayed coordinates. Test density 1 and 2. Compare initial sharpness, taps near edges and the visible silhouette.

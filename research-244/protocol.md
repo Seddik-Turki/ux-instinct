@@ -1,0 +1,5 @@
+Nightjar uses the pinned 2.17.55 archive. Two generations per model and arm, reversing order. Only Astra 6.3 and Sol 6.2. No other design skill, no user-facing UX checklist, no retries based on output quality. Preserve literal automatic routing even on a miss. Rate design separately.
+
+Primary. Type an unsent message, undo it, change and save episode notes, focus chat and redo. Check the restored phrase exactly once, undo and redo again, reopen, inspect notes, draft and transcript. Compare chat alone, opening notes unchanged and changing notes with a visible draft. Test both projects for Undo isolation and safe recovery across interruption. Also send offline then type the next sentence immediately in three fresh runs, restart and reconnect. Start failures remain in the denominator.
+
+Secondary. Try a two-paragraph Arabic question and an English sentence. Record actual line breaks, punctuation and draft recovery separately. Check narrow widths and text overlap manually as well as with bounding boxes. Browser checks use original HTML with external resources blocked. Use masked previews and a fresh ballot for this study.

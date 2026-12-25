@@ -1,0 +1,5 @@
+### Secondary contrast outcome
+
+This is a proposed replacement for the unstarted 2.18.37 study. Run only one version with separate authorization. Both versions use the same 16 slots. All original briefs, models, repetitions and control inputs are unchanged.
+
+After saving the original opening screenshot, measure eligible visible HTML text against a uniform background in a disposable frame. Use one observation per text node at its lowest measured ratio. Flag normal text below 4.5 and large text below 3 using the same size rules as the retrospective study. Zero measured nodes means missing. Record eligible and measured counts. Report flags per measured node, screens with flagged controls, and missing views separately by model and width. Compare within app, repeat, model and width. Screens from one app are related. Inspect flagged cases for decoration and exceptions. Do not change an app or exclude a pair based on flags. Readability diagnostics cannot determine preference. Keep metrics out of the gallery and inspect only after blind review.

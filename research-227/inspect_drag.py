@@ -1,0 +1,26 @@
+from test import *
+def persist(p,name,r):
+ p.set_default_timeout(5000)
+ p.wait_for_timeout(900)
+ pick(p,name,'vase')
+ a=r['start']=coords(p,name)
+ m=r['move']=press(p,name,'ArrowRight')
+ u=r['undo']=press(p,name,'Control+z')
+ v=r['redo']=press(p,name,'Control+Shift+z')
+ p.wait_for_timeout(820)
+ x,y,*_=settings(name).get('point') or locate(p)
+ p.mouse.move(x,y)
+ p.evaluate('''()=>{window.rec=[];for(let ev of ['pointerdown','pointermove','blur','lostpointercapture','pointercancel','gotpointercapture','resize'])window.addEventListener(ev,e=>rec.push([ev,e.target.tagName,e.clientX,e.clientY]),true)}''')
+ p.mouse.down()
+ p.mouse.move(x+45,y+21,steps=11)
+
+ print('immediate',coords(p,name))
+ p.wait_for_timeout(540)
+ print('settled',coords(p,name))
+ print(p.evaluate("rec.filter(e=>e[0]!=='pointermove')"))
+ p.mouse.up()
+ print('released',coords(p,name))
+with sync_playwright() as pw:
+ b=pw.chromium.launch(channel='msedge')
+ with application(b,out/'show1-astra-nudge.html',1280) as (tab,errors):persist(tab(),'show1-astra-nudge',{})
+ b.close()

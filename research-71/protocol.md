@@ -1,0 +1,4 @@
+# Margin
+One fresh generated pair per available model. Compare a plain project with the project router in 2.16.1. No AGENTS.md or skill instruction in the brief. In the routed arm invoke the actual hook selector with the original request and append the returned additionalContext as an adapter. Provide the selector locally. Record calls and distinguish attempts from successful execution. No manual guidance or corrections. No inference about native hook discovery.
+
+Evaluate accept and reject in separate offline browser contexts. Type before the repeated word first. Check the exact edit, one undo restoring text and decision, one redo restoring both, saved version after reopening, and independent appearance votes. Widths 390 and 1280. Keep missing evidence explicit. Check the session guard before each generation. Preserve partial runs.

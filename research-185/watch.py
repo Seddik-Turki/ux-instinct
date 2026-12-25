@@ -1,0 +1,12 @@
+from study import *
+import time
+for _ in range(720):
+ files=list(out.glob('*nudge.json'))
+ if any(not f.with_suffix('.html').exists() for f in files):break
+ if any(not f.with_suffix('.dom').exists() for f in files):
+  subprocess.run([sys.executable,'-X','utf8','inspect_ui.py'],check=True)
+ if len(files)==4:break
+ time.sleep(4)
+for script in ['layout']:
+ subprocess.run([sys.executable,'-X','utf8',script+'.py'],check=True)
+

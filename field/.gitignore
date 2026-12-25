@@ -1,0 +1,6 @@
+dashboard/
+hosts/
+intermediate/
+__pycache__/
+*.log
+*.zip

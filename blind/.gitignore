@@ -1,0 +1,8 @@
+apps/
+hosts/
+__pycache__/
+*.tmp
+*.mp4
+*.zip
+provider.log
+

@@ -1,0 +1,6 @@
+*.py -text
+*.md -text
+*.json -text
+*.txt -text
+*.js -text
+*.html -text

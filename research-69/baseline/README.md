@@ -1,0 +1,50 @@
+# UX Instinct · 2.15.1 preview
+
+Teach AI agents how users intuitively expect software to behave, even when those behaviors were never explicitly requested.
+
+Start with the visual design and primary flow. Then add behavior to the controls already on the screen. Keep design decisions with the app and its design skill.
+
+## Compact project instructions
+
+For a project focused on messaging, writing, draft recovery or a 3D viewer, install the portable skill and merge [the compact guide](PROJECT-COMPACT.md) into that project's AGENTS.md. Preserve the existing project rules. Use one project guide at a time. Start a fresh task. The compact guide is opt-in and adds no hook. Remove its section to undo the change.
+
+This preview changes documentation only. The skill, installer and automatic routing are identical to 2.15.0. Two exploratory viewer reruns handled held F and composition events with this guide. The editor and messaging trials used the previous fullscreen paragraph. Recovery still needs a transfer test. These observations concern the combined setup and do not prove automatic skill selection or a visual preference.
+
+## Try it
+
+Use the [installation guide](INSTALL.md) to choose the portable skill or the project hook. You can inspect the local router before installing anything. From this extracted folder in PowerShell, run
+
+    'Build a team messenger with replies and an outbox.' | python package/route.py preview
+
+The JSON contains selected topic IDs and the short interaction pass. For an example involving a visual application, try
+
+    'Build an interactive 3D viewer with a scene hierarchy, visibility controls, orbit, fit to view and fullscreen.' | python package/route.py preview
+
+The router reads English feature descriptions. It can route up to four topics from a catalog of 91 with at most 1,450 characters of advice. Language matching can miss indirect requests or select irrelevant checks. The agent still needs to inspect the product.
+
+## What to verify
+
+- In a messenger, confirm that resizing cannot silently turn the newline key into Send. Test a quote across a room switch and queue a message before another tab writes a draft.
+- In an editor, accept a change to the second of two matching phrases. Undo and redo both the decision and its text. When a competing save creates a second version, read it from the interface and verify the main document is unchanged.
+- In a viewer, select visible geometry after resizing. Interrupt a touch drag, move an unpressed pointer and verify the camera stays still. Use the focused viewer's existing native fullscreen action when adding a shortcut. Preserve any established meaning for the same key.
+- On every screen, check startup and the primary task, then compare the resting design at equal widths.
+
+## Evidence and limits
+
+The unit tests exercise routing and package behavior. A separate local smoke test also checked a disposable project with another hook, repeat installation, removal, and parity between the hook and portable advice. No real account data or saved messages are required. The package does not contain browser trial data.
+
+The earlier blind app trials used earlier frozen packages. They motivated this candidate. Their scores cannot be attributed to it. A new end-to-end trial is needed before claiming a reliable design or behavior improvement. See [sources](SOURCES.md) for design precedents and [the skill](ux-instinct/SKILL.md) for its operating guidance.
+
+## Project instructions and topic selection
+
+The portable skill includes a short action map. It lets the coding agent select up to three focused checks using the task and actual UI. The optional project hook still uses local English rules. It does not call a model. The hook alone cannot supply the new project instructions.
+
+For an opt-in project setup, put the ux-instinct directory in .agents/skills and review [the project guide](PROJECT-GUIDE.md). Merge its section into the project's AGENTS.md once if you want it in normal project context. Keep any existing instructions. To remove the guide, remove only that section. The installer leaves AGENTS.md alone.
+
+The guide uses existing agent context and needs no classifier service. Tool availability and automatic discovery vary by host. If a task has no relevant interaction, skip the pass.
+
+The extra recovery check is for drafts eligible to persist. On a shared device follow the product's storage and privacy requirements. Do not persist secrets, passwords, one-time codes or payment details.
+
+## Evidence for this preview
+
+A standalone topic map handled the tested phrasings when models were explicitly asked to classify them. Two synthetic workshop runs with project instructions returned to the saved caret after an intentional action. Those studies tested separate components. The combined package has local tests only. Earlier full-app results used 2.14.0. No visual preference is inferred.

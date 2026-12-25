@@ -1,0 +1,2 @@
+# Relative movement
+Use the original Daybreak builds. Open each of four named camera views. Click the blue pedestal and tap Right four times with separate releases. Compare the median blue-pixel position before and after and verify only the pedestal coordinates changed. Mark results inconclusive if the tracked blue region becomes too small, is clipped, or the click does not select the intended target. Inspect failures in the paired screenshots. Score separately from history and persistence. Do not count four views as four apps.

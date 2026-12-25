@@ -1,0 +1,83 @@
+# UX Instinct · 2.17.4 candidate
+
+## Messaging recovery candidate
+
+With --inline the chat + outbox combination adds a reminder for conflicting drafts. A new tab needs access to the confirmed alternatives after the original tabs close. For cancellation keep the other tab's newer text. Keep the ordinary composer uncluttered. Inspect a fresh session as well as a page reload. The default detailed path stays unchanged.
+
+## Mixed editor and chat candidate
+
+For a project with a prose editor, versions, chat and an outbox, inline guidance covers text ownership across rooms and after sending. Check a switch followed by undo and redo in separate fields. Default detailed guidance is unchanged.
+
+## Messaging recovery candidate
+
+With --inline, the editor + edits + versions route now advises saving only the changed document and avoiding stale collection writes. This was tested with edits to separate manuscripts in two tabs. Same-document conflicts need separate validation. The detailed default is unchanged.
+
+## 3D guidance candidate
+
+With --inline, the existing 3D manipulation and media route now covers pointer ownership, Ctrl/Cmd+Z and redo, text input focus and keeping the model clear of text. This is an experimental reminder tested on a shelving configurator. Review at narrow and wide widths. The default detailed path is unchanged.
+
+## Optional shorter guidance
+
+Use python install.py PROJECT --inline for the project hook, or pipe one brief to python package/route.py inline to inspect the guidance offline. The exec-inline adapter passes it to Codex. Use only one delivery method. Remove an existing managed hook with its installer and --remove before switching. Review the command in /hooks.
+
+Default delivery still requests detailed checks. With --inline, three exact combinations get one design-first reminder instead. These cover editor + edits + versions, chat + outbox, and 3D manipulation + media. Thread and attachment detail requests retain the detailed path. Unmatched prompts receive nothing. Portable discovery stays unchanged. Shorter guidance can omit checks. Inspect the output for your task.
+
+First build the designed screen and primary flow. Keep the existing screen for changes to an app. Only then load the matching interaction checks and compare the result with the draft.
+
+Choose one method in a UI project. The portable skill supports normal discovery. The hook runs deterministic English routing. The pairing tool composes local design references for a single request.
+
+## Portable skill
+
+Copy the ux-instinct folder beside your existing design skills in the project's .agents/skills directory. Avoid overwriting an earlier copy. Invoke $ux-instinct with your usual design skill or let the agent choose it. Normal discovery depends on the client. The references and Python selector live alongside SKILL.md.
+
+## Automatic hook
+
+From the extracted package with Python 3.10+ run
+
+    python -m unittest discover
+    python install.py "C:\path\to\project"
+
+Review the local files and approve the project hook through /hooks in a trusted Codex project. See [Codex hooks](https://developers.openai.com/codex/hooks). The installer adds a UserPromptSubmit handler in .codex/hooks.json and copies the local selector into .codex/ux-instinct. Existing handlers stay in place. Paths are machine specific. Remove an older project block or hook with its original installer first. To uninstall this edition run
+
+    python install.py "C:\path\to\project" --remove
+
+Keep your current design skill enabled. The hook adds a short instruction with a local command for the selected topics. The agent runs it after the design exists. The agent needs Python on PATH and permission to read the selector. The hook cannot force timing or prove the agent ran it. If commands are unavailable, use the portable references or pass the preview output to the agent with the existing draft. The command itself has no network calls or prompt log. Simulated events tested the installed command. The pilot used separate calls for the design and targeted edits.
+
+## Combine local references
+
+Use this method in a project without the hook. Pass trusted local Markdown files. Preview is the default. The tool previews the initial instruction and the checks separately. With --run, design references and the brief precede the lookup instruction. This sends those references and your request through the configured Codex CLI.
+
+    echo Improve a task queue with bulk actions | python pair.py --host path/to/frontend-design/SKILL.md --host path/to/command.md
+    echo Improve a task queue with bulk actions | python pair.py --host path/to/frontend-design/SKILL.md --host path/to/command.md --project path/to/app --run
+
+Earlier studies used [Anthropic Frontend Design](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design) and [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/command.md). No third-party skill text is bundled.
+
+The catalog has 91 topics. The selector supplies up to four cards and at most 1,450 characters. Preview with python package/route.py preview on stdin. It can miss indirect requests and over-trigger on incidental mentions. A reviewed implementation and a generated first draft should be evaluated separately. Type-check, build and run the important actions before deploying.
+
+## Routing changes
+
+Cart quantity adjustments and reversible removal can select Undo automatically. Batch status changes and actions on selected records can select Bulk. Both topics take priority when a request matches many cards. This is a bounded English selector. Check the preview when the task contains negation or unrelated domains. The staged pilot applied the checks in a separate read-only generation call. It did not exercise automatic skill discovery.
+
+## Workflow principles
+
+Six optional topics fill unused space after the interaction rules. The limit remains four topics and 1,450 characters. The portable skill also includes references/workflows.md. See references/continuity.md inside the portable skill for messaging and 3D verification. The selector includes camera guidance only in relevant viewer contexts.
+
+## Version notes
+
+This version preserves existing send bindings across widths, distinguishes editorial decisions from autocomplete and asks the agent to verify competing edits through the interface. It asks for startup checks and a read-only preview before an explicit restore.
+
+If you have a previous project hook, use its original installer to remove that managed copy first. The installer checks for unexpected modifications. Review changes if it reports a conflict. For the portable skill, keep a backup of any local changes when replacing that folder.
+
+## Project instructions and topic selection
+
+The portable skill includes a short action map. It lets the coding agent select up to three focused checks using the task and actual UI. The optional project hook still uses local English rules. It does not call a model. The hook alone cannot supply the new project instructions.
+
+For an opt-in project setup, put the ux-instinct directory in .agents/skills and review [the project guide](PROJECT-GUIDE.md). Merge its section into the project's AGENTS.md once if you want it in normal project context. Keep any existing instructions. To remove the guide, remove only that section. The installer leaves AGENTS.md alone.
+
+The guide uses existing agent context and needs no classifier service. Tool availability and automatic discovery vary by host. If a task has no relevant interaction, skip the pass.
+
+The extra recovery check is for drafts eligible to persist. On a shared device follow the product's storage and privacy requirements. Do not persist secrets, passwords, one-time codes or payment details.
+
+## Evidence for this preview
+
+A standalone topic map handled the tested phrasings when models were explicitly asked to classify them. Two synthetic workshop runs with project instructions returned to the saved caret after an intentional action. Those studies tested separate components. The combined package has local tests only. Earlier full-app results used 2.14.0. No visual preference is inferred.

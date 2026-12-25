@@ -1,0 +1,2 @@
+# Composition and recovery
+Reuse the eight Knuckle apps. Type a committed prefix after two note edits, compose Japanese preedit through the Chromium input API. Test Enter while composing, commit via insertText, send explicitly and reopen. Separately close without unload during preedit and reopen. Require trusted compositionstart and isComposing on Enter for interpretation. Record the actual text, delivered copies and both note fields. CDP is a controlled event sequence and does not represent a specific OS IME.

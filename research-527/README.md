@@ -1,0 +1,15 @@
+# Marquee · narrow controls
+
+[Compare four examples](examples.html). The original and changed screenshots share the same underlying app. They illustrate local CSS experiments. They do not measure skill effectiveness. No changes to the blind ballots or generation prompts.
+
+Four known failures from 36 builds were deliberately selected. In final.json, each was measured at 320, 349, 350, 360 and 375 CSS pixels with default and wider spacing. Eight of 40 openings had page overflow originally, zero after. In the default condition 18 of 20 opening screenshots were byte-identical. The first example changed at 320 px where it overran by one pixel. The second also changed at 349 px despite fitting the page. The two additional changes on already fitting pages were the first example at 375 and fourth at 349 with wider spacing. Header wrapping can reduce the space for the artwork. The third example uses a scrolled view at 320 with wider spacing to show the otherwise invisible Save edition issue. No claim about visual preference follows from the geometry.
+
+At 320 with wider spacing, all 14 targeted controls fit horizontally and were hit at their centers after scrolling into view. Tab reached both sliders in each viewer. Right arrow changed the intended value and left restored it in all eight checks. The tests do not establish that every control is discoverable, that all text fits internally or that the entire model remains visible.
+
+## Implications for the skill
+
+- Keep related project choices in a single row where possible. If the list grows, check the selected label and the relationship to the content before choosing a different control. [GOV.UK tabs](https://github.com/alphagov/govuk-design-system/blob/9fb22bb3fcad80ddd2f66b0554f633a5c1a91531/src/components/tabs/index.md) and [USWDS segmented controls](https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/_components/button-group/guidance/variants/segmented/when-to-consider-something-else.md) inform this check.
+- When space runs out in a section heading, move its action below the title. Verify it after scrolling through the whole page. [NHS card guidance](https://github.com/nhsuk/nhsuk-service-manual/blob/7af567d3a3533af285dce082a4ae38b1e6783eb4/app/views/design-system/components/card/index.njk) gives a similar example.
+- Preserve logical focus order when moving controls. [GOV.UK mobile research](https://accessibility.blog.gov.uk/2016/06/09/research-with-blind-users-on-mobile-devices/) informed this concern. Screen reader testing remains outstanding.
+
+archive.py scanned 20,966 local records. 12,053 distinct texts met source and length filters. Of 319 keyword hits, six passages were checked with read_sources.py. Counts include false positives. check.py and trial.py record the exploratory run. verify.py with finalstyle.py records the narrower rules. resume.py completed the last case after a reload timeout. gallerytest.py checked image decoding and dimensions across all 28 views. The custom media queries are examples only. Keep them out of the global skill.

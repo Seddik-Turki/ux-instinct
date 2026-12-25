@@ -1,0 +1,10 @@
+from pathlib import Path
+p=Path('compare.py')
+s=p.read_text(encoding='utf8').replace('     assert image.exists()',"""     if cfg[f.stem].get('broken') and '.' in step:image=f.with_suffix('.1280.jpg')
+     assert image.exists()""")
+p.write_text(s,encoding='utf8')
+p=Path('steps_test.py')
+s=p.read_text().replace("   field.filter(has_text='Pinwheel').wait_for(state='visible',timeout=15000)","   field.locator('canvas').first.wait_for(state='attached',timeout=15000)").replace('     from check import describe',"""     key=version+('-nudge' if j==side else '-control')
+     if cfg[key].get('broken') and '.' in w:f=out/(key+'.1280.jpg')
+     from check import describe""")
+p.write_text(s)

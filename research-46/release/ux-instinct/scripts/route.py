@@ -1,0 +1,317 @@
+"""English request router. No prompt storage, network call or model dependency."""
+import sys,json,re,subprocess
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+CORE = ("Patch existing behavior in place. Preserve the resting screen, styles, content, renderer and storage keys. "
+        "Skip absent features. Prefer existing controls and native behavior. Keep necessary actions accessible and contextual. "
+        "Test startup and success. Simulate failures only in tests, never on launch. Compare the screen.")
+STAGE = ("UX Instinct - Design first. Follow the brief and design skill. For new UI, implement the visual draft and primary flow first. "
+         "For existing UI, start from the current design. Then, before finishing, load local interaction checks from the project root with ")
+LIMIT=1450
+def library():
+ return json.loads((HERE/'library.json').read_text(encoding='utf8'))
+def has(pattern,text):return re.search(r'\b(?:'+pattern+r')\b',text)
+def intent(text):
+ if has(r'(?:unused imports?|test double|alternative names|typos?(?! in (?:a |the |my |their )?(?:sent |chat )?message\b)|tracing for|telemetry for|dependency versions?|generate fixtures|mock server|lint errors?)',text) and not has(r'and (?:build|wire|implement|fix)',text):return False
+ text=re.sub(r'\b(?:no|without|avoid) (?:any )?(?:backend|server|database|api) changes?\b|\b(?:do not|don.t) (?:change|touch|modify) (?:the )?(?:backend|database|server|api)\b',' ',text)
+ # Filter the requested work, not every mention of a service or a file.
+ if has(r'noninteractive|static (?:page|site|brand|content|landing|ad|advertisement|poster|mockup)|css.only|styl(?:e|ing) only|colou?r only|change only the colou?r|backend.only|api.only|without changing behavio[u]?r',text):return False
+ if has(r'(?:review|revise|improve|change) (?:the )?(?:wording|microcopy|copy)|design critique|(?:analytics|logging|telemetry) (?:for|to)|(?:csv|data) export|(?:a |the )?(?:flaky |unit |integration |snapshot )?tests? (?:for|suite)|(?:to|in) (?:postgres|mysql)|(?:a |the )?spreadsheet (?:of|for)|(?:in|on) the server|python class|a11y report',text) and not has('frontend|web ui|client.side|button|interactive',text):return False
+ if re.match(r'^(?:please |can you |could you )*(?:summari[sz]e|translate|proofread|calculate|explain|describe|document|compare|classify|analyse|analyze|extract|rewrite|rename|review the wording|how do i|how can i|what (?:does|is|are)|why is)\b',text) and not has(r'(?:then |and )(?:build|fix|implement|wire|add|repair)',text):return False
+ if has(r'(?:write|draft|update|create|generate|edit|add) (?:an? |the |some )?(?:draft )?(?:docs?|documentation|unit tests?|blog|readme|article(?! editor\b)|tutorial|report|essay(?! editor\b)|email(?! composer\b)|release notes|summary|migration|sql|script|python|tests? for|copy for)|save (?:the |this )?(?:csv|json|xml) as',text):return False
+ if has(r'sql|migration|database|server that|api endpoint|backend|spreadsheet analysis|log file|server logs?|csv file|cli command|shell script|parser|changelog|documentation|transcript',text) and not has(r'frontend|web ui|client.side|user interface|(?:build|implement|wire|fix|create) (?:an? |the )?(?:form|button|component|widget|page|screen)',text):return False
+ return bool(has(r'delete|archive|rework|closes?|vanish(?:ed|es)?|hangs?|stops? working|unexpected|duplicated|moves? to (?:a |the )?(?:different|wrong)|selects? the wrong|break|build|implement|create|fix|wire|add|make|enable|repair|finish|improve|provide|support|keep|prevent|change|design|allow|display|show|render|update|let|restore|handle|copy|give|ensure|develop|need|want|audit|review|integrate|remove|replace|bug|broken|breaks?|los(?:e|es|t)|disappears?|unexpectedly|reappear\w*|fails?|cancel\w*|jump\w*|stuck|captures?|disappear|keeps|won.t|can.t|stop|flashes|freezes|blocks|resets?|instead|should|can.t|doesn.t|won.t|not working|does not|cannot|unable|twice|when i|on click|on submit|interactive|frontend|website|web app|ui',text))
+"""Selector fragment. Injected into the standalone route.py during the build."""
+def delivery_scope(text):
+ if has(r'e-?mail (?:client|inbox|outbox|application|app)|mail client|transactional outbox|outbox worker|outbox schema',text) and not has(r'chat|messenger|direct messages?',text):
+  return ''
+ feature=r'(?:(?:an?|the|any) )?(?:(?:chat|message|local|shared) )?(?:outbox|offline (?:sending|mode|chat|messages?)|online ?/ ?offline (?:switch|toggle))'
+ text=re.sub(r'\b(?:without|no|omit|exclude|skip|disable|avoid|do not add|don.t add|remove) '+feature+r'(?:\s*(?:,|and|or|nor)\s*'+feature+r')*\b',' ',text)
+ return re.sub(r'\b(?:outbox (?:icon|logo|illustration|copy|metrics)|no connection indicator)s?\b',' ',text)
+
+def contextual(text,scene,include):
+ # Require both a domain and evidence of an action. Local negation must not
+ # suppress a second, unrelated feature later in the same request.
+ def requested(expr):
+  for m in re.finditer(r'\b(?:'+expr+r')\b',text):
+   if not re.search(r'\b(?:no|without|remove|avoid|skip|exclude|omit|disable|don.t add|do not add) (?:the |a |an |any )?$',text[:m.start()]):
+    return True
+  return False
+ def within(left,right):
+  return has(r'(?:'+left+r')\b[^.;!?]{0,82}\b(?:'+right+r')',text)
+ def related(left,right):
+  return within(left,right) or within(right,left)
+ if requested(r'proposed corrections?') and has(r'document|writing|manuscript|passage|text|editors?',text) and has(r'accept|reject',text):
+  include('reviewedits')
+ if scene and requested(r'parts (?:tree|hierarchy)'):
+  include('selectiontree')
+ if requested(r'(?:reviewer|copy ?editor|translator|editorial) suggestions?') and has(r'translations?|translator(?:[’\x27]s|s[’\x27])? desk|bilingual|writing|manuscript|copy ?desk|document|editing|editable|editors?',text):
+  include('reviewedits')
+ if has(r'forms?|sign[- ]?up|applications? (?:process|wizard)|registration wizard',text) and requested(r'saved (?:applications?|submissions? in progress)'):
+  include('reentry')
+ chat=r'chat|messag(?:ing|es?|er)|messenger|conversations?|team inbox|group inbox|team channels?|group members|group dms?'
+ if has(chat,text) and not has(r'message broker|queue depth|service bus|message bus|error message|validation message|message of the day',text):
+  if related(r'(?:team|shared|group|staff) inbox|channels?',r'channels?|exchange (?:notes|messages)|reply|threads?|discuss|communicate'):
+   include('chat')
+  # An outbox in a conversation may be named separately from the app.
+  full_text=text
+  text=delivery_scope(text)
+  if has(r'chats?|chatrooms?|messaging|messengers?|conversations?|team channels?|direct messages?|group dms?|message composer',text) and not has(r'transactional outbox|email outbox|outbox pattern|outbox table|outbox worker|outbox relay',text):
+   if requested(r'outbox(?! (?:icons?|logos?|copy|illustrations?|schema|metrics))|offline (?:sending|mode)|unsent messages?|(?:online ?[/\-] ?offline|offline ?[/\-] ?online) (?:switch|toggle|mode)|(?:network|connection) (?:switch|toggle) for going offline|(?:sent |outgoing )?(?:posts?|messages?) wait for (?:a |the )?(?:connection|network|reconnect)'):
+    include('outbox')
+  if requested(r'no (?:signal|connection|service)|without (?:a |an )?(?:connection|signal|internet)|intermittent (?:connection|service|connectivity)|unreliable (?:connection|internet|network)|(?:network|connectivity|connection) (?:cuts? out|drops?|flaky|issues)|(?:lose|loses|losing|lost) (?:the )?(?:connection|signal|internet)') or related(r'messages?|send|sends|sent|deliver(?:y|ed)?',r'twice|duplicat(?:e|ed|es)|double send|resend|retry'):
+   include('outbox')
+  text=full_text
+  if related(r'(?:send|copy|pass|share|forward) (?:a |the |this |an? existing )?(?:post|message|excerpt|note|reply)',r'(?:room|thread|group|channel|conversation) (?:to|into) another|(?:to|into|with) (?:a different|another|a second|other) (?:room|thread|group|channel|conversation)'):
+   include('forwarding')
+  if requested(r'(?:retract|recall|take back|correct|withdraw|amend) (?:what|something) (?:i|we|they|you) (?:just |already )?(?:sent|posted|wrote)'):
+   include('correction')
+ if has(r'editor|writing app|notes? app|notebook|documents?|journal|forms?|composer|workbook|manuscript|article|chapter|word processor',text):
+  if requested(r'auto sav(?:e|ing)|automatic saving|(?:saves?|saving)(?: (?:changes|my work|it|notes))? (?:as (?:i|you|we|users?) type|in the background|automatically|on blur)|background sync|(?:slow|delayed|late|pending|overlapping) saves?|(?:loses?|drops?|lost|overwrites?) (?:my |the )?(?:latest|last|newer) (?:edits?|changes?|characters?|keystrokes?|words?)'):
+   include('edits')
+ doc=r'manuscript|chapter|document|paragraphs?|passages?|essay|article|contract|collaborative writing|prose|word processor'
+ if has(doc,text):
+  if requested(r'mark ?up (?:a |the |an )?(?:chapter|manuscript|document|passage|paragraph|contract)|(?:accept|reject|approve|dismiss|propose|review) (?:each |individual |the |suggested |pending )?(?:edits?|changes?|revisions?)|(?:leave|add|attach|place|pin) (?:a |an |inline )?(?:notes?|comments?|feedback|annotations?) (?:on|to|beside|against) (?:a |the |specific |selected |highlighted ){0,3}(?:passages?|paragraphs?|text|sentences?|phrases?|selections?)') or related(r'comments?|suggestions?|annotations?',r'wrong (?:paragraph|place|sentence|passage|text)|(?:drifts?|moves?|jumps?) (?:after|when|to)'):
+   include('reviewedits')
+  if requested(r'revision history|previous drafts?|earlier revisions?|compare drafts?'):include('versions')
+ progress=r'forms?|wizard|survey|questionnaire|(?:permit|grant|festival|job|college|loan|membership|registration|visa|award|funding) applications?|application (?:form|process|flow)|submissions?|registration|unsaved (?:edits?|work)|drafts?|checkout|unsent answers|unfinished work'
+ if has(progress,text):
+  later=r'(?:save|return|finish|continue|complete|resume) (?:it |this |the form |for |it for )?later|(?:leave|stop|pause) and (?:return|come back|finish|continue)(?: later)?|(?:come|comes|coming) back|start (?:today|on \w+) and (?:finish|complete|continue) (?:tomorrow|on \w+|later)'
+  interrupted=r'(?:restart|reload|refresh|crash|reconnect|reopen)(?:ed|s|ing)?|closed? (?:the |a )?tab|lost (?:the )?connection'
+  loss=r'vanish(?:ed|es)?|disappear(?:ed|s)?|lost|los(?:e|es|ing)|gone|start (?:all )?over|reset(?:s)?|blank|wipe(?:d|s)?|retain|keep|preserve|recover|restore'
+  if requested(later) or related(interrupted,loss):include('reentry')
+ if scene:
+  if requested(r'(?:scene|component|model|assembly|object|part) (?:tree|hierarchy)|(?:select|selects|highlight|highlights) (?:the |a |an |matching |corresponding )*(?:objects?|components?|parts?|meshes?)|(?:tap|click|pick|select)(?:ping|ing)? (?:on )?(?:the |a |an |one )?(?:bolt|keycap|wheel|gear|screw|panel|component|mesh|part|object)'):
+   include('picking')
+  if requested(r'(?:view|orientation|navigation) cube|(?:bring|brings|move|moves) (?:the |a |one |chosen |selected |active )*(?:part|mesh|object|selection|component) into view|inspect (?:the |a |an |selected |active |chosen )*(?:object|part|mesh|component|selection) (?:up close|closely|in detail)|fit (?:the )?selection|(?:zoom|focus|frame) (?:on |to )?(?:the )?selected'):
+   include('framing')
+
+
+ if requested(r'(?:suggestions?|suggesting) mode') and has(r'editor|writing|document|authors?|manuscript|draft',text):
+  include('reviewedits')
+ if has(chat,text):
+  if related(r'chat|messages?|posts?|repl(?:y|ies)',r'(?:duplicated?|duplicates|duplicating|delivered twice|posted twice|sent twice|double posted|double sent)'):
+   include('outbox')
+  if requested(r'(?:withdraw|retract|unsend|recall|correct|edit|modify|remove) (?:a |the |my |their |your |last |previous |sent |own ){0,4}(?:post|reply|note)') and not has(r'blog post|article post|wordpress|news feed',text):
+   include('correction')
+ if has(doc+r'|writers?|writing|editors?|selected (?:text|sentences?|paragraphs?)',text):
+  if requested(r'(?:comment|annotate|leave feedback) (?:on |in |beside )?(?:a |the |individual |highlighted |selected |specific ){0,3}(?:passages?|paragraphs?|text|sentences?|phrases?|selections?)') or related(r'feedback|annotations?|comments?|suggestions?',r'(?:moves?|shift(?:s|ed)?|jump(?:s|ed)?|attach(?:es|ed)?) to (?:a |the )?(?:wrong|different|another|adjacent) (?:passage|word|paragraph|sentence|section|line)'):
+   include('reviewedits')
+ if has(progress,text):
+  pause=r'(?:sav(?:e|es|ing|ed)|start(?:ed|ing)?|begin|leave|pause|return|resume|finish(?:ed)?|complet(?:e|ed|ing)|come back|pick up)'
+  defer=r'(?:later|tomorrow|another day|next (?:week|month|day|session)|when .*?returns?)'
+  if (within(pause,defer) and not has(r'(?:no|omit|without|avoid|skip|disable) (?:a |the |any )?(?:save|return|pause|finish|complete|resume)|(?:watch|read|pay|buy|book|deliver|ship) later',text)) or requested(r'(?:remember|save|keep|restore)s? (?:where|how far) (?:the |an? |each )?(?:applicant|respondent|participant|user|visitor|they|i|we|you) (?:got|stopped|paused|left off|reached)|(?:restores?|remembers?|keeps?|saves?) (?:the |my |their |your |our )?(?:place|position|unfinished answers|current step|incomplete responses)'):
+   include('reentry')
+ if scene:
+  if requested(r'(?:selectable|pickable|interactive|tappable) (?:components?|parts?|objects?|meshes|faces?|nodes?)') or related(r'(?:sidebar|parts list|component list|outliner|tree view)',r'(?:matching|corresponding|selected|highlighted) (?:part|mesh|component|object)|(?:lights? up|highlights?|selects?) (?:the |its |a )?(?:mesh|part|component|object)'):
+   include('picking')
+
+ if requested(r'dms? (?:window|pane|inbox|composer|chat|thread|drawer)|threaded inbox') and has(r'repl(?:y|ies)|direct|two.person|conversation|send|private|team|staff|composer|threaded',text):
+  include('chat')
+ if not has(r'(?:report|chart|graph|dashboard) (?:about|on|of|showing) (?:how often|how frequently|the frequency)',text) and has(r'writing (?:workspace|app)|notebook|editor|journal|composer|word processor|document|manuscript',text) and requested(r'sav(?:es?|ing) (?:changes |notes |work )?while (?:i|you|users?|we) type|(?:keeps?|retains?|preserves?) (?:unfinished|pending|unsaved) (?:work|edits|changes|text) (?:between visits|on reload|after closing)'):
+  include('edits')
+ if has(r'draft|manuscript|writing|document|editor|publisher|proofread\w*',text) and requested(r'(?:accepts?|rejects?)(?: or (?:accepts?|rejects?))? (?:the |each )?suggested (?:wording|text|revision|edit|change)s?'):
+  include('reviewedits')
+ if scene:
+  if requested(r'clickable (?:parts?|components?|objects?|meshes)|(?:tap|pick|click|select) (?:individual|distinct|separate) (?:parts?|components?|meshes|objects?)'):include('picking')
+  if requested(r'(?:scene|assembly|component|model|object) hierarchy') and has(r'visibility|hide|show|expand|collapse|select|isolate',text):include('selectiontree')
+  if requested(r'fit[- ]to[- ](?:view|screen|viewport)'):include('framing')
+
+ revisions=r'(?:suggested|proposed|tracked|editorial) (?:revisions?|edits?|wording|changes?|corrections?)'
+ decision=r'(?:accept|reject|dismiss|decline|keep)(?:s|ing)?|approv(?:e|es|ing)'
+ if has(PROSE+r'|editor|documents?|legal drafting|bilingual|translation|translator',text) and requested(revisions) and requested(decision) and (related(revisions,decision) or has(revisions+r'(?: [^.;!?]{1,28})?[.!?] (?:authors?|editors?|reviewers?|users?|(?:the )?translator) (?:can |may )?(?:'+decision+r')',text)):
+  include('reviewedits')
+
+PROSE=r'manuscripts?|essays?|prose|paragraphs?|abstracts?|writing app|copy desk|word processor|draft text|chapters?|liner notes|articles?|wording|sentences?|textbooks?|screenplays?|headlines?|translat(?:ion|or)s?'
+def plan(prompt,entries=None):
+ text=re.split(r'(?im)^\s*(?:final task|user request)\s*:?\s*$',prompt)[-1]
+ text=re.sub(chr(96)*3+r'[\s\S]*?'+chr(96)*3,' ',text)
+ text=re.split(r'(?i)<!doctype|<main\b|<script\b|'+chr(96)*3,text,1)[0][:7000]
+ text=' '.join(re.sub('<[^>]+>',' ',text).lower().replace('â€™',"'").split())
+ if has(r'(?:unit|integration|snapshot) tests?',text) and not has(r'and (?:build|fix|implement) (?:the )?(?:app|ui|component)',text):return [],'',False,[]
+ if not intent(text):return [],'',False,[]
+ scene=bool(has(r'3[- ]?d|webgl|three\.js|orbit controls|model viewer|scene graph|cad (?:viewer|viewport|workspace|assembly|browser(?= (?:with|showing|for) (?:a |an |the )?(?:linked )?(?:parts (?:tree|hierarchy)|assembly|models?)))|mesh viewer|assembly viewer|viewcube',text))
+ hits=[]
+ catalog=library() if entries is None else list(entries)
+ for e in catalog:
+  ms=list(re.finditer(r'\b(?:'+e['pattern']+r')\b',delivery_scope(text) if e['id']=='outbox' else text))
+  if e['id'] in {'edits','readstate','identity','reading','historyscope','manipulation','productdetail','consent','charts','cellcontext','linkscope','observations','forecast','panelcompare','insight','correction','forwarding','outbox','reviewedits','versions','reentry','picking','framing'}:
+   ms=[m for m in ms if not re.search(r'\b(?:no|without|omit|exclude|disable|skip|do not add|don.t add) (?:an? |the |any )?$',text[:m.start()])]
+  if e['id'] in {'picking','framing','selectiontree'} and not scene:continue
+  if e['id']=='manipulation' and not scene:ms=[m for m in ms if 'camera controls' not in m[0] and m[0]!='camera control']
+  if e['id']=='snapshots' and has(r'virtual machine|database|backup server|unit tests?|test snapshots?|visual regression|cloud storage console|infrastructure|disk image|volume snapshot|cluster',text):continue
+  if e['id']=='picking':
+   ms=[m for m in ms if not re.match(r' (?:a |the |an )?(?:colou?rs?|file|date|font|theme|avatar|background|name|sound|image|size|language|time)\b',text[m.end():])]
+  if e['id'] in {'dispatch','findmessage','snapshots','selectiontree'}:
+   ms=[m for m in ms if not re.search(r'\b(?:no|without|omit|exclude|disable|skip|do not add|don.t add) (?:an? |the |any )?(?:(?:[\w-]+ ){1,4}(?:or|and) (?:a |the )?)?$',text[:m.start()])]
+  if e['id'] in {'framing','picking','correction','outbox','forwarding','reentry','reviewedits','versions'}:
+   ms=[m for m in ms if not re.search(r'\b(?:without|omit|skip|exclude|no) (?:an? |the |any )?(?:[\w-]+ ){1,4}(?:or|and) (?:an? |the |any )?$',text[:m.start()])]
+  if e['id']=='reviewedits' and has(r'music|playlist|shuffle|analytics pipeline|tracking pixel',text):continue
+  if e['id']=='outbox' and has(r'delivery (?:costs?|pricing|fees?)',text):continue
+  if e['id']=='reentry':
+   ms=[m for m in ms if not re.match(r'(?:after|across|on) |(?:finish|complete|resume) .*later',m[0]) or has(r'drafts?|sessions?|editors?|checkout|progress|forms?|applications?|wizard|work|unsaved|input|lost|loses?|disappear\w*|unfinished|resume|place|survey|questionnaire|documents?|editing|step',text)]
+  if e['id'] in {'dispatch','findmessage'} and has(r'event bus|message broker|email inbox|mail client|email messages|message bus|dead.letter queue|error messages?|kafka|rabbitmq',text) and not has(r'chat|messenger|conversation',text):continue
+  if ms:hits.append((-len(ms),ms[0].start(),-len(ms[0][0]),e['id'],e['text']))
+ # Infer related behaviors only in the relevant domain, after intent filtering.
+ indexed={e['id']:e for e in catalog}
+ def include(key):
+  if key in indexed and not any(h[3]==key for h in hits):
+   hits.append((-1,len(text),0,key,indexed[key]['text']))
+ contextual(text,scene,include)
+ # Feature words can describe the object being edited, proposed text or an input assistant.
+ decision_input=r'autocomplete|typeahead|combobox|(?:search|query|address|recipient|mention) suggestions?|suggested (?:queries|addresses|recipients|mentions)'
+ prose=has(PROSE+r'|documents?|contracts?|editorial|proofread\w*|copyedit\w*|legal drafting|bilingual|drafting|writing|story|essay|journal|copy editor|editorial',text)
+ nontext=scene or has(r'(?:level|map|route|scene|layout|image|photo|video|sound|animation|audio|spreadsheet|schedule|pricing|budget|palette|theme|product|asset|graph|workflow|diagram) editor|price lists?|pricing|prices?|object placement|playlist|budgets?',text)
+ if nontext and not prose:
+  hits=[h for h in hits if h[3]!='reviewedits']
+ # Keep coordinated negations local to the same clause.
+ negative=r'\b(?:no|without|omit|exclude|disable|avoid|skip) (?:an? |the |any )?(?:(?:[\w-]+ ){1,4}(?:and|or) (?:an? |the )?)?(?:'+decision_input+r')\b'
+ positive=re.sub(negative,' ',text)
+ completion=has(decision_input,positive)
+ if completion and has(r'suggested (?:queries|addresses|recipients|mentions)',positive) and has(r'while typing|as (?:i|you|the user|users?) types?|search (?:box|field)|typeahead',positive):
+  include('suggestions')
+ if not completion and (has(r'(?:book|movie|film|track|playlist|reading|music|product|travel) suggestions?',text) or positive!=text):
+  hits=[h for h in hits if h[3]!='suggestions']
+
+ if has(r'(?:edit|change|remove|delete|correct) (?:a |the )?message (?:shown|displayed|above|below|under|beside|on the|in the header)|(?:system|error|validation|welcome|success|warning|confirmation) message (?:copy|wording|text)',text):
+  hits=[h for h in hits if h[3]!='correction']
+ if has(r'event bus|message broker|message bus|service bus|queue depth|dead.letter queue|pub.sub|kafka|rabbitmq',text) and not has(r'chat|group messages|team inbox|conversations?|messenger|direct messages',text):
+  hits=[h for h in hits if h[3] not in {'chat','outbox','correction','forwarding'}]
+ if has(r'collaboration tab',text) and has(r'document editor|manuscript editor|word processor',text) and not has(r'(?:no|without|skip|disable|omit) (?:a |the )?collaboration tab',text):
+  include('reviewedits')
+ active={h[3] for h in hits}
+ if 'dispatch' in active:
+  include('chat')
+  include('outcome')
+ if 'findmessage' in active:
+  include('chat')
+  include('search')
+ if 'selectiontree' in active:
+  include('media')
+  include('picking')
+ if scene and has(r'(?:no|without|disable|omit|exclude) (?:object |part )?picking',text):
+  hits=[h for h in hits if h[3]!='picking']
+ if has(r'(?:no|without|omit|exclude) (?:reviewer|translator|editorial) suggestions?',text) and not completion:
+  hits=[h for h in hits if h[3]!='suggestions']
+ if 'snapshots' in active:
+  include('versions')
+  if has(r'recover|recovery|restore',text):include('reentry')
+ if 'reviewedits' in active and not completion:
+  hits=[h for h in hits if h[3]!='suggestions']
+ if active & {'correction','forwarding','outbox'}:
+  include('chat')
+  if not has(r'form|document|autosave|unsaved changes',text):
+   hits=[h for h in hits if h[3]!='edits']
+ if active & {'framing','picking'}:include('media')
+ if active & {'reviewedits','versions'} and has(r'documents?|manuscripts?|editor|writing|prose|paragraphs?',text):include('editor')
+ if has(r'cart|basket|checkout',text) and has(r'removals?|deletions?|(?:remove|delete) (?:actions?|controls?|buttons?)|(?:remove|delete) (?:an? |the )?(?:items?|products?|lines?|entries)|decrement|quantity (?:changes?|controls?|updates?|adjustments?)|change quantities|edit quantities|adjust quantities',text):
+  if not has(r'(?:remove|delete) (?:the )?(?:cart|basket|checkout) (?:icon|badge|link|button)|(?:no|without|disable) (?:item )?removal',text):
+   include('checkout')
+   include('undo')
+ if has(r'(?:batch|bulk) processing',text) and not has(r'selected (?:rows?|orders?|tickets?|items?|records?)|bulk (?:actions?|changes?|updates?)',text):
+  if has(r'(?:overnight|scheduled|background) jobs?|processing (?:status|logs?|monitor|progress|history)|pipeline',text):
+   hits=[x for x in hits if x[3]!='bulk']
+ if has(r'(?:no|without|disable|omit|exclude) (?:an? )?undo',text):
+  hits=[x for x in hits if x[3]!='undo']
+ if has(r'(?:no|without|disable|omit|exclude) (?:any )?(?:bulk|batch|mass) ',text):
+  hits=[x for x in hits if x[3]!='bulk']
+ if has('(?:edits? to|change) (?:the )?(?:colou?rs?|spacing|layout|typography)',text):hits=[x for x in hits if x[3]!='edits']
+ if not hits and not has('interactive|web ui|frontend|web app|website|user interface',text):return [],'',False,[]
+ worklist=any(x[3]=='bulk' for x in hits)
+ if worklist and not has(r'wide|responsive|grouped headers|scrollable|multi.level',text):
+  hits=[x for x in hits if x[3]!='cellcontext']
+ priority={k:2 for k in ['correction', 'forwarding', 'outbox', 'reviewedits', 'versions', 'reentry', 'picking', 'framing']}
+ priority.update({'bulk':0,'undo':1,'checkout':2,'navigation':3})
+ if worklist or any(x[3]=='undo' for x in hits):
+  hits.sort(key=lambda x:(priority.get(x[3],4),x))
+ else:
+  # Specific analytical work can otherwise be crowded out by broad app nouns.
+  specific={'dispatch','findmessage','snapshots','selectiontree','linkscope','observations','forecast','panelcompare','insight','correction','forwarding','outbox','reviewedits','versions','reentry','picking','framing','cellcontext'}
+  hits.sort(key=lambda x:(0 if x[3] in specific else 2 if x[3] in {'navigation','charts'} else 1,x))
+ detail=[]
+ if 'chat' in (h[3] for h in hits):
+  if has(r'attachments?|attach|upload|send files?|share files?|file sharing',text):detail.append('--files')
+  if has(r'quoted?|quotations?|threaded|replies|reply',text):detail.append('--thread')
+ ids,body=render([h[3] for h in hits],scene,indexed,detail)
+ return ids,body,scene,detail
+
+def select(prompt,entries=None):
+ return plan(prompt,entries)[:2]
+
+def render(keys,scene=False,indexed=None,detail=()):
+ if indexed is None:indexed={e['id']:e for e in library()}
+ ordered=[indexed[k] for k in dict.fromkeys(keys)]
+ hits=[x for x in ordered if x.get('layer')!='principle']
+ extra=[x for x in ordered if x.get('layer')=='principle']
+ worklist='bulk' in keys
+ body=CORE
+ ids=[]
+ for card in hits:
+  key,rule=card['id'],card['text']
+  if len(ids)==4:break
+  if len(body)+1+len(rule)<=LIMIT:
+   body+='\n'+rule
+   ids.append(key)
+ if worklist:
+  note='Check Back and Forward with real rows. Recover from no matches. Escape clears focused search outside composition.'
+  if len(body)+len(note)+1<=LIMIT:body+='\n'+note
+ for card in extra:
+  key,rule=card['id'],card['text']
+  if len(ids)>=4:break
+  if len(body)+len(rule)+1<=LIMIT:
+   body+='\n'+rule
+   ids.append(key)
+ # Spend spare space on camera behavior only for interactive 3D.
+ if 'media' in ids and scene:
+  note='For free 3D inspection, orbit, bound zoom and pan the pivot. Store an immutable initial view per object. Reset camera, target, orientation, zoom, projection and inertia together, preserving model edits. Capture the active pointer. Clear drag on up, cancel, lost capture or blur. Ignore stray moves. Support touch and keyboard. Reuse viewer controls. Recompute aspect and drawing buffer at resize and fullscreen.'
+  if len(body)+1+len(note)<=LIMIT:body+=chr(10)+note
+ if 'chat' in ids:
+  for flag,note in [
+   ('--files','Retain actual picked files per draft and use a real picker for attachments.'),
+   ('--thread','Preserve reply ID and follow quotes by exact ID with return to the trigger and offset.')]:
+   if flag in detail and len(body)+1+len(note)<=LIMIT:body+='\n'+note
+ # Keep optional details from crowding out other primary actions.
+ for key in ids:
+  note=indexed[key].get('extra','')
+  if note and len(body)+len(note)+1<=LIMIT:body+=chr(10)+note
+ return ids,body
+
+def deferred(msg,script=None):
+ ids,_,scene,detail=plan(msg)
+ if not ids:return ''
+ # Only fixed catalog IDs cross the command boundary. Never echo user input.
+ if not all(re.fullmatch('[a-z]+',key) for key in ids):raise ValueError('Invalid topic')
+ args=ids+(['--scene'] if scene and 'media' in ids else [])
+ if 'chat' in ids:args.extend(detail)
+ path=script or '.codex/ux-instinct/route.py'
+ if any(c in path for c in '\n\r"$%!`'):raise ValueError('Use a plain path for the UX Instinct selector')
+ return (STAGE+'`python "'+path+'" checks '+' '.join(args)+'`. '
+         'Make targeted changes within that design. If tools are unavailable, check the primary action and a likely interruption yourself. '
+         'Keep the focal point, hierarchy and usable alternatives intact.')
+
+def hook(msg):
+ text=deferred(msg)
+ return {'hookSpecificOutput':{'hookEventName':'UserPromptSubmit','additionalContext':text}} if text else {}
+
+def prepare(msg):
+ extra=deferred(msg,str(HERE/'route.py'))
+ return msg+('\n\n'+extra if extra else '')
+if __name__=='__main__':
+ mode=sys.argv[1] if len(sys.argv)>1 else 'hook'
+ if mode=='hook':
+  payload=json.load(sys.stdin)
+  out=hook(payload.get('prompt',''))
+  if out:print(json.dumps(out))
+ elif mode=='checks':
+  keys=[x for x in sys.argv[2:] if x not in ('--scene','--thread','--files')]
+  if not keys or len(keys)>4 or not set(keys)<={e['id'] for e in library()}:raise SystemExit('Expected 1-4 topic IDs')
+  print(render(keys,'--scene' in sys.argv,detail=sys.argv[2:])[1])
+ elif mode=='preview':
+  print(json.dumps(select(sys.stdin.read()),ensure_ascii=True))
+ elif mode=='exec':
+  import shutil
+  msg=sys.stdin.read()
+  if not msg.strip():raise SystemExit('Pass a request on stdin')
+  raise SystemExit(subprocess.run([shutil.which('codex') or 'codex','exec',*sys.argv[2:],'-'],input=prepare(msg),encoding='utf8').returncode)
+ else:raise SystemExit('Choose hook, checks, preview or exec')
+
