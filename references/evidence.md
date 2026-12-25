@@ -28,7 +28,11 @@ A [350-person survey across three contexts](https://doi.org/10.1145/3411764.3445
 
 [Undo and erase episodes](https://doi.org/10.1145/1518701.1518804) helped uncover severe problems in a 35-person modeling study. In a synthetic session, replay the preceding gesture to distinguish a wrong mode from normal exploration. Avoid adding telemetry. [Regional undo](https://doi.org/10.1145/2207676.2208690) was studied on shared large surfaces. It motivates testing scope, not a universal viewport-based history rule.
 
-For an editor with history, drag one object, change another independently, then undo. Inspect the affected IDs. In a [table with range selection](https://github.com/shopify/polaris/blob/3f7954ae42fabf26d63cee68c23ceebfd7ef0972/polaris.shopify.com/content/components/tables/index-table.mdx), compare Shift+Space with Shift+click across a locked row. Reorder and repeat. No stale anchor should select hidden records. Apply this only when the component supports a range.
+For an editor with history, drag one object, change another independently, then undo. Inspect the affected IDs. In a [table with range selection](https://github.com/shopify/polaris/blob/3f7954ae42fabf26d63cee68c23ceebfd7ef0972/polaris.shopify.com/content/components/tables/index-table.mdx), try a forward and reverse range across a locked row, then reorder and repeat. Keep unrelated selections. A stale anchor must never include hidden records.
+
+Match the keyboard contract of the widget. [W3C grid guidance](https://github.com/w3c/wai-aria-practices/blob/7a4a3977f6a6939737a72e12a2845a82d97b446c/ARIA/apg/patterns/grid/grid-pattern.md) describes Shift+Space selecting the focused row. The [multiselect listbox pattern](https://github.com/w3c/wai-aria-practices/blob/7a4a3977f6a6939737a72e12a2845a82d97b446c/ARIA/apg/patterns/listbox/listbox-pattern.md) offers an optional contiguous range. Preserve plain Space on checkboxes. Keep a native table native.
+
+[Adobe Commerce](https://github.com/AdobeDocs/commerce-admin.en/blob/815ccfa06410a4fe611bb6f0d1681e95797f6289/help/getting-started/admin-actions-control.md) distinguishes all records from the current page. Test the promised scope. Select A, submit, then select B before completion. B must survive. If the toolbar advertises Escape, try it from the row and from a nested menu. Dismiss only the innermost active layer.
 
 ## 5. 3D controls · manipulation, media
 

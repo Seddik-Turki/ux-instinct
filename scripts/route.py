@@ -33,6 +33,11 @@ def intent(text):
 
  # Filter the requested work, not every mention of a service or a file.
 
+ # Separate building a documentation interface from writing its content.
+ if has(r'(?:build|create|implement|design|fix) (?:an? |the )?(?:docs|documentation) (?:site|website|portal)',text):
+  text=re.sub(r'\b(?:docs|documentation) (?=site|website|portal)','help center ',text)
+ if re.match(r'^(?:please )?(?:just|only) (?:change|adjust|update) (?:the )?(?:colou?r|font|spacing|styling) of ',text) and not has(r'and|then|also',text):return False
+
  if has(r'noninteractive|static (?:promo|promotional|marketing) (?:web ?page|page|site)|(?:still|static) (?:web |display |banner )?ad(?:vertisement)?|static (?:page|site|brand|content|landing|ad|advertisement|poster|mockup)|css.only|styl(?:e|ing) only|colou?r only|change only the colou?r|backend.only|api.only|without changing behavio[u]?r',text):return False
 
  if has(r'(?:review|revise|improve|change) (?:the )?(?:wording|microcopy|copy)|design critique|(?:analytics|logging|telemetry) (?:for|to)|(?:csv|data) export|(?:a |the )?(?:flaky |unit |integration |snapshot )?tests? (?:for|suite)|(?:to|in) (?:postgres|mysql)|(?:a |the )?spreadsheet (?:of|for)|(?:in|on) the server|python class|a11y report',text) and not has('frontend|web ui|client.side|button|interactive',text):return False
@@ -536,6 +541,21 @@ def plan(prompt,entries=None,*,matched=None):
 
   ms=list(re.finditer(r'\b(?:'+e['pattern']+r')\b',delivery_scope(text) if e['id']=='outbox' else text))
 
+  if e['id'] in {'arrival','search','submit'}:
+   ms=[m for m in ms if not re.search(r"\b(?:no|without|omit|exclude|disable|skip|remove|avoid|do not (?:add|include)|don.t add) (?:an? |the |any )?(?:(?:[\w-]+ ){1,3}(?:or|and) )?$",text[:m.start()])]
+   if e['id']=='search':
+    ms=[m for m in ms if not re.match(r' (?:usage|metrics|analytics|adoption|statistics)\b',text[m.end():])]
+   if e['id']=='arrival':
+    if has(r'recipes?|ingredients?|toasted|topping|breaded',text) and not has(r'navigation|trail|hierarchy|header|recipe (?:site|website|page)',text):
+     ms=[m for m in ms if not m[0].startswith('breadcrumb')]
+    ms=[m for m in ms if not re.match(r' (?:recipes?|ingredients?|topping|schema|json-ld|structured data|analytics|tracker|tracking|metrics|report|clicks)\b',text[m.end():])]
+   if e['id']=='submit':
+    # Reporting on forms is separate from collecting input.
+    ms=[m for m in ms if not (('form' in m[0]) and (
+       re.match(r' (?:submission )?(?:metrics|charts?|analytics|statistics|reports?|dashboard|count|volume|conversion rate)\b',text[m.end():]) or
+       re.search(r'\b(?:count|number|chart|report|analytics|metrics|dashboard|summary) (?:of|for|on) (?:the |a )?(?:[\w-]+ ){0,3}$',text[:m.start()]))) ]
+
+
   if e['id'] in {'edits','readstate','identity','reading','historyscope','manipulation','productdetail','consent','charts','cellcontext','linkscope','observations','forecast','panelcompare','insight','correction','forwarding','outbox','reviewedits','versions','reentry','picking','framing'}:
 
    ms=[m for m in ms if not re.search(r'\b(?:no|without|omit|exclude|disable|skip|do not add|don.t add) (?:an? |the |any )?$',text[:m.start()])]
@@ -815,6 +835,13 @@ def plan(prompt,entries=None,*,matched=None):
 
  if has('(?:edits? to|change) (?:the )?(?:colou?rs?|spacing|layout|typography)',text):hits=[x for x in hits if x[3]!='edits']
 
+ # A selection task can exist without a bulk mutation. Preserve single-select widgets.
+ row_pick=has(r'selectable rows|row checkboxes|row selection|select (?:a )?range of rows|select rows|checkbox selection',text)
+ if row_pick and has(r'tables?|grids?|rows|row checkboxes|row selection',text) and not has(r'single[ -](?:select|selection|row)|one row at a time|radio buttons?|read[ -]only|(?:no|without|omit|disable|remove|exclude) (?:any )?(?:row selection|row checkboxes|selectable rows|checkbox selection|bulk actions?)',text):
+  include('bulk')
+ if has(r'(?:count|number|summary|report) of selected rows',text) and not has(r'bulk|select rows|row checkboxes|selectable rows|change selected rows',text) and has(r'read[ -]only|report|metric|analytics|chart',text):
+  hits=[x for x in hits if x[3]!='bulk']
+
  if not hits and not has('interactive|web ui|frontend|web app|website|user interface',text):return [],'',False,[]
 
  worklist=any(x[3]=='bulk' for x in hits)
@@ -999,7 +1026,10 @@ def fallback(ids):
 
   ('chat','Keep drafts per room and newer typing after send. Keep IME preedit local until confirmed. Never sync or send it.'),
 
-  ('media','Scope F to the viewer. Keep exit reachable and end interrupted drags.')):
+  ('media','Scope F to the viewer. Keep exit reachable and end interrupted drags.'),
+  ('arrival','Open the inner URL in a fresh tab. Identify the item and reach its section without browser history.'),
+  ('submit','Test a lost reply after acceptance. Verify the saved result before repeating a consequential action.'),
+  ('search','Let query A finish after B. Check the visible scope, count, empty state and rows all match B.')):
 
   if key in ids:return cue
 

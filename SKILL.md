@@ -40,11 +40,12 @@ framing = focus the camera around a target
 manipulation = reposition or turn objects independently of the camera
 
 Other workflows
+arrival = enter a detail page directly or through a shared link
 search = query a collection
-bulk = act on a selection together
+bulk = select rows, extend a range or act on several records together
 undo = reverse a recent action
 validation = correct invalid field values
-submit = submit a form
+submit = submit a form or recover an uncertain result
 facets = narrow a catalog
 
 
@@ -61,11 +62,11 @@ Trace what a user would try by reflex and where it would be a mistake. Patch the
 
 For deeper verification, use only the relevant sections of [two-tab edits, fine rotation, scheduled sends, message search, snapshots and tree selection](references/commands.md), [undoing review decisions, conflicting saves and orientation](references/decisions.md), [message corrections, document review, recovery and 3D selection](references/reentry.md), [conversations and viewers](references/continuity.md), [queues and dashboards](references/dashboard.md), [charts, linked views and tables](references/analytics.md), [purchases and progress](references/workflows.md) or [interruption cases](references/field.md).
 
-For research-backed examples and limits when a behavior is ambiguous, consult [evidence and counterexamples](references/evidence.md) only for the active interaction.
+For ambiguous transitions or a before/after review, consult [task checks](references/task-checks.md) only as needed. For research-backed examples and limits when a behavior is ambiguous, consult [evidence and counterexamples](references/evidence.md) only for the active interaction.
 
 If neither command nor catalog is available, use only the relevant fallback. In shared chat, keep one send ID per unchanged draft revision across tabs and retries. New typing is a fresh revision. In text review, undo the decision and replacement together. On a movable 3D object, Escape cancels the current drag and a committed drag is one undo step. Keep camera motion separate.
 
 ## Check both outcomes
 
-Load the final artifact in a clean browser when available. Check startup errors and perform the primary action. Repeat after the last change. If the app stores a recovery copy, close all tabs and open that copy through normal navigation. Read it, then reopen the original. Viewing a copy must leave the original unchanged. Require an explicit restore action to replace it. Exercise one conflicting context with synthetic data in an isolated test. Keep injected errors, delays and diagnostic controls out of the shipped flow unless explicitly requested. Compare the resting screen before and after at matching sizes, then trigger the changed state. Check icon-only buttons at phone size. Scroll past floating actions and try the controls underneath. For suspect overlaps or blank symbols, see [visual checks](references/visual-review.md). Look for clipped controls, displaced content, extra visual weight and lost focus. Remove incidental visual changes. Keep necessary fixes. Report what you actually verified and any remaining uncertainty.
+Load the final artifact in a clean browser when available. Check startup errors and perform the primary action. Repeat after the last change. If the app stores a recovery copy, close all tabs and open that copy through normal navigation. Read it, then reopen the original. Viewing a copy must leave the original unchanged. Require an explicit restore action to replace it. Exercise one conflicting context with synthetic data in an isolated test. Keep injected errors, delays and diagnostic controls out of the shipped flow unless explicitly requested. Compare the resting screen before and after at matching sizes, then trigger the changed state. Check icon-only buttons at phone size. Scroll past floating actions and try the controls underneath. For suspect overlaps or blank symbols, see [visual checks](references/visual-review.md). Look for clipped controls, displaced content, extra visual weight and lost focus. Remove incidental visual changes. Keep necessary fixes. Check that the result is apparent where attention remains after the action. For a consequential change, report the observed failure, the smallest fix and the retest. Separate measured behavior from inferred preference.
 

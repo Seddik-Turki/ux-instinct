@@ -2,7 +2,8 @@
  {
   "id": "navigation",
   "pattern": "records? list|orders table|results page|filters|dashboard filters|paginated|master.detail|task queue|work queue|order queue|triage table|filtered list",
-  "text": "Restore shareable non-sensitive filters, search and page from URL on load and history traversal. Keep private searches in session history. Push detail once. Back restores rows, controls, focus and scroll. Preserve unrelated keys."
+  "text": "Restore shareable non-sensitive filters, search and page from URL on load and history traversal. Keep private searches in session history. Push detail once. Back restores rows, controls, focus and scroll. Preserve unrelated keys.",
+  "extra": "For live filters, verify that applied criteria and the visible result count agree even when responses arrive out of order. Show the effect near the control when results are offscreen."
  },
  {
   "id": "edits",
@@ -25,7 +26,8 @@
  {
   "id": "dialog",
   "pattern": "modal|dialogs?|popup|modal windows?|(?:cart|basket|modal|checkout) (?:drawer|sidebar)",
-  "text": "For a blocking drawer or modal, focus inside on open, contain Tab both ways and restore opener on close, including existing Escape handlers. Only dismiss the top layer. Protect unsaved edits. Make choices keyboard operable."
+  "text": "For a blocking drawer or modal, focus inside on open, contain Tab both ways and restore opener on close, including existing Escape handlers. Only dismiss the top layer. Protect unsaved edits. Make choices keyboard operable.",
+  "extra": "For an irreversible action name the verb, exact target and consequence together. Distinguish similar names with context. Keep the safe exit easy. Reject stale targets if the record changed while open."
  },
  {
   "id": "tabs",
@@ -68,7 +70,8 @@
  {
   "id": "menu",
   "pattern": "context menu|menu button|action menu|dropdown menu",
-  "text": "Open action menus by keyboard. Focus first enabled command. Arrows move between commands. Escape returns focus to opener. Let Tab exit. Preserve native editing menus."
+  "text": "Open action menus by keyboard. Focus first enabled command. Arrows move between commands. Escape returns focus to opener. Let Tab exit. Preserve native editing menus.",
+  "extra": "Open a row menu, then reorder or filter the rows. Keep the command bound to its original record or close it. Never transfer an open action to a different item."
  },
  {
   "id": "zoom",
@@ -103,7 +106,8 @@
  {
   "id": "switch",
   "pattern": "(?:custom |toggle |power |a |the )switch(?:es)?|toggle control",
-  "text": "Use role switch with stable label and synchronized aria-checked. Space toggles once without scrolling. Avoid firing twice on native controls."
+  "text": "Use role switch with stable label and synchronized aria-checked. Space toggles once without scrolling. Avoid firing twice on native controls.",
+  "extra": "For delayed saves, show pending near the control. On rejection restore the last confirmed value and explain. Test a quick reversal with replies in reverse order."
  },
  {
   "id": "slider",
@@ -124,7 +128,7 @@
   "id": "grid",
   "pattern": "data ?grid|gridcell|spreadsheet grid",
   "text": "Move DOM focus by one cell with arrow keys. Stop at edges for data grids. Use a single tab entry. Separate selection and navigation. Preserve caret keys during editing.",
-  "extra": "For virtual rows, move logical focus by record and column before scrolling them into view. After recycling the visible cells, verify the focused value still belongs to the announced headers."
+  "extra": "In a selectable grid, preserve the established Shift+Space row shortcut. Verify the same key while editing a cell leaves the selection alone."
  },
  {
   "id": "toolbar",
@@ -164,19 +168,21 @@
  },
  {
   "id": "search",
-  "pattern": "clear search|search (?:bar|box|field|input)|search query",
-  "text": "Clearing search restores input focus and refreshes results. Escape clears a focused query only after any suggestions are dismissed. Cancel obsolete searches."
+  "pattern": "clear search|search (?:bar|box|field|input)|search query|(?:site[ -]wide|global|scoped|catalog|product|article) search|search results (?:page|view|list)|searchable (?:[\\w-]+ ){0,2}(?:catalog(?:ue)?|directory|knowledge base|help cent(?:er|re)|library|archive)",
+  "text": "Clearing search restores input focus and refreshes results. Escape clears a focused query only after any suggestions are dismissed. Cancel obsolete searches.",
+  "extra": "Keep the applied query and scope evident with results. Test A then B with A finishing last. Rows, count and empty state must agree with B. Keep a draft distinct from the applied query."
  },
  {
   "id": "validation",
   "pattern": "form validation|invalid fields?|validation errors?|(?:registration|application|enrolment|enrollment) (?:portal|form|page)|submit (?:a |an )?(?:registration|application)|web forms?|multi.step (?:application|registration|form)|(?:application|intake|registration|enrollment|address|billing|signup|sign.up) forms?|form validation|invalid fields?|validation errors?",
   "text": "After a rejected submit keep correct entries. Identify all actionable errors in text. Focus the summary or first invalid control. Link each summary item to its actual field, with matching wording and aria-invalid. Clear errors as corrected.",
-  "extra": "Try two errors on different steps. Return to the first failing step. Correct both in one pass and resubmit once. Ignore stale validation for replaced values. Wait for complete dates."
+  "extra": "Test two errors across steps. Return to the first failing step. Show the correction by its field in view on a phone. Retain valid values. Resubmit once. Ignore stale validation. Wait for complete dates."
  },
  {
   "id": "submit",
-  "pattern": "form submission|submit (?:button|form)|double submit|submit twice|pending updates?|bulk update",
-  "text": "Guard pending submissions synchronously including keyboard and repeated clicks. Show progress. Confirm success only after resolution. Explain failure and enable a safe retry."
+  "pattern": "form submission|submit (?:button|form)|double submit|submit twice|pending updates?|bulk update|(?:contact|inquiry|enquiry|feedback|support request) forms?|(?:failed )?form submissions",
+  "text": "Guard pending submissions synchronously against repeat clicks and Enter. Show progress. Confirm only verified success. Explain failures and retain safe inputs. If a write times out after possible acceptance, check status or reuse its request ID before retry. Keep an unknown result distinct from rejection.",
+  "extra": "Test a lost reply after acceptance. Reconcile to one saved record. Without safe retry support, show how to verify first. Put any required final step before claiming completion."
  },
  {
   "id": "password",
@@ -265,8 +271,8 @@
  {
   "id": "bulk",
   "pattern": "(?:bulk|batch|mass)[ -](?:(?:order|ticket|task|record|item|row|customer|inventory|shipment|payment|product|status|state|price|owner|assignee|tag|field|category|role|priority|label|shipping|fulfillment)[ -]){0,3}(?:actions?|changes?|operations?|updates?|edits?|deletes?|deletions?|assignments?|assign|move|approve|archive|processing)|multiple rows|selected (?:tasks?|records?|rows?|orders?|tickets?|products?|items?)|(?:update|change|assign|approve|archive|delete|edit|mark|move|ship) (?:the )?(?:(?:the )?(?:status|owner|priority|assignee|price|state) of )?(?:multiple|several|many|all selected) (?:orders?|rows?|products?|tasks?|tickets?|items?|records?)|(?:orders|rows|tickets|records|products|items|tasks) (?:in bulk|at once)|work[ -]orders? (?:console|dashboard|queue|management)|dispatch (?:console|queue)|triage (?:queue|inbox)",
-  "text": "Key selections by record ID. Unless cross-page selection is explicit, select only visible rows. Clear selected IDs on every search, filter or page change, including Back. Returning must not revive checks. Show count and scope before applying. Submit a snapshot once. Keep later picks separate from pending results. Reset confirmation text on dismissal.",
-  "extra": "Show tools on selection. Exclude locked IDs. Retry only failures. For checkbox ranges, Shift+click and Shift+Space extend from a stable anchor through eligible rows in display order. Reset the anchor after sorting or filtering."
+  "text": "Key selections by record ID. Unless cross-page selection is explicit, select only visible rows. Clear selected IDs on every search, filter or page change, including Back. Returning must not revive checks. For bulk actions show count and scope before applying. Submit a snapshot once. Keep later picks separate from pending results. Reset confirmation text on dismissal.",
+  "extra": "Exclude locked IDs. Retry only failures. For checkbox ranges extend Shift+click from a stable anchor in display order. Reset it on sort or scope change. Match existing keyboard semantics. Shift+Space may select one grid row. If Escape clears selection, test from a row checkbox. A menu gets Escape first."
  },
  {
   "id": "booking",
@@ -303,7 +309,8 @@
   "id": "outcome",
   "pattern": "outbox|email composer|send (?:an? )?(?:email|newsletter)|undo send|scheduled send|publishing queue|publish (?:an? )?(?:article|post)|file transfers?|background (?:imports?|exports?)|upload queue",
   "text": "Show the state of the affected item where the user can find it. Distinguish queued, in progress, done and failed. Pair status with the real next action, such as View, Retry or Cancel. Offer Undo only while reversal works. Keep the result discoverable after a notice closes.",
-  "layer": "principle"
+  "layer": "principle",
+  "extra": "After the notice disappears, reopen the affected item. Can you verify the actual outcome and any remaining obligation? An accepted request can still fail later."
  },
  {
   "id": "facets",
@@ -480,5 +487,11 @@
   "id": "selectiontree",
   "pattern": "(?:tree (?:sync |synchronized )?selection|sync (?:tree )?selection|synchroni[sz]e (?:the )?(?:scene tree|selection|hierarchy)|linked (?:model tree|scene tree|outliner)|(?:model|scene|assembly|component) tree)",
   "text": "Link stable object IDs. Pick either way to mark row and geometry itself. Give the visible silhouette a contrasting outline through orbit. Use exact unblended IDs, never antialiased face colors. Outline only ID boundaries. Clear on hide. Keep focus, materials and multiselect. Reveal ancestors. Expansion never selects."
+ },
+ {
+  "id": "arrival",
+  "pattern": "deep[ -]?link(?:s|ing|ed)?|shareable (?:links?|urls?) (?:to|for) (?:the |a |each |individual )?(?:[\\w-]+ ){0,2}(?:details?|pages?|articles?|tickets?|records?|products?|documents?|projects?)|breadcrumb(?:s| navigation| trail)|permalinks? (?:to|for) (?:articles?|posts?|records?|products?)",
+  "text": "Open a valid inner link in a fresh tab without prior history. Identify the item, its section and a way to its parent using existing cues. Match the link label to the destination. Keep real Back behavior. A direct visitor needs a route independent of Back.",
+  "extra": "Try a missing or restricted item. Preserve access boundaries and offer a safe exit. Avoid exposing private titles. Skip new navigation chrome when the current design already works."
  }
 ]

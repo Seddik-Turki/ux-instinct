@@ -6,6 +6,23 @@ You ask an agent for a 3D viewer. It builds a beautiful scene with a fullscreen 
 
 UX Instinct helps your coding agent catch details like that. It works alongside your design skill, keeps the visual direction intact, and checks the interactions that matter for the app you’re building.
 
+**[Try the live before-and-after comparisons](https://seddik-turki.github.io/ux-instinct/)** · [Install](#install) · [Inspect the changes](https://github.com/Seddik-Turki/ux-instinct/tree/gh-pages)
+
+[![TodoMVC comparison. After clearing two completed tasks, the updated version can restore them in their original positions.](https://raw.githubusercontent.com/Seddik-Turki/ux-instinct/gh-pages/preview.png)](https://seddik-turki.github.io/ux-instinct/#todo)
+
+## Same design, different behavior
+
+Use the purple button to try the same action on both sides, or open either app in its own tab.
+
+| Live example | Try this | What changes |
+| --- | --- | --- |
+| [TodoMVC](https://seddik-turki.github.io/ux-instinct/#todo) | Clear completed tasks, then add another | Undo restores the removed tasks without losing the new one |
+| [Vue Grid](https://seddik-turki.github.io/ux-instinct/#grid) | Search for Lee and reload | The query and match survive. Esc clears the search |
+| [CodeMirror](https://seddik-turki.github.io/ux-instinct/#editor) | Edit and select the title, then reload | The tab remembers the draft and selection when session storage is available |
+| [Three.js](https://seddik-turki.github.io/ux-instinct/#orbit) | Orbit the scene, double-click, then press F | Reset the camera and toggle fullscreen with the canvas focused |
+
+The opening screens matched pixel for pixel in our desktop and phone-size Edge checks. These are four selected, skill-guided patches to open-source examples. They demonstrate behavior and do not measure agent success rates or user preference. [Test method](https://github.com/Seddik-Turki/ux-instinct/blob/gh-pages/README.md) · [Sources and licenses](https://seddik-turki.github.io/ux-instinct/sources.html)
+
 ## Install
 
 For agents that discover skills in `.agents/skills`, run this from your project root.
