@@ -2,7 +2,7 @@
 
 [Open the live comparisons](https://seddik-turki.github.io/ux-instinct/) · [Install the skill](https://github.com/Seddik-Turki/ux-instinct) · [Upstream versions and licenses](https://seddik-turki.github.io/ux-instinct/sources.html)
 
-The lab includes seven open-source examples and one original notebook. [Browse the 107 checks](https://seddik-turki.github.io/ux-instinct/checks.html) from [skill revision d38f518](https://github.com/Seddik-Turki/ux-instinct/tree/d38f518). One coding agent used the skill's local checks to guide each patch. Both sides run from the same files, with `?mode=after` enabling the corresponding patch. Each example works separately or in the comparison shell. Run `python -m http.server 8080 --bind 127.0.0.1` from this branch to try it locally.
+The lab includes seven open-source examples and one original notebook. [Browse the 108 checks](https://seddik-turki.github.io/ux-instinct/checks.html) from [skill revision 336cfc8](https://github.com/Seddik-Turki/ux-instinct/tree/336cfc8). One coding agent used the skill's local checks to guide each patch. Both sides run from the same files, with `?mode=after` enabling the corresponding patch. Each example works separately or in the comparison shell. Run `python -m http.server 8080 --bind 127.0.0.1` from this branch to try it locally.
 
 ## Reproduce the comparisons
 

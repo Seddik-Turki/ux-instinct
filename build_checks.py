@@ -10,7 +10,7 @@ demos = dict(voice='voice', chat='chat', feed='chat', checkout='cart', dialog='c
              edits='editor', undo='todo', navigation='grid', search='grid')
 priority = dict(new=0, updated=1, existing=2)
 entries = json.loads((root/'catalog.js').read_text(encoding='utf8').split('export const entries = ',1)[1])
-assert len({e[0] for e in entries}) == len(entries) == 107, 'Review the count and release labels'
+assert len({e[0] for e in entries}) == len(entries) == 108, 'Review the count and release labels'
 rows = []
 for key,title,status,text,extra in sorted(entries,key=lambda e:(priority[e[2]],e[1].casefold())):
     assert re.fullmatch('[a-z]+',key)
