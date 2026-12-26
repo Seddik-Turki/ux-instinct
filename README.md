@@ -49,6 +49,12 @@ Codex can select the skill from an ordinary app brief. For example, try “Build
 
 The default skill neither installs a prompt hook nor invokes another agent. The Python router reads its packaged rules locally. The host agent still handles the brief as usual.
 
+If Codex skips the skill on small fixes, you can give it a standing instruction. After installing in the project, add this line to the project's `AGENTS.md` and start a new session.
+
+> When building or fixing an interactive web interface, read .agents/skills/ux-instinct/SKILL.md and apply its relevant checks. Skip styling-only, static, documentation and backend work.
+
+This relies on the model following the instruction. Remove the line to return to default selection.
+
 If you want a rules-based check on every submitted prompt, see the [optional Codex hook](integrations/codex.md). It requires a separate decision and review. Use one activation method per project. Existing hook users should read the migration instructions before switching.
 
 ## What it checks
