@@ -35,19 +35,21 @@ The opening screens matched pixel for pixel in our desktop and phone-size Edge c
 
 ## Install
 
-With the [Skills CLI](https://github.com/vercel-labs/skills), run the command above in your project and select your agent. Start a new session after installation.
-
-For agents that discover skills in `.agents/skills`, run this from your project root.
+The Skills CLI command above installs the skill in your chosen project. Review the source before installing. For a reviewed local checkout, run the following from the destination project.
 
 ~~~sh
-git clone --depth 1 https://github.com/Seddik-Turki/ux-instinct.git .agents/skills/ux-instinct
+npx skills add /path/to/ux-instinct --skill ux-instinct
 ~~~
 
-For other agents that support [SKILL.md](SKILL.md), [download the ZIP](https://github.com/Seddik-Turki/ux-instinct/archive/refs/heads/main.zip), extract it, and place the folder in your agent’s skills directory as `ux-instinct`. Keep the references and scripts together.
+For a manual install, copy only [skills/ux-instinct](skills/ux-instinct) into the agent's skills directory. In a Codex project, the resulting file is `.agents/skills/ux-instinct/SKILL.md`. Keep its scripts and references alongside it. Start a new session.
 
-Start a new session and use your usual brief. If your agent needs an explicit instruction, try this.
+### Automatic activation
 
-> Use UX Instinct to review my chat app. Keep the current design and test the main interaction on a phone.
+Codex can select the skill from an ordinary app brief. For example, try “Build a team messenger with message search.” The model decides whether to load the skill. You can also name `$ux-instinct` explicitly.
+
+The default skill neither installs a prompt hook nor invokes another agent. The Python router reads its packaged rules locally. The host agent still handles the brief as usual.
+
+If you want a rules-based check on every submitted prompt, see the [optional Codex hook](integrations/codex.md). It requires a separate decision and review. Use one activation method per project. Existing hook users should read the migration instructions before switching.
 
 ## What it checks
 
@@ -61,33 +63,9 @@ Start a new session and use your usual brief. If your agent needs an explicit in
 | A voice input | Cancel dictation and switch rooms. A late result must leave both drafts intact. |
 | A document editor | Undo an edit while typing. Check that the editor handles it without changing the surrounding app. |
 
-The agent starts with your brief and visual design. It selects checks for supported actions, tries the flow, and compares the screen before and after. The [interaction catalog](scripts/library.json) stays on disk until needed.
+The agent starts with your brief and visual design. It selects checks for supported actions, tries the flow, and compares the screen before and after. The [interaction catalog](skills/ux-instinct/scripts/library.json) stays on disk until needed.
 
-The [check library](https://seddik-turki.github.io/ux-instinct/checks.html) shows the guidance for each interaction. For a blind comparison or usability study, see [how to evaluate an interaction](references/evaluation.md).
-
-## Optional automatic activation in Codex
-
-If you prefer a project hook, use this **instead of** installing the skill above. Run it from a separate checkout with Python 3.10 or newer.
-
-~~~sh
-git clone --depth 1 https://github.com/Seddik-Turki/ux-instinct.git
-cd ux-instinct
-python install.py "/path/to/project" --inline
-~~~
-
-Review the command in `/hooks`. The hook reads each submitted prompt locally and adds brief guidance for matching English requests. The router makes no network calls and stores no prompts. Your agent still processes the request as usual.
-
-Preview the guidance offline.
-
-~~~sh
-echo "Build a team messenger with message search" | python scripts/route.py inline
-~~~
-
-To uninstall the hook, run this from the same checkout.
-
-~~~sh
-python install.py "/path/to/project" --remove
-~~~
+The [check library](https://seddik-turki.github.io/ux-instinct/checks.html) shows the guidance for each interaction. For a blind comparison or usability study, see [how to evaluate an interaction](skills/ux-instinct/references/evaluation.md).
 
 ## Contribute
 

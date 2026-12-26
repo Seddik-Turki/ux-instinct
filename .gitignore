@@ -1,15 +1,16 @@
-# Only ship the installable skill. Keep local experiments and study data out.
+# Publish only documentation, package metadata and the named skill.
 /*
-!/.gitignore
 !/.gitattributes
+!/.gitignore
 !/LICENSE
 !/README.md
-!/SKILL.md
 !/skills.sh.json
-!/install.py
-!/agents/
-!/references/
-!/scripts/
+!/skills/
+/skills/*
+!/skills/ux-instinct/
+!/integrations/
+/integrations/*
+!/integrations/codex.md
 __pycache__/
 *.pyc
 .env*

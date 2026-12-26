@@ -1,6 +1,6 @@
 """English request router. No prompt storage, network call or model dependency."""
 
-import sys,json,re,subprocess
+import sys,json,re
 
 from pathlib import Path
 
@@ -1102,7 +1102,7 @@ def deferred(msg,script=None):
 
  if 'chat' in ids:args.extend(detail)
 
- path=script or '.codex/ux-instinct/route.py'
+ path=script or '.agents/skills/ux-instinct/scripts/route.py'
 
  if any(c in path for c in '\n\r"$%!`'):raise ValueError('Use a plain path for the UX Instinct selector')
 
@@ -2094,6 +2094,10 @@ def _guidance(msg,inline=False,script=None):
 def hook(msg,inline=False):
 
  text=guidance(msg,inline)
+ # Inline hooks can run from a standalone checkout. Resolve a deferred
+ # selection here without asking the agent to execute a project-local file.
+ if inline and text.startswith(STAGE):
+  text=plan(msg)[1]
 
  return {'hookSpecificOutput':{'hookEventName':'UserPromptSubmit','additionalContext':text}} if text else {}
 
@@ -2131,19 +2135,6 @@ if __name__=='__main__':
 
  elif mode=='inline':
 
-  print(guidance(sys.stdin.read(),True))
+  print(hook(sys.stdin.read(),True).get('hookSpecificOutput',{}).get('additionalContext',''))
 
- elif mode in ('exec','exec-inline'):
-
-  import shutil
-
-  msg=sys.stdin.read()
-
-  if not msg.strip():raise SystemExit('Pass a request on stdin')
-
-  raise SystemExit(subprocess.run([shutil.which('codex') or 'codex','exec',*sys.argv[2:],'-'],input=prepare(msg,mode=="exec-inline"),encoding='utf8').returncode)
-
- else:raise SystemExit('Choose hook, hook-inline, checks, preview, inline, exec or exec-inline')
-
-
-
+ else:raise SystemExit('Choose hook, hook-inline, checks, preview or inline')
