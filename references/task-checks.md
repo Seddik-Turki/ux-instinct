@@ -12,11 +12,23 @@ Follow one item through a supported detour such as sign-in, payment or escalatio
 
 For a branching form, change a prerequisite from the review screen. Recalculate the route, required fields, totals and summary together. Omit inactive answers from the payload. Back must not revive an invalid branch. Keep unrelated answers and make a safe next step available even if the original destination has disappeared.
 
+## The same case crosses channels
+
+First try “Did a person review this?” and “I don't need a person.” Neither requests a transfer. If intent is unclear, leave the existing handoff action available without sending anything to staff.
+
+Start a support request, delay its receipt, then continue that case through a second supported channel. Let staff accept it before the original reply arrives. Verify one actionable case on the receiving side, the right owner on return and no repeat request for information already provided and permitted to travel. Start a separate case with identical text. Never merge by wording. If the staff queue is simulated, say which side you could verify.
+
+When help involves a deadline, check precisely what the receipt proves. Asking about a return, filing it and receiving approval can be three different events. A conversational answer must agree with the current product rules and the actual record. Keep the direct route to the required action available. Use test records only.
+
 ## The result changed outside the user's view
 
 At narrow width, apply a filter while the results are below the fold. Check what the person can see or hear without leaving the control. If needed, update an existing count, action label or accessible status. Announce settled results once. Keep focus during live filtering. Search A, type B and deliver A last. Check the query, scope, count, rows and empty message together. For explicit search, editing the pending text must not relabel the current results.
 
 On a long form, make a mistake near the top and submit from the bottom. Can someone reach and correct it from where focus lands? Verify the field label, specific fix and focus remain visible above the software keyboard. Accept unambiguous formatting variations. Ask before interpreting an ambiguous date, unit or identifier. Preserve meaningful leading zeros.
+
+If one search box sits above invoices and transactions, try a unique invoice number and a unique merchant. Compare the existing visible cue, accessible name and actual scope. Account for matching rows and unrelated sections separately. A transaction search should preserve neighboring invoices. A dashboard-wide search may filter them. Prefer a precise existing label over adding a selector. A placeholder alone disappears while typing.
+
+For a catalog, try a property shared across categories, such as waterproof bags in both travel and cycling. If the current scope spans both, verify either filter order gives the same eligible products. Remove the category and keep the property. A hierarchy used for navigation must not silently become a permanent filter.
 
 ## The same gesture could act on something else
 
@@ -33,6 +45,16 @@ Give a person two realistic options that differ on one consequential term. Can t
 Check the last moment a choice can be changed. Apply a discount, change eligibility and finish the older request last. Compare the amount shown at commitment with the accepted record. For a voluntary reminder, complete the task elsewhere before opening the alert. Do not count opening it as doing the work.
 
 For small neighboring controls, try their visible edges by touch. A larger invisible hit area must never steal taps from the next control. Check the same grouping at narrow widths and without color. If instructions are essential to a later step, keep them accessible while that step is underway.
+
+## A default becomes a claim about someone
+
+For a tailored experience, compare skipping an optional field with deliberately choosing the suggested value. Save, reopen and inspect the actual recommendation or reminder. An untouched birthday picker gives no basis for a birthday message. Try correcting or clearing the answer while old suggestions are pending. Honor the latest choice after reload and account changes. If the data cannot distinguish an unknown from a choice, avoid claiming the person chose it.
+
+## Old content meets new state
+
+After a migration, follow a saved link to a specific item with a similar neighbor. Check identity, access and the next action through sign-in. A redirect to the new home page alone loses the task. Test a retired destination separately.
+
+For an alert shared across channels, change the terms or deadline while a translation is pending. Compare the shortest preview, the opened item and the action that actually runs. Check for a stale amount, a missing qualifier or a newly forbidden action. Recheck current eligibility before sending and on open. An already delivered message may remain visible. Its link must still resolve safely.
 
 ## The request left the browser, but did it work?
 
@@ -72,6 +94,8 @@ Record one concrete obstacle and what would count as success. Hold viewport, dat
 - *Designing for Behavior Change*, chapters 2-15. Diagnose ability, timing and outcomes. Keep reminders voluntary and measure meaningful completion.
 - *Storytelling in Design*, chapters 3, 5 and 7-13. Follow a detour through cancellation, rejoining the original task or a safe exit.
 - *Mapping Experiences*, chapters 2, 5-14. Compare visible promises with the work and handoffs that fulfill them.
+- *This Is Service Design Doing*, chapters 1–3, 5 and 7–9. Trace evidence and ownership beyond the visible interaction, including delays and the receiving role.
+- *UX Skills for Business Strategy*, chapter 3, S21–24, S28, S37, S40, S48, S52–53 and S93–95. Check inferred data, action wording, taxonomy, service boundaries, migrations and localized content across surfaces.
 - Torrey Podmajersky, *Strategic Writing for UX*, chapters 2–7. Review tone, control wording, transitions, empty states and recovery together in the actual interface.
 - Steve Krug, *Don’t Make Me Think*, second edition, chapters 2–7 and 9–11. Scanning, navigation from an unfamiliar starting point and observing unaided tasks.
 - Jeff Johnson, *Designing with the Mind in Mind* (2010), chapters 1–3 and 5–12. Attention near the action, recognition, consistency and responsiveness.

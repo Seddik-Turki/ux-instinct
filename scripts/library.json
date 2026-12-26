@@ -27,7 +27,7 @@
   "id": "dialog",
   "pattern": "modal|dialogs?|popup|modal windows?|(?:cart|basket|modal|checkout) (?:drawer|sidebar)",
   "text": "For a blocking drawer or modal, focus inside on open, contain Tab both ways and restore opener on close, including existing Escape handlers. Only dismiss the top layer. Protect unsaved edits. Make choices keyboard operable.",
-  "extra": "For an irreversible action name the verb, exact target and consequence together. Distinguish similar names with context. Keep the safe exit easy. Reject stale targets if the record changed while open."
+  "extra": "For irreversible actions name the operation, target and consequence. Can people distinguish copying settings from creating a billable copy? Keep a safe exit. Revalidate similar targets on commit."
  },
  {
   "id": "tabs",
@@ -172,9 +172,9 @@
  },
  {
   "id": "search",
-  "pattern": "clear search|search (?:bar|box|field|input)|search query|(?:site[ -]wide|global|scoped|catalog|product|article) search|search results (?:page|view|list)|searchable (?:[\\w-]+ ){0,2}(?:catalog(?:ue)?|directory|knowledge base|help cent(?:er|re)|library|archive)",
-  "text": "Clearing search restores input focus and refreshes results. Escape clears a focused query only after any suggestions are dismissed. Cancel obsolete searches.",
-  "extra": "Keep the applied query and scope evident with results. Test A then B with A finishing last. Rows, count and empty state must agree with B. Keep a draft distinct from the applied query."
+  "pattern": "clear search|search (?:bar|box|field|input)|search query|(?:site[ -]wide|global|scoped|catalog|product|article) search|search results (?:page|view|list)|searchable (?:[\\w-]+ ){0,2}(?:catalog(?:ue)?|directory|knowledge base|help cent(?:er|re)|library|archive)|(?:invoice|transaction|billing|order|ticket) search|search (?:across )?(?:invoices|transactions|billing records|orders|tickets)",
+  "text": "If scope is ambiguous, name it in the existing label or hint before typing. Keep focus on clear and refresh results. Escape dismisses suggestions before clearing. Cancel stale searches.",
+  "extra": "Try a term unique to each plausible collection. Match the promised scope and preserve unrelated groups. Finish A after B. Keep applied query, scope, rows, count and empty state together. Distinguish pending text."
  },
  {
   "id": "validation",
@@ -322,7 +322,8 @@
  {
   "id": "facets",
   "pattern": "spare[ -]parts?|accessories|faceted search|product comparison|compare products?|compatibility filters?",
-  "text": "Parse intended item separately from compatible device or model. Match exact supported models, flag unknown compatibility and let people relax it. Combine values within a facet by OR and facets by AND. Keep comparison IDs across pages. Normalize equivalent units."
+  "text": "Combine choices within a facet by OR and facets by AND unless the UI specifies otherwise. Match exact compatible models separately from items. Flag unknown fits and allow relaxing compatibility. Keep comparison IDs across pages. Normalize equivalent units.",
+  "extra": "Within the current scope, try an attribute shared by two categories. Apply the filters in either order. Removing the category should restore eligible matches across both while preserving the attribute."
  },
  {
   "id": "reviews",
@@ -337,7 +338,8 @@
  {
   "id": "locale",
   "pattern": "arabic|rtl|multilingual|bilingual|language switcher|right.to.left|locali[sz]ed (?:site|app)",
-  "text": "Persist an explicit language choice through navigation without losing the record. Set language and direction. Mirror table headings, cells and sort targets together. Isolate mixed scripts, code and punctuation while preserving logical copy order. Allow single names, Unicode and punctuation."
+  "text": "Persist an explicit language choice through navigation without losing the record. Set language and direction. Mirror table headings, cells and sort targets together. Isolate mixed scripts, code and punctuation while preserving logical copy order. Allow single names, Unicode and punctuation.",
+  "extra": "While a translation loads, switch records or change the amount. Late text must match both locale and current data. Check a missing translation, long labels and action names in context. Preserve the actual terms of the action."
  },
  {
   "id": "charts",
@@ -372,7 +374,7 @@
   "id": "notifications",
   "pattern": "notification (?:settings|preferences|center|centre)|mute thread|alert preferences|mute (?:a |the )?(?:conversation|channel|room)|muted (?:channels?|rooms?)",
   "text": "Group low priority alerts. Offer clear channel and thread scope. Check the shortest preview for meaning and privacy. An alert should still lead to the right item. Request permission in context and respect denial without nagging.",
-  "extra": "Test one muted and one unmuted thread. Verify the actual alert, mentions policy and read count separately. Never infer availability from chat activity alone."
+  "extra": "Compare the shortest alert with the current record. Recheck access and expiry before delivery and on open. Never revive a cancelled action. Test a muted and unmuted thread, mentions and read count separately. Activity alone does not imply availability."
  },
  {
   "id": "identity",
@@ -498,9 +500,9 @@
  },
  {
   "id": "arrival",
-  "pattern": "deep[ -]?link(?:s|ing|ed)?|shareable (?:links?|urls?) (?:to|for) (?:the |a |each |individual )?(?:[\\w-]+ ){0,2}(?:details?|pages?|articles?|tickets?|records?|products?|documents?|projects?)|breadcrumb(?:s| navigation| trail)|permalinks? (?:to|for) (?:articles?|posts?|records?|products?)",
+  "pattern": "deep[ -]?link(?:s|ing|ed)?|shareable (?:links?|urls?) (?:to|for) (?:the |a |each |individual )?(?:[\\w-]+ ){0,2}(?:details?|pages?|articles?|tickets?|records?|products?|documents?|projects?)|breadcrumb(?:s| navigation| trail)|permalinks? (?:to|for) (?:articles?|posts?|records?|products?)|(?:old|legacy|pre[ -]upgrade) (?:bookmarks|deep links|permalinks)",
   "text": "Open a valid inner link in a fresh tab without prior history. Identify the item, its section and a way to its parent using existing cues. Match the link label to the destination. Keep real Back behavior. A direct visitor needs a route independent of Back.",
-  "extra": "Try a missing or restricted item. Preserve access boundaries and offer a safe exit. Avoid exposing private titles. Skip new navigation chrome when the current design already works."
+  "extra": "After a redesign, try an old bookmark as the original user and as a restricted viewer. Verify the same item, not just a successful redirect. For missing or denied items, give a safe exit without private titles. Avoid redundant navigation."
  },
  {
   "id": "deviceaccess",
@@ -588,8 +590,14 @@
  },
  {
   "id": "handoff",
-  "pattern": "(?:live agent|human|support|bot.to.human|agent) handoff|(?:transfer|handoff|hand off|escalate|connect) (?:[\\w-]+ ){0,4}to (?:a |an |the )?(?:human|support agent|live agent)|(?:live chat|chatbot|support chat) (?:escalation|transfer)|escalate (?:my |this |the |a )?(?:ticket|chat|conversation) to support",
-  "text": "Distinguish requesting help, waiting and actual takeover. Keep a route back if unavailable. Pass only permitted context once. Show who is replying. Stop competing replies after transfer. Preserve the original task and any unsent work.",
-  "extra": "Queue a transfer, lose connectivity and reconnect. Check cancellation against late acceptance and duplicate cases. Verify both sides see the same case without leaking private notes. Test closed hours and a safe return."
+  "pattern": "(?:live agent|human|support|bot.to.human|agent) handoff|(?:transfer|handoff|hand off|escalate|connect) (?:[\\w-]+ ){0,4}to (?:a |an |the )?(?:human|support agent|live agent)|(?:live chat|chatbot|support chat) (?:escalation|transfer)|escalate (?:my |this |the |a )?(?:ticket|chat|conversation) to support|(?:ask for|talk to|speak to|speak with) (?:a |an |the )?(?:real )?(?:person|human|live agent)|(?:continue|resume|reopen) (?:the |my |this |an? )?(?:same |existing )?support (?:case|ticket|conversation) (?:in|from|through|via|on) (?:the |a )?(?:chat|portal|app|email|help cent(?:er|re))",
+  "text": "Require clear intent to transfer. Mentioning or declining a person must not queue a case. Distinguish request, wait and takeover. Keep a way back. Pass permitted context once. Identify the responder and stop competing replies. Preserve the task and drafts.",
+  "extra": "Go offline during transfer. Continue the same case on another supported channel and reconnect. Verify one staff task per request, no private notes exposed and no merge by matching text. Try cancellation before late acceptance and return after hours."
+ },
+ {
+  "id": "personalization",
+  "pattern": "personali[sz](?:ation (?:settings|controls|preferences)|ed (?:recommendations|feed|suggestions|picks|home ?page))|(?:choose|select|edit|pick|update|change) (?:their |my |your )?(?:interests|favorite topics|favourite topics)|interest (?:picker|preferences|selector)",
+  "text": "Distinguish a suggestion, a skipped answer and a deliberate choice. Never treat an untouched default as a stated preference. Respect corrections and opt-outs. Use a neutral fallback when information is missing.",
+  "extra": "Try skip, choose the suggested value explicitly, then clear it. Reopen after each. Check what was saved and what the next view uses. A late recommendation must not undo a reset or cross accounts."
  }
 ]

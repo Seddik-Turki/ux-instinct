@@ -20,7 +20,7 @@ LIMIT=1450
 
 # Actions whose names also appear in descriptions, screenshots and usage reports.
 SCOPED_ACTIONS={'deviceaccess','voice','preview','viewmode','transfer','rowactions','invite','sharing',
-         'relationship','moderation','saveditems','discount','reminders','returnpath','handoff'}
+         'relationship','moderation','saveditems','discount','reminders','returnpath','handoff','personalization'}
 
 def library():
 
@@ -40,7 +40,7 @@ def intent(text):
  # Separate building a documentation interface from writing its content.
  if has(r'(?:build|create|implement|design|fix) (?:an? |the )?(?:docs|documentation) (?:site|website|portal)',text):
   text=re.sub(r'\b(?:docs|documentation) (?=site|website|portal)','help center ',text)
- if re.match(r'^(?:please )?(?:just|only) (?:change|adjust|update) (?:the )?(?:colou?r|font|spacing|styling) of ',text) and not has(r'and|then|also',text):return False
+ if re.match(r'^(?:please )?(?:(?:just|only) (?:change|adjust|update)|(?:change|adjust|update) (?:just|only)) (?:the )?(?:colou?r|font|spacing|styling) of ',text) and not has(r'and|then|also',text):return False
 
  if has(r'noninteractive|static (?:promo|promotional|marketing) (?:web ?page|page|site)|(?:still|static) (?:web |display |banner )?ad(?:vertisement)?|static (?:page|site|brand|content|landing|ad|advertisement|poster|mockup)|css.only|styl(?:e|ing) only|colou?r only|change only the colou?r|backend.only|api.only|without changing behavio[u]?r',text):return False
 
@@ -564,8 +564,15 @@ def plan(prompt,entries=None,*,matched=None):
         re.search(r'\b(?:files?|banking|bank|money|cash|funds?|payments?|wire|transactions?|data|downloads?|uploads?|recent) $',text[:m.start()]) or
         re.match(r' (?:of (?:files|transactions|payments)|with (?:upload|download|transaction) )',text[m.end():])))]
    if e['id']=='search':
-    ms=[m for m in ms if not re.match(r' (?:usage|metrics|analytics|adoption|statistics)\b',text[m.end():])]
+    ms=[m for m in ms if not (re.match(r' (?:usage|metrics|analytics|adoption|statistics|reports?|logs?|api|index|icons?)\b',text[m.end():])
+       or re.search(r'\b(?:chart|graph|report|summary|analytics|article|diagram) (?:of|for|on|about) (?:the )?$',text[:m.start()]))]
+   if e['id']=='handoff':
+    support=has(r'chat ?bot|chat|help ?desk|(?:customer|live|contact|to) support|support (?:page|team|portal|app|desk|inbox|widget|chat|button)|virtual assistant|help cent(?:er|re)',text)
+    ms=[m for m in ms if not (m[0].startswith(('ask for ','talk to ','speak to ','speak with ')) and
+        (not support or re.search(r'\b(?:no|without|omit|exclude|skip) (?:an? |the )?(?:option|way|button|link) to $',text[:m.start()])))]
    if e['id']=='arrival':
+    if has(r'bookmark manager|browser extension|(?:import|export|list|organize|clean up|delete) (?:my |the )?(?:old|legacy) bookmarks',text):
+     ms=[m for m in ms if not m[0].endswith('bookmarks')]
     if has(r'recipes?|ingredients?|toasted|topping|breaded',text) and not has(r'navigation|trail|hierarchy|header|recipe (?:site|website|page)',text):
      ms=[m for m in ms if not m[0].startswith('breadcrumb')]
     ms=[m for m in ms if not re.match(r' (?:recipes?|ingredients?|topping|schema|json-ld|structured data|analytics|tracker|tracking|metrics|report|clicks)\b',text[m.end():])]
@@ -619,6 +626,14 @@ def plan(prompt,entries=None,*,matched=None):
   if key in indexed and not any(h[3]==key for h in hits):
 
    hits.append((-1,len(text),0,key,indexed[key]['text']))
+
+ if has(r'catalog(?:ue)?|store|shop|storefront|product(?:s| list| grid| page)?|clothing|marketplace',text):
+  # A color filter in an image editor is unrelated to catalog navigation.
+  for m in re.finditer(r'\b(?:(?:colou?r|fit|fabric|size|category) filters?|filters? (?:by|for) (?:colou?r|fit|fabric|size|category))\b',text):
+   if not (re.search(r'\b(?:no|without|skip|omit|exclude|avoid|disable|remove|do not add) (?:the |any |a )?$',text[:m.start()])
+           or re.match(r' (?:usage|metrics|analytics|statistics|reports?|icons?)\b',text[m.end():])):
+    include('facets')
+    break
 
  contextual(text,scene,include)
  if scene and angular_edit(text) and not has(r'static preview|view.only model|read.only scene',text):include('manipulation')
@@ -1061,7 +1076,8 @@ def fallback(ids):
   ('discount','Check the accepted total before commitment. Ignore a late discount for an older basket.'),
   ('reminders','Complete elsewhere after snoozing. A late alert must not recreate the task.'),
   ('returnpath','Return to the correct item after a detour. Recheck outcome and access without replaying the action.'),
-  ('handoff','Check cancellation during transfer. Preserve permitted context and prevent competing replies.'),
+  ('handoff','Check cancellation during transfer. Preserve one case across supported channels and prevent competing replies.'),
+  ('personalization','Compare skipped, chosen and cleared preferences after reopening. Keep defaults distinct from user choices.'),
   ('arrival','Open the inner URL in a fresh tab. Identify the item and reach its section without browser history.'),
   ('submit','Test a lost reply after acceptance. Verify the saved result before repeating a consequential action.'),
   ('search','Let query A finish after B. Check the visible scope, count, empty state and rows all match B.')):

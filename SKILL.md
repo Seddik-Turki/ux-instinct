@@ -23,6 +23,7 @@ findmessage = return to a past remark
 outbox = send despite interrupted connectivity
 correction = edit or retract a sent message
 dispatch = send at a later time
+handoff = move a support request between people or channels
 
 Writing and recovery
 editor = compose extended text
@@ -47,6 +48,7 @@ voice = interpret live speech, dictate text or issue spoken commands
 deviceaccess = use a camera, microphone or device location with permission
 arrival = enter a detail page directly or through a shared link
 search = query a collection
+personalization = choose interests or tailor recommendations
 bulk = select rows, extend a range or act on several records together
 undo = reverse a recent action
 validation = correct invalid field values
@@ -67,7 +69,7 @@ Trace what a user would try by reflex and where it would be a mistake. Patch the
 
 For deeper verification, use only the relevant sections of [two-tab edits, fine rotation, scheduled sends, message search, snapshots and tree selection](references/commands.md), [undoing review decisions, conflicting saves and orientation](references/decisions.md), [message corrections, document review, recovery and 3D selection](references/reentry.md), [conversations and viewers](references/continuity.md), [queues and dashboards](references/dashboard.md), [charts, linked views and tables](references/analytics.md), [purchases and progress](references/workflows.md) or [interruption cases](references/field.md).
 
-For a requested usability study, design critique or blind comparison, see [evaluation](references/evaluation.md). For ambiguous transitions or a before/after review, consult [task checks](references/task-checks.md) only as needed. For research-backed examples and limits when a behavior is ambiguous, consult [evidence and counterexamples](references/evidence.md) only for the active interaction.
+For a requested usability study, design critique or blind comparison, see [evaluation](references/evaluation.md). For ambiguous scope, defaults, multi-channel handoffs, migrations or a before/after review, use the relevant [task checks](references/task-checks.md). For research-backed examples and limits when a behavior is ambiguous, consult [evidence and counterexamples](references/evidence.md) only for the active interaction.
 
 If neither command nor catalog is available, use only the relevant fallback. In shared chat, keep one send ID per unchanged draft revision across tabs and retries. New typing is a fresh revision. In text review, undo the decision and replacement together. On a movable 3D object, Escape cancels the current drag and a committed drag is one undo step. Keep camera motion separate.
 

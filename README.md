@@ -4,7 +4,7 @@
 
 UX Instinct is an open-source skill for coding agents. It checks the interactions people try out of habit, from pressing **F** in a 3D viewer to undoing a bulk delete. Pair it with your design skill to keep the look you chose.
 
-**[Try 8 live demos](https://seddik-turki.github.io/ux-instinct/#todo)** · [Browse 107 checks](https://seddik-turki.github.io/ux-instinct/checks.html) · [Installation options](#install)
+**[Try 8 live demos](https://seddik-turki.github.io/ux-instinct/#todo)** · [Browse the live catalog](https://seddik-turki.github.io/ux-instinct/checks.html) · [View on Skills](https://www.skills.sh/seddik-turki/ux-instinct/ux-instinct) · [Installation options](#install)
 
 ~~~sh
 npx skills add Seddik-Turki/ux-instinct

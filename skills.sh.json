@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "UX Instinct",
+      "description": "Teach coding agents the interactions users expect, from undo and keyboard shortcuts to draft recovery, while keeping your design intact.",
+      "skills": ["ux-instinct"]
+    }
+  ]
+}
