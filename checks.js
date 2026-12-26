@@ -1,36 +1,16 @@
-import {entries} from './catalog.js?v=8'
 const $ = selector => document.querySelector(selector)
 const query = $('input'), filter = $('select'), list = $('section')
-const demos = {voice:'voice',chat:'chat',feed:'chat',checkout:'cart',dialog:'cart',media:'orbit',
-  manipulation:'orbit',reentry:'board',editor:'board',edits:'editor',undo:'todo',navigation:'grid',search:'grid'}
-const priority = {new:0,updated:1,existing:2}
-entries.sort((a,b)=>priority[a[2]]-priority[b[2]] || a[1].localeCompare(b[1],'en'))
-function add(el, tag, text) {
-  const node = document.createElement(tag)
-  node.textContent = text
-  el.append(node)
-  return node
-}
-const rows = entries.map(([key,title,status,text,extra])=>{
-  const item = add(list,'details','')
-  item.id = key
-  const label = add(item,'summary',title)
-  if (status !== 'existing') add(label,'small',status === 'new'?'New':'Updated').className = status
-  const copy = add(item,'div','')
-  copy.className = 'copy'
-  add(copy,'p',text)
-  if (extra) add(copy,'p',extra)
-  const footer = add(copy,'div','')
-  add(footer,'code','python scripts/route.py checks '+key)
-  add(footer,'a','Link to check').href = '#'+key
-  if (demos[key]) add(footer,'a','Try the demo →').href = './#'+demos[key]
-  return {item, key, status, terms:[key,title,text,extra].join(' ').toLowerCase()}
+const rows = Array.from(list.querySelectorAll('details'),item=>{
+  const title = item.querySelector('summary span').textContent
+  const terms = [item.id,title,...Array.from(item.querySelectorAll('.copy p'),p=>p.textContent)].join(' ').toLowerCase()
+  return {item,key:item.id,status:item.dataset.status,hasDemo:!!item.querySelector('a[href^="./#"]'),terms}
 })
+$('form').hidden = false
 function update() {
   const tokens = query.value.trim().toLowerCase().split(/\s+/)
   let count = 0
-  for (const {item,status,terms,key} of rows) {
-    const match = filter.value==='demo' ? !!demos[key] : !filter.value || filter.value===status
+  for (const {item,status,terms,hasDemo} of rows) {
+    const match = filter.value==='demo' ? hasDemo : !filter.value || filter.value===status
     item.hidden = !(match && tokens.every(t=>terms.includes(t)))
     if (!item.hidden) count++
   }

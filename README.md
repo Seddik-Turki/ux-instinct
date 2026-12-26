@@ -30,3 +30,7 @@ The visuals are shared across each pair. Upstream examples use local dependencie
 ## README recording
 
 The short TodoMVC recording runs the local before and after pages. It clears both completed rows, adds a new task to both lists and chooses Undo in the updated list. The comparison captions and highlights are presentation aids. The final state contains three rows in the original and five in the updated example. The desktop capture uses the same sample data as the live demo.
+
+## Static check catalog
+
+After changing catalog.js, run python build_checks.py and commit the regenerated checks.html. The checks can be read without JavaScript. JavaScript adds filtering and opens deep links.
