@@ -2,13 +2,19 @@
 
 **Teach AI agents how users intuitively expect software to behave, even when those behaviors were never explicitly requested.**
 
-You ask an agent for a 3D viewer. It builds a beautiful scene with a fullscreen button. You press **F** out of habit. Nothing happens.
+UX Instinct is an open-source skill for coding agents. It checks the interactions people try out of habit, from pressing **F** in a 3D viewer to undoing a bulk delete. Pair it with your design skill to keep the look you chose.
 
-UX Instinct helps your coding agent catch details like that. It works alongside your design skill, keeps the visual direction intact, and checks the interactions that matter for the app you’re building.
+**[Try 8 live demos](https://seddik-turki.github.io/ux-instinct/#todo)** · [Browse 107 checks](https://seddik-turki.github.io/ux-instinct/checks.html) · [Installation options](#install)
 
-**[Try the live before-and-after comparisons](https://seddik-turki.github.io/ux-instinct/)** · [Browse 107 checks](https://seddik-turki.github.io/ux-instinct/checks.html) · [Install](#install) · [Inspect the changes](https://github.com/Seddik-Turki/ux-instinct/tree/gh-pages)
+~~~sh
+npx skills add Seddik-Turki/ux-instinct
+~~~
 
-[![TodoMVC comparison. After clearing two completed tasks, the updated version can restore them in their original positions.](https://raw.githubusercontent.com/Seddik-Turki/ux-instinct/gh-pages/preview.png)](https://seddik-turki.github.io/ux-instinct/#todo)
+### Can you undo a bulk delete without losing new work?
+
+[![TodoMVC. Clear two tasks and add Ship the demo. The updated list restores both deleted tasks and keeps the new one.](https://raw.githubusercontent.com/Seddik-Turki/ux-instinct/gh-pages/undo.gif)](https://seddik-turki.github.io/ux-instinct/#todo)
+
+[Try it in your browser](https://seddik-turki.github.io/ux-instinct/#todo) · [Inspect the Undo patch](https://github.com/Seddik-Turki/ux-instinct/blob/gh-pages/todo/after.js)
 
 ## Same design, different behavior
 
@@ -28,6 +34,8 @@ Use the purple button to try the same action on both sides, or open either app i
 The opening screens matched pixel for pixel in our desktop and phone-size Edge checks. The lab includes seven skill-guided patches to open-source examples and an original notebook demo with simulated dictation. The notebook never requests microphone access. These examples demonstrate behavior and do not measure agent success rates or user preference. [Test method](https://github.com/Seddik-Turki/ux-instinct/blob/gh-pages/README.md) · [Sources and licenses](https://seddik-turki.github.io/ux-instinct/sources.html)
 
 ## Install
+
+With the [Skills CLI](https://github.com/vercel-labs/skills), run the command above in your project and select your agent. Start a new session after installation.
 
 For agents that discover skills in `.agents/skills`, run this from your project root.
 
@@ -82,6 +90,8 @@ python install.py "/path/to/project" --remove
 ~~~
 
 ## Contribute
+
+If a demo helped you catch something in your app, [star UX Instinct](https://github.com/Seddik-Turki/ux-instinct) so you can find it again.
 
 Found an interaction your agent missed? [Open an issue](https://github.com/Seddik-Turki/ux-instinct/issues/new) with the brief, the action you tried and what you expected to happen.
 
