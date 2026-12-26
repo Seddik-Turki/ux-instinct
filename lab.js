@@ -90,3 +90,19 @@ $('#reset').onclick=()=>{
 $('#notes').onclick=e=>{e.preventDefault();$('#evidence').open=true;$('#evidence').scrollIntoView()}
 window.addEventListener('hashchange',()=>{if(Object.hasOwn(cases,location.hash.slice(1))||!location.hash)show()})
 show()
+
+let noticeTimer
+async function copyText(value,message){
+ try{
+  await navigator.clipboard.writeText(value)
+  clearTimeout(noticeTimer)
+  $('#copied').textContent=message
+  noticeTimer=setTimeout(()=>$('#copied').textContent='',2400)
+ }catch{
+  $('#selection').value=value
+  $('#manual').showModal()
+  $('#selection').select()
+ }
+}
+$('#share').onclick=()=>copyText(new URL('#'+active,location.origin+location.pathname).href,'Example link copied')
+$('#copy').onclick=()=>copyText($('.cmd code').textContent,'Install command copied')

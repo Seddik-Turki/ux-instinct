@@ -26,3 +26,7 @@ This demonstrates selected fixes. It does not show how frequently a coding agent
 The original notebook uses a timer and two sample drafts. It never requests microphone access. Both versions share one script. The After guard checks session, destination and text selection. The comparison is an illustration of the skill in use.
 
 The visuals are shared across each pair. Upstream examples use local dependencies, synthetic starting content or a seeded scene as described in [the source notes](sources.html). The differences after interaction include contextual feedback, such as an Undo action or a match count. The repository's MIT license applies to original additions. Bundled projects, documentation, styles and fonts retain their own notices in [licenses](licenses/).
+
+## README recording
+
+The short TodoMVC recording runs the local before and after pages. It clears both completed rows, adds a new task to both lists and chooses Undo in the updated list. The comparison captions and highlights are presentation aids. The final state contains three rows in the original and five in the updated example. The desktop capture uses the same sample data as the live demo.
