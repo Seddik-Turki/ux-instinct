@@ -469,8 +469,9 @@
  },
  {
   "id": "picking",
-  "pattern": "(?:ray ?cast(?:ing)?|hit[ -]?test(?:ing)?|object picking|pick(?:ing)? (?:a |an |the )?(?:part|object|mesh|component)s?|(?:part|object|mesh|box|rectangle|marquee|lasso) selection|select(?:ing)? (?:a |an |the |individual |overlapping ){0,2}(?:parts?|meshes|objects?|components?)|selection tree|scene tree|clickable (?:meshes|parts?|objects?)|click (?:on )?(?:a |the )?part)|(?:choose|clicking|choosing) (?:on )?(?:a |the |an )?(?:part|object|component|mesh)|(?:entity |mesh |part |depth )?picking|box element selection|(?:tree )?sync selection",
-  "text": "Pick frontmost eligible geometry after resize. Respect locks. Use rays or integer scanline IDs in draw order. Preserve display DPR. Map CSS taps to mask scale. Capture drag. Clear on cancel, lost capture or blur. Ignore clicks after drag. Box matches preview both ways. Cancel restores."
+  "pattern": "(?:ray ?cast(?:ing)?|hit[ -]?test(?:ing)?|object picking|pick(?:ing)? (?:a |an |the )?(?:part|object|mesh|component)s?|(?:part|object|mesh|box|rectangle|marquee|lasso) selection|select(?:ing)? (?:a |an |the |individual |overlapping ){0,2}(?:parts?|meshes|objects?|components?)|selection tree|scene tree|clickable (?:meshes|parts?|objects?)|click (?:on )?(?:a |the )?part)|(?:choose|clicking|choosing) (?:on )?(?:a |the |an )?(?:part|object|component|mesh)|(?:entity |mesh |part |depth )?picking|box element selection|(?:tree )?sync selection|(?:pick|select|tap|click)(?:ing)? (?:on )?(?:a |the |an |individual )?(?:cones?|spheres?|cubes?|cylinders?|primitives?|instances?)",
+  "text": "Pick frontmost eligible geometry after resize. Respect locks. Use rays or integer scanline IDs in draw order. Preserve display DPR. Map CSS taps to mask scale. Capture drag. Clear on cancel, lost capture or blur. Ignore clicks after drag. Box matches preview both ways. Cancel restores.",
+  "extra": "Keep the selection label in the rendered body. Verify its node exists, then click two objects in turn. Only the current object should stay highlighted and the visible label must agree. Orbiting must not change selection."
  },
  {
   "id": "framing",
@@ -486,7 +487,8 @@
  {
   "id": "findmessage",
   "pattern": "(?:find|search|searching|look up) (?:for |through |my |older |old |past |previous |all |chat |direct |channel |team ){0,4}messages?|(?:message|conversation|chat) search|search (?:a |the |across |within |in |all ){0,3}(?:conversations?|chat history|chat rooms?|channels?)",
-  "text": "Keep the search scope explicit. Jump to the exact message ID with context. Return to the private query, focused result and position. Test duplicate snippets across rooms and revoked access. A preview alone must not mark a whole thread read."
+  "text": "Scope results to the requested conversation or collection. Filter loaded messages without mutating history. Derive counts and sender groups from visible matches. Check zero results, clear, and switch rooms with a draft. For jump-to-result, use stable message IDs and restore the query, focus and position on return.",
+  "extra": "Test duplicate snippets and revoked access. A preview alone must not mark a whole thread read."
  },
  {
   "id": "snapshots",

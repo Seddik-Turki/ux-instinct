@@ -1,6 +1,6 @@
 ---
 name: ux-instinct
-description: Fix broken UI interactions and build interactive web apps. Use for small frontend bugs too, even a single button, form, menu, shortcut or state update that behaves incorrectly. Preserve the design. Skip styling-only edits, static content, docs and backend-only changes.
+description: Build and fix web UI interactions, including chat search, message filters, drafts, keyboard shortcuts and 3D selection. Use for small frontend bugs and new features in existing apps. Preserve the design. Skip styling-only edits, static content, docs and backend-only changes.
 ---
 
 # Design first
@@ -17,11 +17,15 @@ If a change affects the resting layout or obscures content, consult the relevant
 
 ## Interaction pass
 
+For chat search or filtering, use `findmessage` even when the composer stays unchanged. Filter a derived list for the active conversation. Keep sender headers and counts aligned with visible matches. Check an empty result, clearing the query and switching rooms with an unsent draft.
+
+For 3D picking, trace a click through the hit, highlight and visible label. Target a real element in the rendered body, outside the canvas. Markup in the document title is text. Reuse the viewer's existing overlay when possible. After editing, verify that the selector resolves and the text updates. Pick two distinct objects after resizing. Check that the label follows the highlight and an orbit drag leaves selection intact. Without a browser, inspect the final markup and handler together and report what remains untested.
+
 After the design exists, identify what the user can actually do. Select only relevant checks for supported actions. Use none for copy, posters, infrastructure, or features being described or measured. Prefer a specific action over its broader category. Skip read-only equivalents of editing and respect exclusions.
 
 Conversations
 chat = exchange messages
-findmessage = return to a past remark
+findmessage = search or filter messages in a conversation
 outbox = send despite interrupted connectivity
 correction = edit or retract a sent message
 dispatch = send at a later time

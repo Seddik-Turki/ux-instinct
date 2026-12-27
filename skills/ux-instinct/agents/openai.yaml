@@ -1,6 +1,6 @@
 interface:
   display_name: "UX Instinct"
-  short_description: "Fix UI interaction bugs and build intuitive web apps"
+  short_description: "Build and fix web UI, chat and 3D interactions"
 
 policy:
   allow_implicit_invocation: true

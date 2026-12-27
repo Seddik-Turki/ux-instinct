@@ -37,6 +37,8 @@ def intent(text):
 
  # Filter the requested work, not every mention of a service or a file.
 
+ if re.match(r'^(?:please )?(?:change|adjust|update) (?:only|just) (?:the )?[^.;!?]{0,60}\b(?:background|colou?r|font|spacing|styling) (?:to|of)\b',text) and not has(r'and|then|also',text.split('.')[0]):return False
+
  # Separate building a documentation interface from writing its content.
  if has(r'(?:build|create|implement|design|fix) (?:an? |the )?(?:docs|documentation) (?:site|website|portal)',text):
   text=re.sub(r'\b(?:docs|documentation) (?=site|website|portal)','help center ',text)
@@ -61,6 +63,8 @@ def intent(text):
 
  if re.match(r'^(?:please )?(?:redirect|return|go back) (?:[\w-]+ ){0,5}(?:after|following) (?:sign[ -]?in|log[ -]?in|authentication|verification|payment|checkout)\b',text):return True
  if re.match(r'^(?:please )?(?:(?:switch|toggle) between (?:list|grid|table|map|cards?|board) and |move (?:selected )?(?:items|users|members|rows) between (?:two |the )?lists\b)',text):return True
+ if re.match(r'^(?:please )?(?:filter|search)\b',text) and has(r'messages?|replies',text) and has(r'conversations?|chats?|channels?|rooms?|threads?',text):return True
+ if re.match(r'^(?:please )?(?:pick|select|click|tap)\b',text) and has(r'3[- ]?d|webgl|three\.js|model viewer',text):return True
  return bool(has(r'save (?:my |the |our )?(?:form|answers|progress)|zoom|center|centre|focus on|help me (?:find|search|look up)|delete|archive|rework|closes?|vanish(?:ed|es)?|hangs?|stops? working|unexpected|duplicated|moves? to (?:a |the )?(?:different|wrong)|selects? the wrong|break|build|implement|create|fix|wire|add|make|enable|repair|finish|improve|provide|support|keep|prevent|change|design|allow|display|show|render|update|let|restore|handle|copy|give|ensure|develop|need|want|audit|review|integrate|remove|replace|bug|broken|breaks?|los(?:e|es|t)|disappears?|unexpectedly|reappear\w*|fails?|cancel\w*|jump\w*|stuck|captures?|disappear|keeps|won.t|can.t|stop|flashes|freezes|blocks|resets?|instead|should|can.t|doesn.t|won.t|not working|does not|cannot|unable|twice|when i|on click|on submit|interactive|frontend|website|web app|ui',text))
 
 """Selector fragment. Injected into the standalone route.py during the build."""
@@ -116,6 +120,12 @@ def contextual(text,scene,include):
   include('chat')
 
  conversation=r'messenger|chat|messaging|conversation[s]?|direct messages?|group messages?|chat rooms?'
+
+ # Local filtering belongs to the conversation even without a composer.
+ message_data=r'event bus|message broker|email inbox|mail client|email messages|message bus|dead.letter queue|error messages?|kafka|rabbitmq|server.side api|analytics (?:chart|report|dashboard)|message filtering (?:metrics|statistics|analytics)'
+ if has(conversation+r'|channels?|rooms?|threads?',text) and not has(message_data,text):
+  if requested(r'(?:filter|search)(?:ing)? (?:for |over |through )?(?:the |my |our |all )?(?:loaded |visible |recent |channel |room |thread |chat )?(?:messages?|replies|message list)|messages? searchable|message filter(?:s|ing)?'):
+   include('findmessage')
 
  if has(conversation,text):
 
