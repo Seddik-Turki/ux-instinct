@@ -6,9 +6,13 @@ UX Instinct is an open-source skill for coding agents. It checks the interaction
 
 **[Try 8 live demos](https://seddik-turki.github.io/ux-instinct/#todo)** · [Browse the live catalog](https://seddik-turki.github.io/ux-instinct/checks.html) · [View on Skills](https://www.skills.sh/seddik-turki/ux-instinct/ux-instinct) · [Installation options](#install)
 
+For Codex projects with frequent UI fixes, install under a descriptive local name.
+
 ~~~sh
-npx skills add Seddik-Turki/ux-instinct
+npx skills add Seddik-Turki/ux-instinct --skill ux-instinct -a codex --rename fix-ui-interactions
 ~~~
+
+For other agents or the original skill name, use `npx skills add Seddik-Turki/ux-instinct`. Choose one installation per project.
 
 ### Can you undo a bulk delete without losing new work?
 
@@ -35,25 +39,23 @@ The opening screens matched pixel for pixel in our desktop and phone-size Edge c
 
 ## Install
 
-The Skills CLI command above installs the skill in your chosen project. Review the source before installing. For a reviewed local checkout, run the following from the destination project.
+Review the source before installing. For a reviewed local checkout, run the following from the destination project.
 
 ~~~sh
-npx skills add /path/to/ux-instinct --skill ux-instinct
+npx skills add /path/to/ux-instinct --skill ux-instinct -a codex --rename fix-ui-interactions
 ~~~
 
 For a manual install, copy only [skills/ux-instinct](skills/ux-instinct) into the agent's skills directory. In a Codex project, the resulting file is `.agents/skills/ux-instinct/SKILL.md`. Keep its scripts and references alongside it. Start a new session.
 
 ### Automatic activation
 
-Codex can select the skill from an ordinary app brief. For example, try “Build a team messenger with message search.” The model decides whether to load the skill. You can also name `$ux-instinct` explicitly.
+Start a new session and describe the problem normally. For example, try “The clear button empties the search field but the results stay filtered.” Codex decides when to load the skill. No project instructions or hooks are required.
 
 The default skill neither installs a prompt hook nor invokes another agent. The Python router reads its packaged rules locally. The host agent still handles the brief as usual.
 
-If Codex skips the skill on small fixes, you can give it a standing instruction. After installing in the project, add this line to the project's `AGENTS.md` and start a new session.
+Some Codex setups show the model only the skill name. The Skills CLI’s `--rename` option gives the same package a local name that describes the task. Use `$fix-ui-interactions` to call that installation explicitly. The original installation remains available as `$ux-instinct` in projects that use the original name.
 
-> When building or fixing an interactive web interface, read .agents/skills/ux-instinct/SKILL.md and apply its relevant checks. Skip styling-only, static, documentation and backend work.
-
-This relies on the model following the instruction. Remove the line to return to default selection.
+Already installed? Check `npx skills list` first. If you switch names, keep a copy of any local edits, remove the previous installation through the same manager, and check that only one copy is enabled. Update any saved explicit mentions. A directory rename alone leaves the old name in the skill metadata.
 
 If you want a rules-based check on every submitted prompt, see the [optional Codex hook](integrations/codex.md). It requires a separate decision and review. Use one activation method per project. Existing hook users should read the migration instructions before switching.
 

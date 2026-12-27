@@ -1,9 +1,11 @@
 ---
 name: ux-instinct
-description: Complement a frontend design skill when building or fixing interactive web apps. Add familiar behavior to messaging, 3D viewers, editors, carts, dashboards, forms, bulk actions and other workflows. Preserve the visual design. Skip pure styling, static content, documentation and backend tasks.
+description: Fix broken UI interactions and build interactive web apps. Use for small frontend bugs too, even a single button, form, menu, shortcut or state update that behaves incorrectly. Preserve the design. Skip styling-only edits, static content, docs and backend-only changes.
 ---
 
 # Design first
+
+For a small fix in an existing interface, start with the failing action and its handler. Reuse the current path. Verify the reported case and one nearby case that should keep working, such as typing in a field while a shortcut exists. Keep unrelated behavior and layout intact. Use a targeted check below only when it helps resolve the issue. Stop there for a localized fix.
 
 Follow the user's brief, design skill and project system. They own the composition, typography, spacing, imagery, motion and component choices.
 
