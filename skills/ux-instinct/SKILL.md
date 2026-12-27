@@ -1,6 +1,6 @@
 ---
 name: ux-instinct
-description: Build and fix web UI interactions, including chat search, message filters, drafts, keyboard shortcuts and 3D selection. Use for small frontend bugs and new features in existing apps. Preserve the design. Skip styling-only edits, static content, docs and backend-only changes.
+description: Build, fix and test web UI interactions, including chat search, message filters, drafts, keyboard shortcuts and 3D selection. Use for small frontend bugs, new features and pre-release usability tests in existing apps. Preserve the design. Skip styling-only edits, static content, docs and backend-only changes.
 ---
 
 # Design first
@@ -80,6 +80,8 @@ For a requested usability study, design critique or blind comparison, see [evalu
 If neither command nor catalog is available, use only the relevant fallback. In shared chat, keep one send ID per unchanged draft revision across tabs and retries. New typing is a fresh revision. In text review, undo the decision and replacement together. On a movable 3D object, Escape cancels the current drag and a committed drag is one undo step. Keep camera motion separate.
 
 ## Check both outcomes
+
+Before handoff, use [testing with agents](references/testing.md) for requested usability testing, an A/B comparison or a high-impact flow needing independent verification. When the user asks for testers and the host supports delegation, launch the requested panel and feed verified findings back into the implementation. For a small change, keep verification local and proportional.
 
 Load the final artifact in a clean browser when available. Check startup errors and perform the primary action. Repeat after the last change. If the app stores a recovery copy, close all tabs and open that copy through normal navigation. Read it, then reopen the original. Viewing a copy must leave the original unchanged. Require an explicit restore action to replace it. Exercise one conflicting context with synthetic data in an isolated test. Keep injected errors, delays and diagnostic controls out of the shipped flow unless explicitly requested. Compare the resting screen before and after at matching sizes, then trigger the changed state. Check icon-only buttons at phone size. Scroll past floating actions and try the controls underneath. For suspect overlaps or blank symbols, see [visual checks](references/visual-review.md). Look for clipped controls, displaced content, extra visual weight and lost focus. Remove incidental visual changes. Keep necessary fixes. Check that the result is apparent where attention remains after the action. For a consequential change, report the observed failure, the smallest fix and the retest. Separate measured behavior from inferred preference.
 
