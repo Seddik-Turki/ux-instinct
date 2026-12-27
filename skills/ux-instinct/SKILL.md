@@ -17,7 +17,7 @@ If a change affects the resting layout or obscures content, consult the relevant
 
 ## Interaction pass
 
-For chat drafts, refresh in a non-default conversation. Verify the active recipient, the text and the destination of the next send together. After keyboard activation of Send, check focus and the next keystroke.
+For chat drafts, reload the second of two rooms and check both drafts before sending one. Reload again. Check the untouched draft, cleared composer and expected history separately. Verify the recipient and keyboard focus on room entry and the next keystroke after Send.
 
 For chat search or filtering, use `findmessage` even when the composer stays unchanged. Filter a derived list for the active conversation. Keep sender headers and counts aligned with visible matches. Check an empty result, clearing the query and switching rooms with an unsent draft.
 

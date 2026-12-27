@@ -64,7 +64,7 @@ If you want a rules-based check on every submitted prompt, see the [optional Cod
 | When you build… | Try this |
 | --- | --- |
 | A 3D viewer | Toggle fullscreen from the viewer, then type **f** into a search field. Only the first action should change the view. |
-| A chat app | Leave different drafts in two rooms. Reload the second, check the recipient and send. Is the first draft still private? |
+| A chat app | Leave drafts in two rooms. Reload, check both and send one. Reload again. Is the other draft private and the sent message visible once in the right thread? |
 | A shopping cart | Add three items, clear the basket, then add one of the same items again. Can you undo the clear without losing the new addition? |
 | A dashboard | Select several rows, apply a bulk action and undo it. Check exactly which rows changed. |
 | A checkout | Apply a coupon and change the quantity before the result arrives. Verify the payable amount. |

@@ -64,6 +64,7 @@ def intent(text):
  if re.match(r'^(?:please )?(?:redirect|return|go back) (?:[\w-]+ ){0,5}(?:after|following) (?:sign[ -]?in|log[ -]?in|authentication|verification|payment|checkout)\b',text):return True
  if re.match(r'^(?:please )?(?:(?:switch|toggle) between (?:list|grid|table|map|cards?|board) and |move (?:selected )?(?:items|users|members|rows) between (?:two |the )?lists\b)',text):return True
  if re.match(r'^(?:please )?(?:filter|search)\b',text) and has(r'messages?|replies',text) and has(r'conversations?|chats?|channels?|rooms?|threads?',text):return True
+ if re.match(r'^(?:please )?recover (?:my |the )?unsent (?:messages?|repl(?:y|ies)|drafts?)\b',text) and has(r'channels?|threads?|rooms?',text):return True
  if re.match(r'^(?:please )?(?:pick|select|click|tap)\b',text) and has(r'3[- ]?d|webgl|three\.js|model viewer',text):return True
  return bool(has(r'save (?:my |the |our )?(?:form|answers|progress)|zoom|center|centre|focus on|help me (?:find|search|look up)|delete|archive|rework|closes?|vanish(?:ed|es)?|hangs?|stops? working|unexpected|duplicated|moves? to (?:a |the )?(?:different|wrong)|selects? the wrong|break|build|implement|create|fix|wire|add|make|enable|repair|finish|improve|provide|support|keep|prevent|change|design|allow|display|show|render|update|let|restore|handle|copy|give|ensure|develop|need|want|audit|review|integrate|remove|replace|bug|broken|breaks?|los(?:e|es|t)|disappears?|unexpectedly|reappear\w*|fails?|cancel\w*|jump\w*|stuck|captures?|disappear|keeps|won.t|can.t|stop|flashes|freezes|blocks|resets?|instead|should|can.t|doesn.t|won.t|not working|does not|cannot|unable|twice|when i|on click|on submit|interactive|frontend|website|web app|ui',text))
 
@@ -124,6 +125,11 @@ def contextual(text,scene,include):
  # Local filtering belongs to the conversation even without a composer.
  message_data=r'event bus|message broker|email inbox|mail client|email messages|message bus|dead.letter queue|error messages?|kafka|rabbitmq|server.side api|analytics (?:chart|report|dashboard)|message filtering (?:metrics|statistics|analytics)'
  if has(conversation+r'|channels?|rooms?|threads?',text) and not has(message_data,text):
+  # A room and its unsent work can identify chat without naming the app.
+  work=r'(?:unsent|unfinished|sent) (?:drafts?|messages?|repl(?:y|ies))|draft (?:repl(?:y|ies)|messages?|indicators?|badges?|text)|drafts'
+  if (requested(work) and related(work,r'channels?|rooms?|threads?')
+      and not has(r'analytics|reports?|counts?|metrics|marketing|dashboards?|e-?mails?|draft rooms?|draft picks?',text)):
+   include('chat')
   if requested(r'(?:filter|search)(?:ing)? (?:for |over |through )?(?:the |my |our |all )?(?:loaded |visible |recent |channel |room |thread |chat )?(?:messages?|replies|message list)|messages? searchable|message filter(?:s|ing)?'):
    include('findmessage')
 
@@ -486,7 +492,7 @@ def plan(prompt,entries=None,*,matched=None):
    # A physical venue may still contain a separately requested photo gallery.
    text=re.sub(r'\b(?:art|exhibition) gallery(?=[.,;!?]|$| (?:with|where|hall|space|layout|measures|in|of size)\b)','exhibition venue',text)
 
- if has(r'static (?:infographic|graphic|image|illustration|diagram)',text):return [],'',False,[]
+ if has(r'static (?:infographic|graphic|image|picture|illustration|diagram)',text):return [],'',False,[]
 
  # Scope editing to a product user. Keep direct copywriting exclusions intact.
  if has(r'chat|messaging',text) and not has(r'shell|powershell|python|cli|bash|command.line|automatically|generate|copywriting',text):
@@ -1035,7 +1041,7 @@ def render(keys,scene=False,indexed=None,detail=()):
  if 'manipulation' in ids:
   hints.append(('Resize mid-drag, then test page scroll separately. Hold still, move 1 px, reverse, cancel and release. Compare with fixed width. Rebase the grip or cancel cleanly.', 'Resize/scroll. Move 1 px. No jump.'))
  if 'chat' in ids:
-  hints.append(('Close immediately after typing and reopen. Send the recovered draft. Clear that text even at the same revision. Keep later typing.', 'Clear sent draft at same revision. Keep later edits.'))
+  hints.append(('Close immediately and reopen. Send the recovered draft. Clear only that revision. Keep later edits. Reload persistent history and check for one copy in the right room.', 'Clear sent draft at same revision. Keep later edits.'))
  if 'editor' in ids or 'edits' in ids:
   hints.append(('Close immediately after the last edit, reopen twice and compare with a delayed close. Only test drafts meant to persist.', 'Close now vs later. Reopen twice.'))
  if 'manipulation' in ids:hints.sort(key=lambda x:'Resize mid-drag' not in x[0])

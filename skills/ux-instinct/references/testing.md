@@ -35,7 +35,9 @@ Collect each report as goal, steps, expected outcome, actual outcome, evidence l
 
 If recovery provides a shortcut, test the longer path independently. A shopper who uses Undo never exercises manual rebuilding. Count actions up to the same end state, including opening the cart for review. Keep scripted checks separate from participant ratings.
 
-When testing scoped drafts, revisit the original conversation before reporting data loss. An empty field in a different room is often correct. Record which room reopened and whether each original draft still exists. Separate losses, navigation surprises and fixture limitations. Exclude interrupted pairs from aggregate comparisons and keep the evidence available.
+For scoped drafts, inspect both exact texts after reload and before sending. A draft badge alone cannot confirm the text. If a participant skips a check, mark it unverified and record the final state separately. After sending, reload again and score visible history separately from composer state. Document any fixture reset. Exclude interrupted pairs from aggregate comparisons and keep the evidence available.
+
+Compact snapshots can omit descriptions and current state. Before reporting a missing cue, check the computed accessible name and description and the active link's `aria-current`. Test the transition as well, such as whether a draft description clears after sending.
 
 Send the implementing agent a deduplicated list with impact, reproducible examples, contrary evidence, the smallest plausible correction and an acceptance check. For a review-only request, stop at recommendations. For an implementation, fix confirmed problems in a separate revision, preserve the resting design and rerun the failing path plus a nearby control. Check both function and perception. For example, a modal should keep its background inactive, make that state clear and offer an obvious way back. After removing an action, move focus to a logical active control.
 
