@@ -1,4 +1,4 @@
-// UX Instinct 336cfc8. IDs, instructions and additional checks from scripts/library.json.
+// UX Instinct 1489278. IDs, instructions and additional checks from skills/ux-instinct/scripts/library.json.
 export const entries = [
   ["navigation", "Navigation", "existing", "Restore shareable non-sensitive filters, search and page from URL on load and history traversal. Keep private searches in session history. Push detail once. Back restores rows, controls, focus and scroll. Preserve unrelated keys.", "For live filters, verify that applied criteria and the visible result count agree even when responses arrive out of order. Show the effect near the control when results are offscreen."],
   ["edits", "Unsaved edits", "existing", "Keep non-secret edits per record. Under shared lock compare saved vs base revision. Merge disjoint edits or save a conflict copy. Protect other records and new typing on failure. Edit one phrase in two tabs. Close all. Reopen both via UI. Preview without saving. Test zero idle writes.", "Track revisions while saving. An older acknowledgement cannot clear newer dirty work. Flush queued changes and verify after reload."],

@@ -27,11 +27,11 @@
 <meta property="og:image:alt" content="An Undo action restores two cleared tasks and keeps the new task.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="lab.css?v=9"><link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="lab.css?v=10"><link rel="icon" href="mark.svg">
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="./"><img src="mark.svg" alt="" width="30" height="30">UX Instinct</a>
-<div class="links"><a href="#evidence" id="notes">Method & sources</a><a href="checks.html">108 checks</a><a class="button git" aria-label="Star on GitHub" href="https://github.com/Seddik-Turki/ux-instinct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5.1 5 1.2 7L12 18l-6.2 3.3L7 14.2l-5.1-5 7-1Z"/></svg><span>Star on GitHub</span></a></div></div></header>
+<div class="links"><a href="#evidence" id="notes">Method & sources</a><a class="activation" href="activation.html">Activation lab</a><a href="checks.html">108 checks</a><a class="button git" aria-label="Star on GitHub" href="https://github.com/Seddik-Turki/ux-instinct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5.1 5 1.2 7L12 18l-6.2 3.3L7 14.2l-5.1-5 7-1Z"/></svg><span>Star on GitHub</span></a></div></div></header>
 <main class="wrap">
 <div class="heading"><h1>Same design. <em>Different behavior.</em></h1><p>Try eight live demos of an open-source UX skill for Codex and Claude Code.</p></div>
 <nav aria-label="Examples">
@@ -48,9 +48,10 @@
 <div class="tools"><button id="share" aria-label="Copy link to this example" title="Copy link to this example"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 7a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span>Share</span></button><button id="reset" title="Reset both versions"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1 1 9"/></svg>Reset</button><button class="primary" id="run"></button></div></div>
 <div class="stage"></div>
 <div class="under"><div id="feedback" role="status"></div><span id="source"></span></div>
+<aside class="study"><div><h2>Will Codex pick up the skill?</h2><p>Try 11 scenarios on Sol 6.2 and Astra 6.3. Compare skill selection and working repairs separately.</p></div><a href="activation.html">Explore the results →</a></aside>
 <section class="install" aria-label="Install UX Instinct">
-<div><h2>Use it in your project</h2><p>Run this in your project and choose your agent. <a href="https://github.com/Seddik-Turki/ux-instinct#install">Other install options ↗</a></p></div>
-<div class="cmd"><code>npx skills add Seddik-Turki/ux-instinct</code><button id="copy" aria-label="Copy install command">Copy</button></div>
+<div><h2>Use it in your project</h2><p>For Codex, install once under a descriptive name. <a href="https://github.com/Seddik-Turki/ux-instinct#install">Other install options ↗</a></p></div>
+<div class="cmd"><code>npx skills add Seddik-Turki/ux-instinct --skill ux-instinct -a codex --rename fix-ui-interactions</code><button id="copy" aria-label="Copy install command">Copy</button></div>
 </section>
 <div role="status" id="copied"></div><dialog id="manual"><form method="dialog"><label for="selection">Select and copy</label><input id="selection" readonly><button>Close</button></form></dialog>
 <details id="evidence"><summary>What changed and how we checked it</summary><div id="detail"></div><p id="checks"></p>

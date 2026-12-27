@@ -2,7 +2,11 @@
 
 [Open the live comparisons](https://seddik-turki.github.io/ux-instinct/) · [Install the skill](https://github.com/Seddik-Turki/ux-instinct) · [Upstream versions and licenses](https://seddik-turki.github.io/ux-instinct/sources.html)
 
-The lab includes seven open-source examples and one original notebook. [Browse the 108 checks](https://seddik-turki.github.io/ux-instinct/checks.html) from [skill revision 336cfc8](https://github.com/Seddik-Turki/ux-instinct/tree/336cfc8). One coding agent used the skill's local checks to guide each patch. Both sides run from the same files, with `?mode=after` enabling the corresponding patch. Each example works separately or in the comparison shell. Run `python -m http.server 8080 --bind 127.0.0.1` from this branch to try it locally.
+The lab includes seven open-source examples and one original notebook. [Browse the 108 checks](https://seddik-turki.github.io/ux-instinct/checks.html) from [skill revision 1489278](https://github.com/Seddik-Turki/ux-instinct/tree/1489278). One coding agent used the skill's local checks to guide each patch. Both sides run from the same files, with `?mode=after` enabling the corresponding patch. Each example works separately or in the comparison shell. Run `python -m http.server 8080 --bind 127.0.0.1` from this branch to try it locally.
+
+## Automatic selection
+
+[Open the activation lab](https://seddik-turki.github.io/ux-instinct/activation.html) to compare 945c81e under the original name and 1489278 installed as fix-ui-interactions. Each of two models received the same eight bug reports and three unrelated edits, once per version. Both passed every repair check. Activation means a successful read of SKILL.md. The file tool was restricted to each isolated example and installed skill, with the shell disabled. No prompt named the skill. The examples use fictional data. These results describe that setup and sample only.
 
 ## Reproduce the comparisons
 
@@ -21,7 +25,7 @@ The lab includes seven open-source examples and one original notebook. [Browse t
 
 We compared both standalone pages for each example in Chromium-based Edge at 1360 × 900 and 390 × 844 CSS pixels, device scale 1. With images loaded, the pointer off products and the text caret hidden, the initial RGB screenshots had zero differing pixels in all sixteen pairs. The camera reset was compared at the same focus state. The visible keyboard focus ring is intentional. Fullscreen, new tabs and the interactions above were tested on desktop. The narrow view is a browser viewport simulation.
 
-This demonstrates selected fixes. It does not show how frequently a coding agent will discover the skill or whether a person prefers the result. The comparison shell triggers scripted actions for convenience. To test discoverability, open the standalone pages and give participants a task before explaining the shortcuts.
+The eight original demos illustrate selected fixes. The separate activation lab measures skill discovery. Neither test measures human preference. The comparison shell triggers scripted actions for convenience. To test discoverability, open the standalone pages and give participants a task before explaining the shortcuts.
 
 The original notebook uses a timer and two sample drafts. It never requests microphone access. Both versions share one script. The After guard checks session, destination and text selection. The comparison is an illustration of the skill in use.
 

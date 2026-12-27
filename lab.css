@@ -35,3 +35,10 @@ nav a{padding-inline:14px}
 #selection{display:block;width:min(450px,74vw);margin:14px 0;padding:10px;font-size:16px}
 @media(max-width:1100px){.task{flex-wrap:wrap}.tools{flex-wrap:wrap}}
 @media(max-width:660px){#share span{display:none}.install{padding:16px}.cmd{width:100%;gap:6px;padding-left:10px}.cmd code{font-size:12px;overflow-wrap:anywhere;flex:1}.tools button{padding:9px 8px;font-size:12px}}
+
+.study{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:8px 0 16px;border:1px solid var(--border);background:white;border-radius:14px;padding:20px 24px}
+.study h2{font-size:19px}.study p{font-size:14px;margin-top:4px;color:var(--muted)}.study a,.activation{color:#5039cc}
+.install .cmd{width:100%;flex-wrap:nowrap}.install .cmd code{min-width:0;overflow-wrap:anywhere}
+@media(max-width:755px){.links>a#notes{display:none}.links{gap:12px}.study{padding:16px}}
+@media(max-width:525px){.git span{display:none}.brand{gap:4px}.links{font-size:12px;gap:10px}.git{padding:8px}.brand img{width:24px}}
+@media(max-width:370px){.links .activation{display:none}}
