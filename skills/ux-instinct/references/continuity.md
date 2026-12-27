@@ -2,6 +2,12 @@
 
 ## Conversations
 
+Draft survival and destination are separate checks. Write different text in two conversations. Reload the second. Resolve its authorized route before defaulting to the first room. Check the header, selected channel, draft and outgoing destination together. If access changed, keep the old text private and make the fallback clear. Repeat on a phone with the channel list collapsed.
+
+On a phone, keep the current destination discernible even when navigation collapses. Check the number of steps to switch repeatedly. If opening a channel picker interrupts writing, close it with Escape and a visible cancel action. Keep the draft and return focus to the opener.
+
+Use Shift+Enter in a multiline composer. Check the visible line break after sending. Try both the composer shortcut and the focused Send button. If activation disables that button, move focus back to the same composer before it is lost. Never steal focus back on a late response. Verify the first character of the next draft. In a mock client that resets history, verify outgoing text before refresh and draft state after it. Test actual delivery separately.
+
 When a conversation shares a workspace with another editor, save only the fields that changed. Preserve the live composer, selection and per-conversation history across unrelated saves. A full rerender can keep visible text while losing Undo. Avoid resetting an unchanged input value.
 
 Type an unsent phrase. Open a sibling editor and save unchanged. Undo in chat should clear just the phrase and Redo should restore it exactly once. Repeat after editing the sibling. Then undo the phrase first, edit the sibling, and redo in chat. Verify the other edit survives, the chat stays private and the restored draft reopens in the right conversation where persistence is expected. Never restore a draft that was successfully sent.

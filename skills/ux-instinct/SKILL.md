@@ -1,6 +1,6 @@
 ---
 name: ux-instinct
-description: Build, fix and test web UI interactions, including chat search, message filters, drafts, keyboard shortcuts and 3D selection. Use for small frontend bugs, new features and pre-release usability tests in existing apps. Preserve the design. Skip styling-only edits, static content, docs and backend-only changes.
+description: Build, fix and test web UI interactions, including shopping carts, chat search, message filters, drafts, keyboard shortcuts and 3D selection. Use for small frontend bugs, new features and pre-release usability tests in existing apps. Preserve the design. Skip styling-only edits, static content, docs and backend-only changes.
 ---
 
 # Design first
@@ -16,6 +16,8 @@ Keep a reference to that first screen at the target sizes when possible. Identif
 If a change affects the resting layout or obscures content, consult the relevant [visual review checks](references/visual-review.md). Keep controls accessible. A keyboard shortcut can use the same action as its button.
 
 ## Interaction pass
+
+For chat drafts, refresh in a non-default conversation. Verify the active recipient, the text and the destination of the next send together. After keyboard activation of Send, check focus and the next keystroke.
 
 For chat search or filtering, use `findmessage` even when the composer stays unchanged. Filter a derived list for the active conversation. Keep sender headers and counts aligned with visible matches. Check an empty result, clearing the query and switching rooms with an unsent draft.
 
@@ -56,7 +58,9 @@ arrival = enter a detail page directly or through a shared link
 search = query a collection
 personalization = choose interests or tailor recommendations
 bulk = select rows, extend a range or act on several records together
-undo = reverse a recent action
+undo = reverse removal, including clearing a basket or deleting selected items
+checkout = edit a shopping cart or complete a purchase
+purchase = add products, choose variants or change quantities
 validation = correct invalid field values
 submit = submit a form or recover an uncertain result
 facets = narrow a catalog

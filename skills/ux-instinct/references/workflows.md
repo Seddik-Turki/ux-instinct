@@ -18,6 +18,13 @@ In [UX Peak's product redesign, around 10:50](https://www.youtube.com/watch?v=GG
 - At $6.20 per kg, select 3 kg, then increase to 4 kg. Expect $18.60 then $24.80. Verify the actual cart line and available stock. Never show an old option as selected when the custom amount differs.
 - A sticky action must not cover the last choice, focus ring or error. If there is no verified discount, omit the comparison price.
 
+### Repeated adds and a change of mind
+
+- When shoppers are collecting several products, keep the catalog, scroll position and focus available after Add. Update the badge and acknowledge the chosen item near the button. Let shoppers open the basket deliberately. A dedicated Buy now flow may take them straight to checkout.
+- For a reversible Empty cart action, keep Undo reachable in the empty state and after closing the drawer. Move focus off disabled or removed controls. Keep the recovery action clear of products on narrow screens. Dismiss it after use or commitment. Make the scope clear if a second clear replaces the first.
+- Test with two units of one variant and another product. Clear, close, add another of the same variant and a different size, then undo. Expect three of the first variant, the untouched product and the new size separately. Recalculate from current availability and prices, explain any limits and prevent repeat activation from duplicating lines.
+- Test continued shopping separately. Clear, return to the store, add three products and repeat the first. Check four units, three lines, one accurate subtotal and no forced dismissal between adds.
+
 ## Onboarding
 
 [The first-use discussion around 4:30](https://www.youtube.com/watch?v=2TlIg3VokY8&t=270s) suggests letting people experience the result early. [Task completion and learnability](https://www.youtube.com/watch?v=tFfQAPDGmok&t=638s) provide a second review lens.

@@ -20,13 +20,13 @@
  {
   "id": "chat",
   "pattern": "chat|message composer|messaging|send messages|unsent message|conversation|messenger|chatrooms?|team messages|chats|conversations|(?:team|direct|private|group|instant|channel|room|threaded|secure) messag(?:es|ing)|discussion (?:threads?|rooms?|channels?)|message (?:threads?|inbox|history|board)|threaded (?:replies|discussions?)|reply to messages|inbox with replies|talk to each other|chat (?:workspace|app)|team channels?|group dms?|channel conversations?|direct messages?|chat rooms?",
-  "text": "Keep configured keys and hints at every width. Only new compact chats without bindings default to Enter for nonblank sends, Shift+Enter for lines. Guard 229. Keep IME preedit local. Never sync, queue or send it. Protect composition from updates. Per-room drafts need reload support. Save room, draft revision and payload. Clear only that revision in its original room on success. Keep newer or failed drafts.",
+  "text": "Keep bindings and hints. New compact chat defaults to Enter for nonblank sends, Shift+Enter for lines. Show line breaks. Protect composition from updates. Guard IME and 229. Never sync, queue or send preedit. Reload a second room. Check recipient, draft and send. Key drafts by account, room and revision. Clear only sent revisions. Protect newer or failed drafts. Check focus and typing after keyboard Send.",
   "extra": "Keep context and Send on short screens. Follow only near bottom. On prepend preserve visible message ID and pixel offset after layout. Keep jump controls clear of messages."
  },
  {
   "id": "dialog",
   "pattern": "modal|dialogs?|popup|modal windows?|(?:cart|basket|modal|checkout) (?:drawer|sidebar)",
-  "text": "For a blocking drawer or modal, focus inside on open, contain Tab both ways and restore opener on close, including existing Escape handlers. Only dismiss the top layer. Protect unsaved edits. Make choices keyboard operable.",
+  "text": "Name blocking dialogs. Focus inside, contain Tab both ways, offer a visible exit and let Escape close only the top dismissible layer. Return focus to the opener. Preserve unsaved work and test reentry.",
   "extra": "For irreversible actions name the operation, target and consequence. Can people distinguish copying settings from creating a billable copy? Keep a safe exit. Revalidate similar targets on commit."
  },
  {
@@ -64,7 +64,7 @@
  {
   "id": "checkout",
   "pattern": "checkout|shopping cart|basket|cart quantities|cart (?:drawer|sidebar|items?)|cart (?:page|removal|management|editor|contents|lines?)",
-  "text": "Retain cart quantities through reload and Back. Bound quantities and recalculate totals. After rendering, restore focus to the same row action. Escape closes an open cart overlay and returns focus to its opener. Recheck stock and prior submissions before retrying. Never persist payment secrets.",
+  "text": "Retain quantities through reload and Back. Check limits and totals. After clearing, focus a useful enabled action. Escape closes the drawer and returns focus. Make it easy to resume shopping. Verify stock and prior submissions before retrying. Never persist payment secrets.",
   "extra": "Show guest entry where possible. Allow manual address fallback and editable billing copies. After unlinking, change shipping and verify distinct billing survives Back. Recheck payment and totals. Preserve edits through review. Match the final commitment to the saved record."
  },
  {
@@ -207,7 +207,7 @@
  {
   "id": "undo",
   "pattern": "undo|delete actions?|(?:delete|remove|deleting|removing) (?:an? |the |selected |these |multiple )?(?:products?|items?|rows?|records?|entries|tasks?|transactions?|files?|lines?|orders?)|(?:line[- ]items?|items?|rows?|records?|cart|basket|products?|tasks?|files?) (?:removals?|deletions?)|(?:cart|basket) (?:drawer|sidebar|items?)|(?:bulk|batch) delet(?:e|ion)s?|reversible (?:deletion|removal)|(?:remove|delete) (?:actions?|buttons?|controls?) (?:for|on|to) (?:each |every |a )?(?:item|row|record|task|order)|automated (?:edits?|corrections?|changes?)|correction proposals?|ai (?:editor|edits?|suggestions?)",
-  "text": "For reversible removal, including quantity reaching zero, remove immediately and offer a contextual Undo outside the removed row, even when empty. Snapshot ID, quantity and position first. Restore once without losing intervening edits. Restore focus and totals. Expire stale recovery on checkout. Confirm irreversible actions instead.",
+  "text": "For reversible removal or quantity zero, offer contextual Undo outside the removed row, even when empty. Save IDs, quantities and positions. After clearing a basket keep Undo reachable when closed. Restore once, merging later adds by variant. Preserve other edits, focus and totals. Expire on checkout. Confirm irreversible actions instead.",
   "extra": "For assisted changes undo a scoped patch by stable ID. Preserve later unrelated edits and resolve overlap before overwriting. Separate text history from file creation and deletion."
  },
  {
@@ -289,8 +289,8 @@
  },
  {
   "id": "purchase",
-  "pattern": "product (?:details?|pages?|variants?|configurator)|add.to.cart|unit pric(?:e|ing)|quantity (?:selector|stepper)|sold by weight|pack sizes?|grocery (?:app|store)|product pages?|product variants?|choose (?:a )?(?:finish|variant|size)",
-  "text": "Group variant, unit price and quantity with the purchase action. Show the current line subtotal beside it or in its label. Derive presets, custom amounts and cart from one price calculation. Disable unavailable combinations. Keep paid extras opt-in.",
+  "pattern": "product (?:details?|pages?|variants?|configurator)|add.to.cart|unit pric(?:e|ing)|quantity (?:selector|stepper)|sold by weight|pack sizes?|grocery (?:app|store)|product pages?|product variants?|choose (?:a )?(?:finish|variant|size)|add (?:several |multiple |more )?(?:products?|items?|shirts?) to (?:the |my )?(?:cart|basket)|multi.item shopping",
+  "text": "Group variant, unit price, quantity and line subtotal with Add. Use one price calculation. Disable unavailable choices. Keep extras opt-in. For repeated adds, keep the catalog open, confirm each addition in place and update the cart count.",
   "layer": "principle",
   "extra": "Use the same selected variant for price, inventory, image context and cart writes."
  },

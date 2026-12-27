@@ -856,6 +856,14 @@ def plan(prompt,entries=None,*,matched=None):
 
  if active & {'reviewedits','versions'} and has(r'documents?|manuscripts?|editor|writing|prose|paragraphs?',text):include('editor')
 
+ # An empty-state illustration is different from clearing a live basket.
+ basket=r'(?:(?:the|my|their|your|a|entire|whole|shopping) ){0,4}(?:cart|basket)'
+ clear_basket=has(r'(?:(?:clear(?:ing)?|empty(?:ing)?|reset(?:ting)?|wip(?:e|ing)) (?:out )?|(?:remove|delete) (?:everything|all (?:items|products|lines)) (?:in|from) )'+basket,text)
+ passive_basket=has(r'(?:empty|clear) (?:cart|basket) (?:illustration|artwork|icon|copy|message|placeholder|screen|state|page|badge)|(?:already|an) empty (?:cart|basket)(?! (?:button|action|control|option|feature|command|link))|(?:remove|hide|rename|restyle|disable) (?:the )?(?:empty|clear) (?:cart|basket) (?:button|action)',text)
+ if clear_basket and not passive_basket and not has(r'(?:without|omit|skip|disable|do not|no) (?:an? |the )?(?:empty|clear|clearing|emptying|reset) '+basket,text):
+  include('checkout')
+  include('undo')
+
  if has(r'cart|basket|checkout',text) and has(r'removals?|deletions?|(?:remove|delete) (?:actions?|controls?|buttons?)|(?:remove|delete) (?:an? |the )?(?:items?|products?|lines?|entries)|decrement|quantity (?:changes?|controls?|updates?|adjustments?)|change quantities|edit quantities|adjust quantities',text):
 
   if not has(r'(?:remove|delete) (?:the )?(?:cart|basket|checkout) (?:icon|badge|link|button)|(?:no|without|disable) (?:item )?removal',text):

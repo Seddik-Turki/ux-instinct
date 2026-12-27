@@ -33,6 +33,10 @@ Ten participants plus these four specialists is one study design. For a narrower
 
 Collect each report as goal, steps, expected outcome, actual outcome, evidence link or frame, severity, untested conditions and proposed retest. Keep model and effort metadata. Separate environment failures from application failures. Compare paired results, include ties and report incomplete sessions. Record a blocked click even if a participant reports no trouble.
 
+If recovery provides a shortcut, test the longer path independently. A shopper who uses Undo never exercises manual rebuilding. Count actions up to the same end state, including opening the cart for review. Keep scripted checks separate from participant ratings.
+
+When testing scoped drafts, revisit the original conversation before reporting data loss. An empty field in a different room is often correct. Record which room reopened and whether each original draft still exists. Separate losses, navigation surprises and fixture limitations. Exclude interrupted pairs from aggregate comparisons and keep the evidence available.
+
 Send the implementing agent a deduplicated list with impact, reproducible examples, contrary evidence, the smallest plausible correction and an acceptance check. For a review-only request, stop at recommendations. For an implementation, fix confirmed problems in a separate revision, preserve the resting design and rerun the failing path plus a nearby control. Check both function and perception. For example, a modal should keep its background inactive, make that state clear and offer an obvious way back. After removing an action, move focus to a logical active control.
 
 Report what changed, what was retested and what is still unknown. A passing script confirms the exercised behavior. A claim of improved preference needs a fresh blind comparison. For study design and human validation, consult [evaluation](evaluation.md).

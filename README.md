@@ -64,7 +64,8 @@ If you want a rules-based check on every submitted prompt, see the [optional Cod
 | When you build… | Try this |
 | --- | --- |
 | A 3D viewer | Toggle fullscreen from the viewer, then type **f** into a search field. Only the first action should change the view. |
-| A chat app | Type a long draft and rotate the phone. Can you still see the caret, the latest message and Send? |
+| A chat app | Leave different drafts in two rooms. Reload the second, check the recipient and send. Is the first draft still private? |
+| A shopping cart | Add three items, clear the basket, then add one of the same items again. Can you undo the clear without losing the new addition? |
 | A dashboard | Select several rows, apply a bulk action and undo it. Check exactly which rows changed. |
 | A checkout | Apply a coupon and change the quantity before the result arrives. Verify the payable amount. |
 | A shared workspace | Open an invitation with a different account. Check the destination and role before joining. |
@@ -73,7 +74,7 @@ If you want a rules-based check on every submitted prompt, see the [optional Cod
 
 The agent starts with your brief and visual design. It selects checks for supported actions, tries the flow, and compares the screen before and after. The [interaction catalog](skills/ux-instinct/scripts/library.json) stays on disk until needed.
 
-The [check library](https://seddik-turki.github.io/ux-instinct/checks.html) shows the guidance for each interaction. For a blind comparison or usability study, see [how to evaluate an interaction](skills/ux-instinct/references/evaluation.md).
+The [check library](https://seddik-turki.github.io/ux-instinct/checks.html) shows the guidance for each interaction. For a blind comparison or usability study, see [how to evaluate an interaction](skills/ux-instinct/references/evaluation.md) and [how to run an agent panel](skills/ux-instinct/references/testing.md).
 
 ## Contribute
 
