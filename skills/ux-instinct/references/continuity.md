@@ -1,5 +1,13 @@
 # Continuity checks
 
+## Editor recovery
+
+In prose editors, let Tab and Shift+Tab reach nearby controls without changing text. If indentation owns Tab, provide a discoverable keyboard exit. Check visible focus, activate Save and Restore with keys and verify the next edit lands in the document.
+
+When restore replaces text, use one native history transaction. Restoring the same content twice must still take one Undo. Offer **Undo restore** in the existing status area only while that history step is next. Hide it on new typing so a stale action cannot undo later work. Preserve native Undo and Redo. Keep the resting layout unchanged.
+
+Distinguish a saved checkpoint from the current draft. Update the accessible status on divergence, recovery and failure. Try saving with storage blocked. Report the failed operation accurately. Where draft retention is allowed, test recovery after another refresh in the same tab. Limit retained text to the authorized document and session, discard obsolete recovery data and respect privacy settings.
+
 ## Conversations
 
 Draft survival and destination are separate checks. Write different text in two conversations. Reload the second. Resolve its authorized route before defaulting to the first room. Check the header, selected channel, draft and outgoing destination together. If access changed, keep the old text private and make the fallback clear. Repeat on a phone with the channel list collapsed.

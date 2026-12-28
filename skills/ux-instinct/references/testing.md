@@ -33,6 +33,8 @@ Ten participants plus these four specialists is one study design. For a narrower
 
 Collect each report as goal, steps, expected outcome, actual outcome, evidence link or frame, severity, untested conditions and proposed retest. Keep model and effort metadata. Separate environment failures from application failures. Compare paired results, include ties and report incomplete sessions. Record a blocked click even if a participant reports no trouble.
 
+Test discoverability by asking for the prior draft only after a restore has replaced it. Avoid naming Undo in the task. Record the action used and compare exact text before and after. Rate the resting design separately from feedback during editing. Identical first screenshots can still receive different ratings.
+
 If recovery provides a shortcut, test the longer path independently. A shopper who uses Undo never exercises manual rebuilding. Count actions up to the same end state, including opening the cart for review. Keep scripted checks separate from participant ratings.
 
 For scoped drafts, inspect both exact texts after reload and before sending. A draft badge alone cannot confirm the text. If a participant skips a check, mark it unverified and record the final state separately. After sending, reload again and score visible history separately from composer state. Document any fixture reset. Exclude interrupted pairs from aggregate comparisons and keep the evidence available.
