@@ -4,7 +4,9 @@
 
 Use one selection state for mesh hits, the parts list and keyboard actions. Offer a focusable route to visible objects. For a small numbered set, matching digits can help. For larger scenes prefer a navigable list. If arrows move between objects, use their projected directions after orbit and preserve a keyboard route to move the camera. Keep shortcuts out of text fields and composition.
 
-Offer a contextual clear action. Clear on a blank tap or Escape when selection owns dismissal. Let dialogs, active gestures and fullscreen exit take priority. Never clear on release after orbit, pan or pinch. Reconcile hidden geometry, labels and selection after isolation or showing all parts.
+Make clearing discoverable next to the selected name, using an existing menu option or compact labeled action. Test it without a keyboard. Show all restores visibility. A missed click while isolated should leave the inspected part in view. Track visibility independently so clearing the highlight can keep that view. If a focused action disables itself, hand focus to its enabled counterpart or the part selector. Try Enter on Isolate, then Enter on Show all and check the focus ring after each step.
+
+Use a blank tap or Escape to clear when selection owns dismissal. Let dialogs, active gestures and fullscreen exit take priority. Never clear on release after orbit, pan or pinch. Reconcile hidden geometry, labels and selection after isolation or showing all parts.
 
 Where reset exists, share it with Home when free. Cancel residual movement and restore camera position, target and zoom together. Preserve selection. Test mid-motion and check again after several frames. Keep pan, orbit and zoom discoverable. Fit the visible bounds in both dimensions on narrow screens, allowing for overlays. Recheck after fullscreen, resizing and returning to the full assembly.
 
@@ -31,6 +33,8 @@ Schedule in one room. Type another message. Return to the scheduled item, change
 [Box element selection](https://github.com/FreeCAD/FreeCAD-documentation/blob/0499378a238ce4c77c643b9cc4a03d0947381e45/wiki/Std_BoxElementSelection.md) changes a selected set. [Box zoom](https://github.com/FreeCAD/FreeCAD-documentation/blob/0499378a238ce4c77c643b9cc4a03d0947381e45/wiki/Std_ViewBoxZoom.md) changes a view. [Fit all](https://github.com/FreeCAD/FreeCAD-documentation/blob/0499378a238ce4c77c643b9cc4a03d0947381e45/wiki/Std_ViewFitAll.md) uses visible objects. Verify that an invisible outlier cannot shrink everything else to a dot. A tiny, empty, or cancelled rectangle must leave a recoverable view. [Camera controls](https://github.com/playcanvas/developer-site/blob/0c73692416d4cb9d54b09c87757f47ad947ded58/docs/user-manual/graphics/cameras/camera-controls.md) can mean orbiting, flying or panning. Preserve existing mappings. A drag on the viewport must not silently become a selection on release.
 
 ### Check the selected object
+
+Test a thin edge, an overlapping pair and a small child mesh at desktop and phone sizes. Follow the first hit to its owning part. If a neighboring surface blocks a frequent target, try a clearer initial angle or an alternate view. Adjust spacing only in a schematic or exploded layout where allowed. Preserve physical coordinates and depth order. Keep an alternate route to obscured objects.
 
 Pick two visible siblings in succession from the tree. With the sidebar covered, can you tell which part is selected? With the viewport covered, can you identify its row? Try keyboard activation, touch and picking the mesh. Leave the camera in place. Reuse the renderer’s selection effect where available. Preserve original materials, transparency and depth. A hidden or fully occluded part should leave no floating contour unless the app intentionally displays through geometry. Show it again, orbit, and verify the cue follows only the selected part. Test with duplicate names and a collapsed ancestor.
 
