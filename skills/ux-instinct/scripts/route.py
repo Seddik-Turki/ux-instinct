@@ -1044,6 +1044,8 @@ def render(keys,scene=False,indexed=None,detail=()):
   hints.append(('Resize mid-drag, then test page scroll separately. Hold still, move 1 px, reverse, cancel and release. Compare with fixed width. Rebase the grip or cancel cleanly.', 'Resize/scroll. Move 1 px. No jump.'))
  if 'chat' in ids:
   hints.append(('Close immediately and reopen. Send the recovered draft. Clear only that revision. Keep later edits. Reload persistent history and check for one copy in the right room.', 'Clear sent draft at same revision. Keep later edits.'))
+ if 'picking' in ids:
+  hints.append(('Keep camera keys. Enable keyboard picking and clearing. Ignore drag releases. Test Home after pan and zoom, target drift and narrow-screen fit.', 'Check keyboard pick, clear and camera recovery.'))
  if 'snapshots' in ids:
   hints.append(('Test Tab out and back. Restore twice, undo once. Offer Undo restore only while it recovers the displaced draft. Update status on edits, undo and redo.', 'Check keyboard exit and one-step restore undo.'))
  if 'editor' in ids or 'edits' in ids:

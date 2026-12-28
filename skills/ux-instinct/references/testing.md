@@ -33,6 +33,8 @@ Ten participants plus these four specialists is one study design. For a narrower
 
 Collect each report as goal, steps, expected outcome, actual outcome, evidence link or frame, severity, untested conditions and proposed retest. Keep model and effort metadata. Separate environment failures from application failures. Compare paired results, include ties and report incomplete sessions. Record a blocked click even if a participant reports no trouble.
 
+For 3D inspection, score camera recovery, selection and visibility separately. Observe the actual highlighted part and camera target alongside the label. Try switching parts after isolation and resizing. Separate spontaneous discovery from tasks that explicitly require a shortcut.
+
 Test discoverability by asking for the prior draft only after a restore has replaced it. Avoid naming Undo in the task. Record the action used and compare exact text before and after. Rate the resting design separately from feedback during editing. Identical first screenshots can still receive different ratings.
 
 If recovery provides a shortcut, test the longer path independently. A shopper who uses Undo never exercises manual rebuilding. Count actions up to the same end state, including opening the cart for review. Keep scripted checks separate from participant ratings.

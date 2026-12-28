@@ -1,5 +1,13 @@
 # Short commands and the state they depend on
 
+## Viewer recovery
+
+Use one selection state for mesh hits, the parts list and keyboard actions. Offer a focusable route to visible objects. For a small numbered set, matching digits can help. For larger scenes prefer a navigable list. If arrows move between objects, use their projected directions after orbit and preserve a keyboard route to move the camera. Keep shortcuts out of text fields and composition.
+
+Offer a contextual clear action. Clear on a blank tap or Escape when selection owns dismissal. Let dialogs, active gestures and fullscreen exit take priority. Never clear on release after orbit, pan or pinch. Reconcile hidden geometry, labels and selection after isolation or showing all parts.
+
+Where reset exists, share it with Home when free. Cancel residual movement and restore camera position, target and zoom together. Preserve selection. Test mid-motion and check again after several frames. Keep pan, orbit and zoom discoverable. Fit the visible bounds in both dimensions on narrow screens, allowing for overlays. Recheck after fullscreen, resizing and returning to the full assembly.
+
 Open only the active section. These archived guides illustrate conventions in specific products. The tests are engineering inferences, and the product's permissions, data model and native controls take precedence.
 
 ## Schedule and find messages
